@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification script, please cite it as below."
+type: software
+title: "Intrinsic Positive-Characteristic Rigidity and Structural Boundaries on Split Prime Cycles"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: MIT
+authors:
+  - family-names: "Hertner"
+    given-names: "Jonas"
+    affiliation: "Independent researcher, Zurich, Switzerland"
+    website: "https://jhertner.com"
+    orcid: "0009-0009-4575-8521"
+keywords:
+  - "prime-order subgroups"
+  - "split prime fields"
+  - "Stepanov method"
+  - "sparse polynomials"
+  - "Reed-Solomon codes"
+  - "multiplicity codes"
+  - "Mason-Stothers theorem"
+  - "additive energy"
+  - "Sidon sets"
+  - "Lean 4"
