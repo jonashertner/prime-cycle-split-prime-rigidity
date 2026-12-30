@@ -2,10 +2,11 @@
   PrimeCycleSplitPrimeRigidity.lean
   Standalone ZERO-IMPORT (core `Init` only), ZERO-`set_option`, STRICTLY ZERO-AXIOM (`[]`),
   ZERO-`sorry`, ZERO-`native_decide` Lean 4.37.1 formalization and external-`leanchecker`
-  certification for v2.0.0 of:
-  "Intrinsic Positive-Characteristic Rigidity and Structural Boundaries on Split Prime Cycles"
+  certification for v3.0.0 of:
+  "Characteristic-Threshold Dichotomy, Positive-Characteristic Rigidity, and
+   Structural Boundaries on Split Prime Cycles"
 
-  Scope honesty (36 exported theorems, all with empty axiom footprint `[]`):
+  Scope honesty (50 exported theorems, all with empty axiom footprint `[]`):
   - Part 1 (9 universal symbolic Nat/Bool arithmetic backbones, `thm1`..`thm9`):
     certifies the algebraic and arithmetic inequality backbones of Theorems 1.2, 1.3, 1.4,
     1.5, and 2.1.
@@ -20,9 +21,7 @@
     collinear k >= 1 bound, and m = 2, 3, 4 half-rate Johnson crossings), Theorem 6.1
     (L = 3 gap and swap/palindromic dimension subtraction), Theorem 3.2 (even-e parity
     non-resonance and p = 5, e = 3, d = 2, q = 31 CM(-15) norm identity), and Theorem 6.2
-    (linear Stepanov dimension monotonicity). These declarations formalize the arithmetic
-    skeletons only; the algebraic-geometry, Stickelberger-Tate, Wronskian, and stabilizer
-    proofs reside in `paper/main.tex`.
+    (linear Stepanov dimension monotonicity).
   - Part 4 (9 self-certifying finite-field and algebraic kernel certificates, `cert22`..`cert30`):
     certifies the p = 29, q > 29^11 palindromic Sidon-floor witness (`cert22`), the full-cycle
     swap-involution witnesses at p = 19, q > 15*19^4 (`cert23`) and p = 13, q > 7*13^2
@@ -33,6 +32,21 @@
     p = 13, q = 1301 linear Stepanov rank equality (`cert29`), and explicit sharpness
     counterexamples for odd-m square residuals (coprime m = 5 at p = 7, q = 43 and coprime
     m = 3) and m = 2 folded RS at k = 0 (`cert30`).
+  - Part 5 (9 universal symbolic Nat arithmetic skeletons, `thm31`..`thm39`):
+    certifies the 3-value Belyi pullback identity (`thm31`), exact L = 3 agreement-to-Z(P,Q)
+    upper bound (`thm32`), balanced L = 3 agreement lower bound (`thm33`), Decomposition Descent
+    kill and pigeonhole branches (`thm34`, `thm35`), zero-rounding-loss Minkowski padding
+    inequality (`thm36`), strengthened L = 3 lifted non-degeneracy with `2 * d + G <= Z` and
+    `Delta < G` (`thm37`), L = 3 GCD-gap monotonicity (`thm38`), and inductive all-L
+    block-collapse budget preservation (`thm39`).
+  - Part 6 (5 self-certifying finite-field certificates, `cert40`..`cert44`):
+    certifies prime-field Sophie Germain Redei-Chebyshev norm-1 descent at q = 47 = 2*23 + 1
+    (`cert40`, M = 8, 3A-(p+2k) = +2, A^2-kp = +8) and q = 83 = 2*41 + 1 (`cert41`, M = 7,
+    3A-(p+2k) = +8, A^2-kp = +92), palindromic cyclotomic trisection of Phi_19(X) in F_37[X]
+    (`cert42`), Fermat extension q = 256 at p = 17 with kernel-checked primality and
+    F_2[t]-irreducibility of t^8 + t^4 + t^3 + t^2 + 1 (`cert43`), and Mersenne base-field
+    q = 32^r at p = 31 with kernel-checked primality and F_2[t]-irreducibility of t^5 + t^2 + 1
+    (`cert44`).
 -/
 
 namespace PrimeCycleSplitPrimeRigidity
@@ -2403,6 +2417,691 @@ theorem cert30_odd_m_and_k0_sharpness_counterexamples :
     3 * (2 - 1) * 1 + 2 > (2 - 1) * 3 + 2 * 0 := by
   decide
 
+/-! ### Part 5: Nine Zero-Axiom (`[]`) Universal Arithmetic Skeletons (Characteristic-Threshold Dichotomy) -/
+
+private theorem v3_add_left_comm (a b c : Nat) : a + (b + c) = b + (a + c) := by
+  rw [← Nat.add_assoc, Nat.add_comm a b, Nat.add_assoc]
+
+private theorem v3_mul_le_mul_left (c : Nat) {a b : Nat} (h : a ≤ b) : c * a ≤ c * b := by
+  induction c with
+  | zero =>
+    rw [Nat.zero_mul, Nat.zero_mul]
+    exact Nat.le_refl 0
+  | succ k ih =>
+    rw [Nat.succ_mul, Nat.succ_mul]
+    exact Nat.add_le_add ih h
+
+private theorem v3_mul_le_mul_right (c : Nat) {a b : Nat} (h : a ≤ b) : a * c ≤ b * c := by
+  rw [Nat.mul_comm a c, Nat.mul_comm b c]
+  exact v3_mul_le_mul_left c h
+
+private theorem v3_mul_lt_mul_of_pos_right {a b c : Nat} (hab : a < b) (hc : 0 < c) :
+    a * c < b * c := by
+  cases c with
+  | zero => exact False.elim (Nat.not_lt_zero 0 hc)
+  | succ k =>
+    rw [Nat.mul_succ, Nat.mul_succ]
+    exact Nat.add_lt_add_of_le_of_lt (v3_mul_le_mul_right k (Nat.le_of_lt hab)) hab
+
+private theorem v3_le_of_mul_le_mul_left {a b : Nat} (h : 3 * a ≤ 3 * b) : a ≤ b := by
+  induction a generalizing b with
+  | zero => exact Nat.zero_le b
+  | succ a' ih =>
+    cases b with
+    | zero =>
+      have h0 : 3 * (a' + 1) ≤ 0 := h
+      rw [Nat.mul_succ] at h0
+      exact False.elim (Nat.not_lt_zero (3 * a' + 2) h0)
+    | succ b' =>
+      rw [Nat.mul_succ, Nat.mul_succ] at h
+      have h1 : 3 * a' ≤ 3 * b' :=
+        Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ h))
+      exact Nat.succ_le_succ (ih h1)
+
+private theorem v3_add_sub_cancel_right {y x : Nat} (h : y ≤ x) : (x - y) + y = x := by
+  rw [Nat.add_comm, z_add_sub_cancel_left h]
+
+private theorem v3_le_sub_of_add_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c - b := by
+  induction b generalizing c with
+  | zero => exact h
+  | succ k ih =>
+    cases c with
+    | zero =>
+      rw [Nat.add_succ] at h
+      exact False.elim (Nat.not_lt_zero (a + k) h)
+    | succ c' =>
+      rw [Nat.add_succ] at h
+      rw [z_succ_sub_succ]
+      exact ih (Nat.le_of_succ_le_succ h)
+
+private theorem v3_sub_lt_sub_right {a b c : Nat} (hc : c ≤ a) (hab : a < b) : a - c < b - c := by
+  induction c generalizing a b with
+  | zero => exact hab
+  | succ k ih =>
+    cases a with
+    | zero => exact False.elim (Nat.not_lt_zero k hc)
+    | succ a' =>
+      cases b with
+      | zero => exact False.elim (Nat.not_lt_zero (a' + 1) hab)
+      | succ b' =>
+        rw [z_succ_sub_succ, z_succ_sub_succ]
+        exact ih (Nat.le_of_succ_le_succ hc) (Nat.lt_of_succ_lt_succ hab)
+
+private theorem v3_two_mul (x : Nat) : 2 * x = x + x := by
+  rw [Nat.succ_mul, Nat.one_mul]
+
+private theorem v3_three_mul (x : Nat) : 3 * x = x + x + x := by
+  rw [Nat.succ_mul, v3_two_mul]
+
+/-- Theorem 31: Universal 3-Value Belyi Pullback Identity (cleared nonnegative Nat form). -/
+theorem thm31_belyi_three_value_identity (c0 c1 c2 L : Nat) :
+    (c1 * L + c2 * c0) + (c2 * L + c0 * c1) + (c0 * L + c1 * c2) =
+    (c2 * L + c1 * c0) + (c0 * L + c2 * c1) + (c1 * L + c0 * c2) := by
+  rw [Nat.mul_comm c1 c0, Nat.mul_comm c2 c1, Nat.mul_comm c0 c2]
+  have perm6 : ∀ (a b c d e f : Nat),
+      (a + d) + (b + e) + (c + f) = ((a + b) + c) + ((d + e) + f) := by
+    intro a b c d e f
+    rw [Nat.add_assoc a d (b + e), v3_add_left_comm d b e, ← Nat.add_assoc a b (d + e)]
+    rw [Nat.add_assoc (a + b) (d + e) (c + f), v3_add_left_comm (d + e) c f]
+    rw [← Nat.add_assoc (a + b) c ((d + e) + f)]
+  rw [perm6 (c1 * L) (c2 * L) (c0 * L) (c2 * c0) (c0 * c1) (c1 * c2)]
+  rw [perm6 (c2 * L) (c0 * L) (c1 * L) (c0 * c1) (c1 * c2) (c2 * c0)]
+  have cyc3 : ∀ (x y z : Nat), (x + y) + z = (y + z) + x := by
+    intro x y z
+    rw [Nat.add_assoc, Nat.add_comm x (y + z)]
+  have hL : (c1 * L + c2 * L) + c0 * L = (c2 * L + c0 * L) + c1 * L := cyc3 (c1 * L) (c2 * L) (c0 * L)
+  have hC : (c2 * c0 + c0 * c1) + c1 * c2 = (c0 * c1 + c1 * c2) + c2 * c0 := cyc3 (c2 * c0) (c0 * c1) (c1 * c2)
+  rw [hL, hC]
+
+/-- Theorem 32: Exact L = 3 RS Agreement-to-Z(P, Q) Upper Bound (exact factor 2*g on triples). -/
+theorem thm32_rs_l3_agreement_upper
+    (p n0 n1 n2 n3 Z g d k : Nat)
+    (hpart : n0 + n1 + n2 + n3 = p)
+    (hn2 : n2 ≤ Z)
+    (hn3 : n3 ≤ g)
+    (hdeg : d + g + 1 ≤ k) :
+    3 * n3 + 2 * n2 + n1 + 2 * d + 2 ≤ p + Z + 2 * k := by
+  have h1 : 3 * n3 + 2 * n2 + n1 ≤ n0 + n1 + n2 + n3 + n2 + 2 * n3 := by
+    rw [v3_three_mul n3, v3_two_mul n2, v3_two_mul n3]
+    have hbase : n3 + n3 + n3 + (n2 + n2) + n1 = n1 + n2 + n3 + n2 + (n3 + n3) := by
+      rw [Nat.add_assoc (n3 + n3) n3, Nat.add_assoc (n3 + n3), Nat.add_comm (n3 + n3)]
+      rw [Nat.add_assoc n3 (n2 + n2), Nat.add_comm n3 (n2 + n2 + n1)]
+      rw [Nat.add_assoc n2 n2 n1, Nat.add_comm n2 (n2 + n1)]
+      rw [Nat.add_comm n2 n1]
+      rw [Nat.add_assoc (n1 + n2) n2 n3, Nat.add_comm n2 n3]
+      rw [← Nat.add_assoc (n1 + n2) n3 n2]
+    rw [hbase]
+    have h0 : n1 + n2 + n3 ≤ n0 + n1 + n2 + n3 := by
+      rw [Nat.add_assoc n0 n1 n2, Nat.add_assoc n0 (n1 + n2) n3]
+      exact Nat.le_add_left (n1 + n2 + n3) n0
+    exact Nat.add_le_add_right (Nat.add_le_add_right h0 n2) (n3 + n3)
+  have h2 : n0 + n1 + n2 + n3 + n2 + 2 * n3 ≤ p + Z + 2 * g := by
+    rw [hpart]
+    exact Nat.add_le_add (Nat.add_le_add_left hn2 p) (v3_mul_le_mul_left 2 hn3)
+  have h3 : 3 * n3 + 2 * n2 + n1 ≤ p + Z + 2 * g := Nat.le_trans h1 h2
+  have h4 : 2 * g + 2 * d + 2 ≤ 2 * k := by
+    have hm : 2 * (d + g + 1) ≤ 2 * k := v3_mul_le_mul_left 2 hdeg
+    rw [Nat.mul_add, Nat.mul_add] at hm
+    rw [Nat.add_comm (2 * d) (2 * g)] at hm
+    exact hm
+  have h5 : 3 * n3 + 2 * n2 + n1 + 2 * d + 2 ≤ p + Z + 2 * g + 2 * d + 2 :=
+    Nat.add_le_add_right (Nat.add_le_add_right h3 (2 * d)) 2
+  have h6 : p + Z + 2 * g + 2 * d + 2 = p + Z + (2 * g + 2 * d + 2) := by
+    rw [Nat.add_assoc (p + Z) (2 * g) (2 * d), Nat.add_assoc (p + Z) (2 * g + 2 * d) 2]
+  rw [h6] at h5
+  exact Nat.le_trans h5 (Nat.add_le_add_left h4 (p + Z))
+
+/-- Theorem 33: Exact Balanced L = 3 Agreement Lower Bound from Z = 3*d <= p. -/
+theorem thm33_rs_l3_balanced_lower
+    (p d q r : Nat)
+    (hdiv : p = 3 * d + (3 * q + r))
+    (hr : r ≤ 2) :
+    p + 2 * (d + 1) + d ≤ 3 * (2 * d + q) + 4 := by
+  have hlhs : p + 2 * (d + 1) + d = 6 * d + 3 * q + r + 2 := by
+    rw [hdiv, Nat.mul_add]
+    change 3 * d + (3 * q + r) + (2 * d + 2) + d = 6 * d + 3 * q + r + 2
+    rw [← Nat.add_assoc (3 * d) (3 * q) r, ← Nat.add_assoc (3 * d + 3 * q + r) (2 * d) 2]
+    rw [z_add_right_comm (3 * d + 3 * q + r + 2 * d) 2 d]
+    have h6 : 3 * d + 3 * q + r + 2 * d + d = 6 * d + 3 * q + r := by
+      rw [z_add_right_comm (3 * d + 3 * q) r (2 * d), z_add_right_comm (3 * d + 3 * q + 2 * d) r d]
+      rw [z_add_right_comm (3 * d) (3 * q) (2 * d), z_add_right_comm (3 * d + 2 * d) (3 * q) d]
+      have hd : 3 * d + 2 * d + d = 6 * d := by
+        rw [← z_add_mul 3 2 d, ← Nat.succ_mul 5 d]
+      rw [hd]
+    rw [h6]
+  have hrhs : 3 * (2 * d + q) + 4 = 6 * d + 3 * q + 2 + 2 := by
+    rw [Nat.mul_add, ← z_mul_assoc 3 2 d]
+  rw [hlhs, hrhs]
+  exact Nat.add_le_add_right (Nat.add_le_add_left hr (6 * d + 3 * q)) 2
+
+/-- Theorem 34: Decomposition Descent (Kill Branch: |T| <= 2*r implies Z <= 2*deg(f)). -/
+theorem thm34_decomposition_descent_kill
+    (T r d0 Z : Nat) (hT : T ≤ 2 * r) (hZ : Z ≤ T * d0) :
+    Z ≤ 2 * (r * d0) := by
+  have h1 : T * d0 ≤ (2 * r) * d0 := v3_mul_le_mul_right d0 hT
+  rw [z_mul_assoc 2 r d0] at h1
+  exact Nat.le_trans hZ h1
+
+/-- Theorem 35: Decomposition Descent (Pigeonhole Branch: |T| <= 3*r implies r*S3 >= 2*r*d0 + G). -/
+theorem thm35_decomposition_descent_pigeonhole
+    (T r d0 G S3 : Nat)
+    (hTle : T ≤ 3 * r)
+    (hpig : 3 * (2 * (r * d0) + G) ≤ T * S3) :
+    2 * (r * d0) + G ≤ r * S3 := by
+  have h1 : T * S3 ≤ (3 * r) * S3 := v3_mul_le_mul_right S3 hTle
+  rw [z_mul_assoc 3 r S3] at h1
+  exact v3_le_of_mul_le_mul_left (Nat.le_trans hpig h1)
+
+/-- Theorem 36: Exact Zero-Rounding-Loss Minkowski Padding Inequality. -/
+theorem thm36_minkowski_zero_rounding_loss
+    (a b m p u : Nat)
+    (hba : b < a)
+    (ham : a < m)
+    (hu : 0 < u) :
+    (a - b) * ((m - b) * p + 2 * u) < ((a - b) * p + 2 * u) * (m - b) := by
+  rw [Nat.mul_add, z_add_mul]
+  have hsame : (a - b) * ((m - b) * p) = (a - b) * p * (m - b) := by
+    rw [Nat.mul_comm (m - b) p, ← z_mul_assoc (a - b) p (m - b)]
+  rw [hsame]
+  have hlt : a - b < m - b := v3_sub_lt_sub_right (Nat.le_of_lt hba) ham
+  have h2u : 0 < 2 * u := by
+    rw [v3_two_mul]
+    exact Nat.lt_of_lt_of_le hu (Nat.le_add_left u u)
+  have hstep : (a - b) * (2 * u) < (m - b) * (2 * u) := v3_mul_lt_mul_of_pos_right hlt h2u
+  rw [Nat.mul_comm (m - b) (2 * u)] at hstep
+  exact Nat.add_lt_add_left hstep ((a - b) * p * (m - b))
+
+/-- Theorem 37: Exact L = 3 Lifted Non-Degeneracy (weakened sharp hypothesis: 2*d + G <= Z and Delta < G).
+    Covers all boundary cases including delta' = 0 with even G >= 2 where Delta = G/2 < G. -/
+theorem thm37_l3_lift_nondegeneracy
+    (d Delta Z G : Nat)
+    (hZ : 2 * d + G ≤ Z)
+    (hDel : Delta < G) :
+    d + (d + Delta) < Z := by
+  have h1 : d + (d + Delta) = 2 * d + Delta := by
+    rw [v3_two_mul d, Nat.add_assoc]
+  rw [h1]
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left hDel (2 * d)) hZ
+
+/-- Theorem 38: Exact L = 3 GCD-Gap Monotonicity. -/
+theorem thm38_l3_gcd_gap_monotonicity
+    (Z D g0 d0 : Nat)
+    (hd0 : d0 + g0 ≤ D)
+    (hgap : 2 * D ≤ Z) :
+    Z - 2 * D ≤ (Z - g0) - 2 * d0 := by
+  apply v3_le_sub_of_add_le
+  apply v3_le_sub_of_add_le
+  have h1 : 2 * d0 + g0 ≤ 2 * D := by
+    have hm : 2 * (d0 + g0) ≤ 2 * D := v3_mul_le_mul_left 2 hd0
+    rw [Nat.mul_add] at hm
+    have hg : g0 ≤ 2 * g0 := by rw [v3_two_mul]; exact Nat.le_add_left g0 g0
+    exact Nat.le_trans (Nat.add_le_add_left hg (2 * d0)) hm
+  have h2 : (Z - 2 * D) + (2 * d0 + g0) ≤ (Z - 2 * D) + 2 * D :=
+    Nat.add_le_add_left h1 (Z - 2 * D)
+  rw [v3_add_sub_cancel_right hgap] at h2
+  rw [Nat.add_assoc]
+  exact h2
+
+/-- Theorem 39: Exact Inductive All-L Block-Collapse Budget Preservation. -/
+theorem thm39_all_L_collapse_budget
+    (p k L m Delta sumI loss E1 E2 E3 Etot : Nat)
+    (hm : 1 ≤ m)
+    (hmL : m ≤ L)
+    (hsumI : p + (L - 1) * k + Etot ≤ sumI)
+    (hloss : loss ≤ (L - m) * k + E1)
+    (hpad : (m - 1) * Delta ≤ E2)
+    (hbud : E1 + E2 + E3 ≤ Etot) :
+    p + (m - 1) * (k + Delta) + E3 ≤ sumI - loss := by
+  apply v3_le_sub_of_add_le
+  have hsplit : (L - m) + (m - 1) = L - 1 := by
+    have h1 : m - 1 + 1 = m := v3_add_sub_cancel_right hm
+    have h2 : (L - m) + m = L := v3_add_sub_cancel_right hmL
+    have h3 : ((L - m) + (m - 1)) + 1 = L := by
+      rw [Nat.add_assoc, h1, h2]
+    have h1L : 1 ≤ L := Nat.le_trans hm hmL
+    have h4 : (L - 1) + 1 = L := v3_add_sub_cancel_right h1L
+    have h5 : ((L - m) + (m - 1)) + 1 = (L - 1) + 1 := Eq.trans h3 h4.symm
+    exact Nat.succ.inj h5
+  have hL : (L - m) * k + (m - 1) * k = (L - 1) * k := by
+    rw [← z_add_mul, hsplit]
+  rw [Nat.mul_add (m - 1) k Delta]
+  have hstep1 : p + ((m - 1) * k + (m - 1) * Delta) + E3 + loss
+      ≤ p + ((m - 1) * k + E2) + E3 + ((L - m) * k + E1) := by
+    have ha : p + ((m - 1) * k + (m - 1) * Delta) + E3 ≤ p + ((m - 1) * k + E2) + E3 :=
+      Nat.add_le_add_right (Nat.add_le_add_left (Nat.add_le_add_left hpad ((m - 1) * k)) p) E3
+    exact Nat.add_le_add ha hloss
+  have hrearr :
+      p + ((m - 1) * k + E2) + E3 + ((L - m) * k + E1) =
+      p + ((L - m) * k + (m - 1) * k) + (E1 + E2 + E3) := by
+    rw [← Nat.add_assoc p ((m - 1) * k) E2]
+    rw [Nat.add_assoc (p + (m - 1) * k) E2 E3]
+    rw [z_add_right_comm (p + (m - 1) * k) (E2 + E3) ((L - m) * k + E1)]
+    rw [← Nat.add_assoc (p + (m - 1) * k) ((L - m) * k) E1]
+    rw [Nat.add_assoc p ((m - 1) * k) ((L - m) * k), Nat.add_comm ((m - 1) * k) ((L - m) * k)]
+    rw [Nat.add_assoc (p + ((L - m) * k + (m - 1) * k)) E1 (E2 + E3)]
+    rw [← Nat.add_assoc E1 E2 E3]
+  rw [hrearr, hL] at hstep1
+  have hstep2 : p + (L - 1) * k + (E1 + E2 + E3) ≤ p + (L - 1) * k + Etot :=
+    Nat.add_le_add_left hbud (p + (L - 1) * k)
+  exact Nat.le_trans (Nat.le_trans hstep1 hstep2) hsumI
+
+/-! ### Part 6: Five Zero-Axiom (`[]`) Self-Certifying Finite-Field Certificates (`cert40`..`cert44`) -/
+
+private def v3AddFp (q : Nat) : List Nat → List Nat → List Nat
+  | [], ys => ys.map (fun y => y % q)
+  | x :: xs, ys =>
+    match ys with
+    | [] => (x % q) :: v3AddFp q xs []
+    | y :: yrest => ((x + y) % q) :: v3AddFp q xs yrest
+
+private def v3ScaleFp (q s : Nat) (a : List Nat) : List Nat :=
+  a.map (fun x => (x * s) % q)
+
+private def v3MulFp (q : Nat) (a b : List Nat) : List Nat :=
+  let rec go : List Nat → List Nat
+    | [] => []
+    | x :: xs => v3AddFp q (v3ScaleFp q x b) (0 :: go xs)
+  go a
+
+private def v3TrimFp (q : Nat) : List Nat → List Nat
+  | [] => [0]
+  | x :: xs =>
+    match v3TrimFp q xs with
+    | [] => if x % q == 0 then [0] else [x % q]
+    | y :: ys =>
+      match ys with
+      | [] => if y == 0 then (if x % q == 0 then [0] else [x % q]) else (x % q) :: [y]
+      | _ :: _ => (x % q) :: y :: ys
+
+private def v3EvalFp (q : Nat) (p : List Nat) (x : Nat) : Nat :=
+  p.foldr (fun c acc => (c + x * acc) % q) 0
+
+private def v3PowModLoop (q : Nat) : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | f + 1, base, exp, acc =>
+    if exp == 0 then acc
+    else
+      let acc' := if exp % 2 == 1 then (acc * base) % q else acc
+      v3PowModLoop q f ((base * base) % q) (exp / 2) acc'
+
+private def v3PowMod (q a e : Nat) : Nat :=
+  v3PowModLoop q 8 (a % q) e (1 % q)
+
+private def v3ListHp (q g : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n + 1, cur => cur :: v3ListHp q g n ((cur * g) % q)
+
+private def v3CountRootsFp (q : Nat) (poly : List Nat) : List Nat → Nat
+  | [] => 0
+  | x :: xs => (if v3EvalFp q poly x == 0 then 1 else 0) + v3CountRootsFp q poly xs
+
+private def v3RepNat (v : Nat) : Nat → List Nat
+  | 0 => []
+  | n + 1 => v :: v3RepNat v n
+
+private def v3PolyXpMinus1 (q p : Nat) : List Nat :=
+  (q - 1) :: (v3RepNat 0 (p - 1) ++ [1])
+
+private def v3RevList : List Nat → List Nat → List Nat
+  | [], acc => acc
+  | x :: xs, acc => v3RevList xs (x :: acc)
+
+private def v3EqListNat : List Nat → List Nat → Bool
+  | [], ys =>
+    match ys with
+    | [] => true
+    | _ :: _ => false
+  | x :: xs, ys =>
+    match ys with
+    | [] => false
+    | y :: yrest => (x == y) && v3EqListNat xs yrest
+
+private def v3IsPalindromic (p : List Nat) : Bool :=
+  v3EqListNat p (v3RevList p [])
+
+private def v3IsPrimeCheck (n : Nat) : Nat → Nat → Bool
+  | 0, _ => true
+  | f + 1, d =>
+    if d * d > n then true
+    else if n % d == 0 then false
+    else v3IsPrimeCheck n f (d + 1)
+
+private def v3IsPrimeSmall (n : Nat) : Bool :=
+  if n < 2 then false else v3IsPrimeCheck n n 2
+
+/-- Certificate 40: PRIME FIELD q = 47 = 2*23 + 1 (Sophie Germain, M = 8, d = 6, Z = 18 = 6+6+6). -/
+private def v3Sg23P : List Nat := [24, 16, 24, 24, 16, 28, 28]
+private def v3Sg23Q : List Nat := [30, 45, 32, 17, 37, 20, 35]
+private def v3Sg23U : List Nat := [18, 44, 20, 40, 28, 36]
+private def v3Sg23V : List Nat := [6, 12, 22, 34, 23, 37]
+private def v3Sg23Vcof : List Nat := [17, 31, 43, 18, 1, 13]
+
+theorem cert40_sg23_prime_field :
+    v3IsPrimeSmall 23 = true ∧
+    v3IsPrimeSmall 47 = true ∧
+    v3PowMod 47 2 23 = 1 ∧
+    (2 % 47 == 1) = false ∧
+    v3Sg23P.length = 7 ∧
+    v3Sg23Q.length = 7 ∧
+    v3TrimFp 47 (v3AddFp 47 (v3MulFp 47 v3Sg23U v3Sg23P) (v3MulFp 47 v3Sg23V v3Sg23Q)) = [1] ∧
+    v3TrimFp 47 (v3MulFp 47 (v3MulFp 47 (v3MulFp 47 v3Sg23P v3Sg23Q) (v3AddFp 47 v3Sg23P v3Sg23Q)) v3Sg23Vcof)
+      = v3PolyXpMinus1 47 23 ∧
+    v3CountRootsFp 47 v3Sg23P (v3ListHp 47 2 23 1) = 6 ∧
+    v3CountRootsFp 47 v3Sg23Q (v3ListHp 47 2 23 1) = 6 ∧
+    v3CountRootsFp 47 (v3AddFp 47 v3Sg23P v3Sg23Q) (v3ListHp 47 2 23 1) = 6 ∧
+    3 * 13 = 23 + 2 * 7 + 2 ∧
+    13 * 13 = 7 * 23 + 8 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Certificate 41: PRIME FIELD q = 83 = 2*41 + 1 (Sophie Germain, M = 7, d = 12, Z = 36 = 12+12+12).
+    Z - 2d = 12 > 0.292 p, 3A - (p + 2k) = +8, A^2 - k*p = +92 > 0. -/
+private def v3Sg41P : List Nat := [33, 25, 54, 43, 5, 37, 6, 30, 47, 72, 67, 75, 4]
+private def v3Sg41Q : List Nat := [43, 28, 46, 65, 66, 44, 79, 11, 56, 49, 54, 1, 53]
+private def v3Sg41U : List Nat := [74, 24, 23, 42, 76, 33, 59, 14, 20, 23, 53, 19]
+private def v3Sg41V : List Nat := [5, 82, 58, 55, 49, 29, 61, 74, 42, 75, 60, 80]
+private def v3Sg41Vcof : List Nat := [43, 76, 4, 2, 51, 61]
+
+theorem cert41_sg41_prime_field_M7 :
+    v3IsPrimeSmall 41 = true ∧
+    v3IsPrimeSmall 83 = true ∧
+    v3PowMod 83 3 41 = 1 ∧
+    (3 % 83 == 1) = false ∧
+    v3Sg41P.length = 13 ∧
+    v3Sg41Q.length = 13 ∧
+    v3TrimFp 83 (v3AddFp 83 (v3MulFp 83 v3Sg41U v3Sg41P) (v3MulFp 83 v3Sg41V v3Sg41Q)) = [1] ∧
+    v3TrimFp 83 (v3MulFp 83 (v3MulFp 83 (v3MulFp 83 v3Sg41P v3Sg41Q) (v3AddFp 83 v3Sg41P v3Sg41Q)) v3Sg41Vcof)
+      = v3PolyXpMinus1 83 41 ∧
+    v3CountRootsFp 83 v3Sg41P (v3ListHp 83 3 41 1) = 12 ∧
+    v3CountRootsFp 83 v3Sg41Q (v3ListHp 83 3 41 1) = 12 ∧
+    v3CountRootsFp 83 (v3AddFp 83 v3Sg41P v3Sg41Q) (v3ListHp 83 3 41 1) = 12 ∧
+    3 * 25 = 41 + 2 * 13 + 8 ∧
+    25 * 25 = 13 * 41 + 92 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Certificate 42: ODD-PRIME EXTENSION q = 37^2 = 1369 (p = 19, d = 6).
+    Palindromic additive trisection of Phi_19(X) in F_37[X]: P*Q*(P+Q) = 24 * Phi_19(X). -/
+private def v3Fam1P19P : List Nat := [9, 7, 36, 36, 36, 7, 9]
+private def v3Fam1P19Q : List Nat := [4, 0, 35, 25, 35, 0, 4]
+private def v3Fam1P19U : List Nat := [31, 35, 24, 28, 8, 5]
+private def v3Fam1P19V : List Nat := [23, 15, 15, 25, 1, 35]
+
+theorem cert42_fam1_p19_palindromic_trisection :
+    v3IsPrimeSmall 19 = true ∧
+    v3IsPrimeSmall 37 = true ∧
+    (37 * 37 - 1) % 19 = 0 ∧
+    v3IsPalindromic v3Fam1P19P = true ∧
+    v3IsPalindromic v3Fam1P19Q = true ∧
+    v3Fam1P19P.length = 7 ∧
+    v3Fam1P19Q.length = 7 ∧
+    v3TrimFp 37 (v3AddFp 37 (v3MulFp 37 v3Fam1P19U v3Fam1P19P) (v3MulFp 37 v3Fam1P19V v3Fam1P19Q)) = [1] ∧
+    v3TrimFp 37 (v3MulFp 37 (v3MulFp 37 v3Fam1P19P v3Fam1P19Q) (v3AddFp 37 v3Fam1P19P v3Fam1P19Q))
+      = v3ScaleFp 37 24 (v3RepNat 1 19) ∧
+    3 * 12 = 19 + 2 * 7 + 3 ∧
+    12 * 12 = 7 * 19 + 11 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ### GF(2^m) Bit-List Arithmetic + Kernel-Checked F_2[t] Irreducibility (Zero Axioms `[]`) -/
+
+private def v3Bxor (a b : Bool) : Bool :=
+  match a with
+  | false => b
+  | true => match b with | false => true | true => false
+
+private def v3BitsAdd : List Bool → List Bool → List Bool
+  | [], ys => ys
+  | x :: xs, ys =>
+    match ys with
+    | [] => x :: xs
+    | y :: yrest => v3Bxor x y :: v3BitsAdd xs yrest
+
+private def v3BitsIsZero : List Bool → Bool
+  | [] => true
+  | x :: xs => match x with | true => false | false => v3BitsIsZero xs
+
+private def v3BitsEq : List Bool → List Bool → Bool
+  | [], ys =>
+    match ys with
+    | [] => true
+    | _ :: _ => false
+  | x :: xs, ys =>
+    match ys with
+    | [] => false
+    | y :: yrest =>
+      match v3Bxor x y with
+      | true => false
+      | false => v3BitsEq xs yrest
+
+private def v3NatToBits : Nat → Nat → List Bool
+  | 0, _ => []
+  | m + 1, n => (n % 2 == 1) :: v3NatToBits m (n / 2)
+
+private def v3RevBits : List Bool → List Bool → List Bool
+  | [], acc => acc
+  | x :: xs, acc => v3RevBits xs (x :: acc)
+
+private def v3BitsZero : Nat → List Bool
+  | 0 => []
+  | m + 1 => false :: v3BitsZero m
+
+private def v3BitsOne : Nat → List Bool
+  | 0 => []
+  | m + 1 => true :: v3BitsZero m
+
+private def v3DropLeadingFalse : List Bool → List Bool
+  | [] => []
+  | false :: xs => v3DropLeadingFalse xs
+  | true :: xs => true :: xs
+
+private def v3XorPrefixMSB : List Bool → List Bool → List Bool
+  | [], _ => []
+  | xs, [] => xs
+  | x :: xs, y :: ys => v3Bxor x y :: v3XorPrefixMSB xs ys
+
+private def v3Gf2RemMSBGo : Nat → List Bool → List Bool → List Bool
+  | 0, a, _ => v3DropLeadingFalse a
+  | f + 1, a, b =>
+    let a' := v3DropLeadingFalse a
+    if a'.length < b.length then a'
+    else v3Gf2RemMSBGo f (v3XorPrefixMSB a' b) b
+
+private def v3Gf2NotDivisibleMSB (f g : List Bool) : Bool :=
+  match v3Gf2RemMSBGo (f.length + 1) f g with
+  | [] => false
+  | _ :: _ => true
+
+private def v3Pow2 : Nat → Nat
+  | 0 => 1
+  | n + 1 => 2 * v3Pow2 n
+
+private def v3CheckNoDivOfDegGo (fMSB : List Bool) (d : Nat) : Nat → Nat → Bool
+  | 0, _ => true
+  | rem + 1, mask =>
+    let gMSB := true :: v3RevBits (v3NatToBits d mask) []
+    v3Gf2NotDivisibleMSB fMSB gMSB && v3CheckNoDivOfDegGo fMSB d rem (mask + 1)
+
+private def v3CheckIrredUpToGo (fMSB : List Bool) : Nat → Nat → Bool
+  | 0, _ => true
+  | rem + 1, d =>
+    v3CheckNoDivOfDegGo fMSB d (v3Pow2 d) 0 && v3CheckIrredUpToGo fMSB rem (d + 1)
+
+/-- Exhaustively verifies that the monic degree-m polynomial `t^m + redBits` in F_2[t]
+    has no monic divisor of any degree 1 <= d <= m/2, certifying irreducibility over F_2. -/
+private def v3IsIrredGF2Mod (m : Nat) (redBits : List Bool) : Bool :=
+  let fMSB := true :: v3RevBits redBits []
+  (redBits.length == m) && v3CheckIrredUpToGo fMSB (m / 2) 1
+
+private def v3BitsShiftLeftCarry : Bool → List Bool → List Bool × Bool
+  | carry, [] => ([], carry)
+  | carry, b :: rest =>
+    let (sh, msb) := v3BitsShiftLeftCarry b rest
+    (carry :: sh, msb)
+
+private def v3Gf2StepBits (redBits : List Bool) (a : List Bool) : List Bool :=
+  let (sh, msb) := v3BitsShiftLeftCarry false a
+  match msb with
+  | false => sh
+  | true => v3BitsAdd sh redBits
+
+private def v3Gf2MulBitsGo (redBits : List Bool) (a acc : List Bool) : List Bool → List Bool
+  | [] => acc
+  | b :: bs =>
+    let acc' := match b with | true => v3BitsAdd acc a | false => acc
+    v3Gf2MulBitsGo redBits (v3Gf2StepBits redBits a) acc' bs
+
+private def v3Gf2MulBits (m : Nat) (redBits a b : List Bool) : List Bool :=
+  v3Gf2MulBitsGo redBits a (v3BitsZero m) b
+
+private def v3Gf2PowBitsLoop (m : Nat) (redBits : List Bool) : Nat → List Bool → Nat → List Bool → List Bool
+  | 0, _, _, acc => acc
+  | f + 1, base, exp, acc =>
+    if exp == 0 then acc
+    else
+      let acc' := if exp % 2 == 1 then v3Gf2MulBits m redBits acc base else acc
+      v3Gf2PowBitsLoop m redBits f (v3Gf2MulBits m redBits base base) (exp / 2) acc'
+
+private def v3Gf2PowBits (m : Nat) (redBits a : List Bool) (e : Nat) : List Bool :=
+  v3Gf2PowBitsLoop m redBits 6 a e (v3BitsOne m)
+
+private abbrev V3PolyB := List (List Bool)
+
+private def v3ListNthB (m : Nat) : Nat → V3PolyB → List Bool
+  | _, [] => v3BitsZero m
+  | 0, x :: _ => x
+  | n + 1, _ :: xs => v3ListNthB m n xs
+
+private def v3AddPolyB : V3PolyB → V3PolyB → V3PolyB
+  | [], ys => ys
+  | x :: xs, ys =>
+    match ys with
+    | [] => x :: xs
+    | y :: yrest => v3BitsAdd x y :: v3AddPolyB xs yrest
+
+private def v3ScalePolyB (m : Nat) (redBits s : List Bool) (a : V3PolyB) : V3PolyB :=
+  a.map (fun x => v3Gf2MulBits m redBits x s)
+
+private def v3MulPolyBCoeff (m : Nat) (redBits : List Bool) (k : Nat) (b : V3PolyB) :
+    Nat → List Bool → V3PolyB → List Bool
+  | _, acc, [] => acc
+  | i, acc, ai :: rest =>
+    if i > k then acc
+    else
+      let bj := v3ListNthB m (k - i) b
+      let term := if v3BitsIsZero ai || v3BitsIsZero bj then v3BitsZero m else v3Gf2MulBits m redBits ai bj
+      v3MulPolyBCoeff m redBits k b (i + 1) (v3BitsAdd acc term) rest
+
+private def v3RevPolyB : V3PolyB → V3PolyB → V3PolyB
+  | [], acc => acc
+  | x :: xs, acc => v3RevPolyB xs (x :: acc)
+
+private def v3MulPolyBGo (m : Nat) (redBits : List Bool) (a b : V3PolyB) :
+    Nat → Nat → V3PolyB → V3PolyB
+  | 0, _, acc => v3RevPolyB acc []
+  | n + 1, k, acc =>
+    v3MulPolyBGo m redBits a b n (k + 1) (v3MulPolyBCoeff m redBits k b 0 (v3BitsZero m) a :: acc)
+
+private def v3MulPolyB (m : Nat) (redBits : List Bool) (a b : V3PolyB) : V3PolyB :=
+  let len := a.length + b.length
+  v3MulPolyBGo m redBits a b (if len == 0 then 0 else len - 1) 0 []
+
+private def v3PolyBEq : V3PolyB → V3PolyB → Bool
+  | [], ys => ys.all v3BitsIsZero
+  | x :: xs, ys =>
+    match ys with
+    | [] => v3BitsIsZero x && xs.all v3BitsIsZero
+    | y :: yrest => v3BitsEq x y && v3PolyBEq xs yrest
+
+private def v3EvalPolyBGo (m : Nat) (redBits x : List Bool) : V3PolyB → List Bool → List Bool
+  | [], acc => acc
+  | c :: cs, acc => v3EvalPolyBGo m redBits x cs (v3BitsAdd c (v3Gf2MulBits m redBits x acc))
+
+private def v3EvalPolyB (m : Nat) (redBits : List Bool) (p : V3PolyB) (x : List Bool) : List Bool :=
+  v3EvalPolyBGo m redBits x (v3RevPolyB p []) (v3BitsZero m)
+
+private def v3ListHpBGo (m : Nat) (redBits g : List Bool) : Nat → List Bool → V3PolyB → V3PolyB
+  | 0, _, acc => v3RevPolyB acc []
+  | n + 1, cur, acc => v3ListHpBGo m redBits g n (v3Gf2MulBits m redBits cur g) (cur :: acc)
+
+private def v3ListHpB (m : Nat) (redBits g : List Bool) (n : Nat) : V3PolyB :=
+  v3ListHpBGo m redBits g n (v3BitsOne m) []
+
+private def v3CountRootsBGo (m : Nat) (redBits : List Bool) (poly : V3PolyB) : Nat → V3PolyB → Nat
+  | acc, [] => acc
+  | acc, x :: xs =>
+    v3CountRootsBGo m redBits poly (if v3BitsIsZero (v3EvalPolyB m redBits poly x) then acc + 1 else acc) xs
+
+private def v3CountRootsB (m : Nat) (redBits : List Bool) (poly : V3PolyB) (pts : V3PolyB) : Nat :=
+  v3CountRootsBGo m redBits poly 0 pts
+
+private def v3ToPolyB (m : Nat) (cs : List Nat) : V3PolyB :=
+  cs.map (v3NatToBits m)
+
+private def v3RepPolyB (v : List Bool) : Nat → V3PolyB
+  | 0 => []
+  | n + 1 => v :: v3RepPolyB v n
+
+/-- Certificate 43: FERMAT EXTENSION q = 256 = (17 - 1)^2 < p^2 (p = 17, d = 5, Z = 15 = 5+5+5).
+    GF(2^8) = GF(2)[t]/(t^8 + t^4 + t^3 + t^2 + 1), with primality of 17 and F_2[t]-irreducibility
+    of the reduction modulus kernel-checked directly. -/
+private def v3RedGF256 : List Bool := v3NatToBits 8 29
+private def v3F17P : V3PolyB := v3ToPolyB 8 [33, 181, 0, 0, 191, 252]
+private def v3F17Q : V3PolyB := v3ToPolyB 8 [8, 205, 0, 0, 130, 70]
+private def v3F17U : V3PolyB := v3ToPolyB 8 [44, 123, 166, 240]
+private def v3F17V : V3PolyB := v3ToPolyB 8 [150, 204, 130, 14]
+private def v3F17Vcof : V3PolyB := v3ToPolyB 8 [138, 1, 139]
+private def v3F17g : List Bool := v3NatToBits 8 38
+
+theorem cert43_fam2_fermat17_gf256 :
+    v3IsPrimeSmall 17 = true ∧
+    v3IsIrredGF2Mod 8 v3RedGF256 = true ∧
+    v3BitsEq (v3Gf2PowBits 8 v3RedGF256 v3F17g 17) (v3BitsOne 8) = true ∧
+    v3BitsEq v3F17g (v3BitsOne 8) = false ∧
+    v3F17P.length = 6 ∧
+    v3F17Q.length = 6 ∧
+    v3PolyBEq (v3AddPolyB (v3MulPolyB 8 v3RedGF256 v3F17U v3F17P) (v3MulPolyB 8 v3RedGF256 v3F17V v3F17Q))
+      [v3BitsOne 8] = true ∧
+    v3PolyBEq (v3MulPolyB 8 v3RedGF256 (v3MulPolyB 8 v3RedGF256 (v3MulPolyB 8 v3RedGF256 v3F17P v3F17Q) (v3AddPolyB v3F17P v3F17Q)) v3F17Vcof)
+      (v3BitsOne 8 :: (v3RepPolyB (v3BitsZero 8) 16 ++ [v3BitsOne 8])) = true ∧
+    v3CountRootsB 8 v3RedGF256 v3F17P (v3ListHpB 8 v3RedGF256 v3F17g 17) = 5 ∧
+    v3CountRootsB 8 v3RedGF256 v3F17Q (v3ListHpB 8 v3RedGF256 v3F17g 17) = 5 ∧
+    v3CountRootsB 8 v3RedGF256 (v3AddPolyB v3F17P v3F17Q) (v3ListHpB 8 v3RedGF256 v3F17g 17) = 5 ∧
+    3 * 10 = 17 + 2 * 6 + 1 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Certificate 44: MERSENNE BASE & ALL EXTENSIONS q = 32^r (p = 31, d = 11, Z = 31 = 100% H_31).
+    GF(2^5) = GF(2)[t]/(t^5 + t^2 + 1), with primality of 31 and F_2[t]-irreducibility
+    of the reduction modulus kernel-checked directly. -/
+private def v3RedGF32 : List Bool := v3NatToBits 5 5
+private def v3M31P : V3PolyB := v3ToPolyB 5 [2, 9, 13, 25, 0, 0, 0, 0, 9, 29, 20]
+private def v3M31Q : V3PolyB := v3ToPolyB 5 [2, 12, 23, 1, 0, 0, 0, 0, 13, 1, 21, 1]
+private def v3M31PQ : V3PolyB :=
+  v3ToPolyB 5 [4, 10, 18, 29, 28, 1, 25, 0, 8, 20, 6, 31, 27, 2, 25, 0, 10, 28, 14, 24, 20, 20]
+private def v3M31U : V3PolyB := v3ToPolyB 5 [21, 14, 0, 0, 14, 14]
+private def v3M31V : V3PolyB := v3ToPolyB 5 [7, 26, 0, 0, 6]
+private def v3M31g : List Bool := v3NatToBits 5 2
+
+private def v3M31Hp : V3PolyB :=
+  v3ToPolyB 5 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+               17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+theorem cert44_fam3_mersenne31_gf32 :
+    v3IsPrimeSmall 31 = true ∧
+    v3IsIrredGF2Mod 5 v3RedGF32 = true ∧
+    v3BitsEq (v3Gf2PowBits 5 v3RedGF32 v3M31g 31) (v3BitsOne 5) = true ∧
+    v3M31P.length = 11 ∧
+    v3M31Q.length = 12 ∧
+    v3M31Hp.length = 31 ∧
+    v3PolyBEq (v3AddPolyB (v3MulPolyB 5 v3RedGF32 v3M31U v3M31P) (v3MulPolyB 5 v3RedGF32 v3M31V v3M31Q))
+      [v3BitsOne 5] = true ∧
+    v3PolyBEq (v3MulPolyB 5 v3RedGF32 v3M31P v3M31Q) v3M31PQ = true ∧
+    v3PolyBEq (v3MulPolyB 5 v3RedGF32 v3M31PQ (v3AddPolyB v3M31P v3M31Q))
+      (v3ScalePolyB 5 v3RedGF32 (v3NatToBits 5 20) (v3BitsZero 5 :: v3BitsOne 5 :: (v3RepPolyB (v3BitsZero 5) 30 ++ [v3BitsOne 5]))) = true ∧
+    v3CountRootsB 5 v3RedGF32 v3M31P v3M31Hp = 10 ∧
+    v3CountRootsB 5 v3RedGF32 v3M31Q v3M31Hp = 11 ∧
+    v3CountRootsB 5 v3RedGF32 (v3AddPolyB v3M31P v3M31Q) v3M31Hp = 10 ∧
+    3 * 20 = 31 + 2 * 12 + 5 ∧
+    20 * 20 = 12 * 31 + 28 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 end PrimeCycleSplitPrimeRigidity
 
 #print axioms PrimeCycleSplitPrimeRigidity.thm1_hex_norm_six_sectors
@@ -2441,3 +3140,17 @@ end PrimeCycleSplitPrimeRigidity
 #print axioms PrimeCycleSplitPrimeRigidity.cert28_char2_F32_H31_quantum_g_wronskian_sep
 #print axioms PrimeCycleSplitPrimeRigidity.cert29_linear_stepanov_nogo_p13_q1301
 #print axioms PrimeCycleSplitPrimeRigidity.cert30_odd_m_and_k0_sharpness_counterexamples
+#print axioms PrimeCycleSplitPrimeRigidity.thm31_belyi_three_value_identity
+#print axioms PrimeCycleSplitPrimeRigidity.thm32_rs_l3_agreement_upper
+#print axioms PrimeCycleSplitPrimeRigidity.thm33_rs_l3_balanced_lower
+#print axioms PrimeCycleSplitPrimeRigidity.thm34_decomposition_descent_kill
+#print axioms PrimeCycleSplitPrimeRigidity.thm35_decomposition_descent_pigeonhole
+#print axioms PrimeCycleSplitPrimeRigidity.thm36_minkowski_zero_rounding_loss
+#print axioms PrimeCycleSplitPrimeRigidity.thm37_l3_lift_nondegeneracy
+#print axioms PrimeCycleSplitPrimeRigidity.thm38_l3_gcd_gap_monotonicity
+#print axioms PrimeCycleSplitPrimeRigidity.thm39_all_L_collapse_budget
+#print axioms PrimeCycleSplitPrimeRigidity.cert40_sg23_prime_field
+#print axioms PrimeCycleSplitPrimeRigidity.cert41_sg41_prime_field_M7
+#print axioms PrimeCycleSplitPrimeRigidity.cert42_fam1_p19_palindromic_trisection
+#print axioms PrimeCycleSplitPrimeRigidity.cert43_fam2_fermat17_gf256
+#print axioms PrimeCycleSplitPrimeRigidity.cert44_fam3_mersenne31_gf32

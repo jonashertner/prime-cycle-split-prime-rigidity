@@ -45,7 +45,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
-\fancyhead[L]{\footnotesize\textsc{Intrinsic Positive-Characteristic Rigidity on Split Prime Cycles}}
+\fancyhead[L]{\footnotesize\textsc{Characteristic-Threshold Dichotomy and Rigidity on Split Prime Cycles}}
 \fancyhead[R]{\footnotesize\thepage}
 
 \newtheoremstyle{plainclassic}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
@@ -64,8 +64,10 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\PP}{\mathbb{P}}
+\newcommand{\CO}{\mathcal{O}}
 \newcommand{\RS}{\mathrm{RS}}
 \newcommand{\MRS}{\mathrm{MRS}}
 \newcommand{\FRS}{\mathrm{FRS}}
@@ -81,6 +83,9 @@
 \newcommand{\Vol}{\mathrm{Vol}}
 \newcommand{\conv}{\mathrm{conv}}
 \newcommand{\ev}{\mathrm{ev}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\covol}{\mathrm{covol}}
+\newcommand{\charF}{\mathrm{char}}
 \newcommand{\ub}{\_\allowbreak}
 
 \begin{document}
@@ -88,8 +93,8 @@
 \thispagestyle{plain}
 
 \begin{center}
-  {\Large\bfseries Intrinsic Positive-Characteristic Rigidity and Structural\\[0.15em]
-  Boundaries on Split Prime Cycles}\\[0.85em]
+  {\Large\bfseries Characteristic-Threshold Dichotomy, Positive-Characteristic\\[0.15em]
+  Rigidity, and Structural Boundaries on Split Prime Cycles}\\[0.85em]
   {\large Jonas Hertner}\\[0.25em]
   {\small Independent researcher, Zurich, Switzerland;\ \url{https://jhertner.com}}\\[0.20em]
   {\small 30~December~2026}
@@ -97,26 +102,26 @@
 
 \vspace{0.3em}
 \begin{abstract}
-We study algebraic, geometric, and additive-combinatorial rigidity for prime-order multiplicative subgroups $H_p \subset \mathbb{F}_q^*$ over split prime fields $\mathbb{F}_q$ ($q$ prime, $p \mid q - 1$, polynomial field size $q$). In this regime, characteristic-zero cyclotomic lifting requires exponential field size, while prime fields lack proper subfields and Frobenius-trace collapse. Working directly in characteristic $q$, we prove seven positive rigidity results and map the exact structural boundaries for dense plain Reed-Solomon words.
+We prove a Characteristic-Threshold Dichotomy and develop positive-characteristic rigidity methods for prime-order multiplicative subgroups $H_p \subset \mathbb{F}_q^*$ ($p \mid q - 1$). For plain Reed-Solomon linear-gap list-decoding capacity $3A \le p + 2k + \varepsilon p$, the governing phase parameter is $\mathrm{char}(\mathbb{F}_q)$ versus $p$, not field size $|\mathbb{F}_q|$ versus $p$.
 
-First, we prove a prime-field differential toolkit (Theorem~1.1), a lattice-reduced Stepanov bound $|Z| \le 4\lceil(p h^2)^{1/3}\rceil$ for curves $x^b = P(x^a)$ in $H_p$ ($P(0) \neq 0$, $\deg P = h \ge 1$; trinomials $\le 4\lceil p^{1/3}\rceil$, Theorem~1.2), a Minkowski simplex-difference bound $\lfloor 2 t^{-1/(t-1)} p^{1 - 1/(t-1)}\rfloor$ giving unconditional sparse Reed-Solomon capacity (Theorem~1.3), and non-asymptotic bounds $E_+(H_N) \le 6 N^{5/2}$, $|H_N + H_N| \ge N^{3/2}/6$, and exponential sum decay $\le 6^{1/4} q^{1/4} N^{3/8}$ for every odd $N \ge 3$ and prime $q \ge N^{3/2}$ with $N \mid q - 1$ (Theorem~1.4). Second, prime-field Mason-Stothers rigidity gives exact $\theta$-Wronskian congruences modulo $X^p - 1$ (Theorem~2.1), while the quantum $g$-Wronskian $W_g$ yields nonvanishing and $\deg W_g \le mk - m(m - 1)$ in every characteristic, all six twisted $S_3$-Casoratian bounds for $1 \le D < p$ (separating prime $H_p$ from composite $H_{3D}$), and sharp all-dimension capacity $(m + 1)(\mu - m + 1)A + m(m - 1) \le (\mu - m + 1)N + mk$ for both $\mu$-folded RS ($\mu \le \mathrm{ord}(g)$) and multiplicity-$\mu$ RS ($q > k$), unconditionally at $m = 2$ for $k \ge 1$ and crossing half-rate Johnson at $m = 2, 3, 4$ (Theorem~2.2). Third, a four-line Cyclic-Arc Stabilizer Lemma (Lemma~3.1) yields Stickelberger-Tate dimension bounds on $A_{e, d} = \ker(\mathrm{Jac}(C_{e, d}) \to \mathrm{Jac}(C_{e, d}/\mu_p))$ for $C_{e, d} : y^e = c X^d(X^p - 1)$ when $ep \mid q - 1$ (sharp at $p = 5$ via $\mathbb{Q}(\sqrt{-15})$) and on the primitive part of $A_{e, d}$ when $q \equiv -1 \pmod e$ (supersingular iff $e$ is odd and $2d \equiv -p \pmod e$, with Weil-maximal $C_{3, p \bmod 3}$, Theorem~3.2). This implies unconditional multi-word square-residual rigidity $\prod_{i=1}^m (F - \lambda_i G) \neq c X^d(X^p - 1)J^2$ for every even $4 \le m \le p - 1$ (and homogenized odd forms, including $FG(F - G)(F - \lambda G)$) over every split prime field (Corollary~3.4), with explicit coprime odd-$m$ counterexamples proving parity sharpness.
+At $\mathrm{char}(\mathbb{F}_q) \le 2p + 1$, unconditional linear-gap capacity fails across every polynomial field size $q = \Theta(p^C)$ ($C \ge 1$). Over extension fields, four explicit families reach $\varepsilon \in [(s - 1)/s^2, 1/3]$, highlighted by a palindromic cyclotomic trisection $\Phi_p(X) = c^{-1} P Q (P + Q)$ in $\mathbb{F}_{2p-1}[X]$ at $q = (2p - 1)^{2r}$ with an exact Perfect-Sidon Theorem $E_+(H_p) = 2p^2 - p$ showing that Sidon-floor additive energy and Fourier decay alone cannot force capacity (Theorem~7.2), alongside Fermat, Mersenne, and Repunit/Affine-Borel towers (Theorem~7.3). Over prime fields $q = 2p + 1$ (zero proper subfields), Redei-Chebyshev Norm-1 Descent yields coprime $P, Q \in \mathbb{F}_q[X]$ with $P Q (P + Q) \mid (X^p - 1)$ for every Sophie Germain prime $p \ge 11$ and divisor $M \ge 7$ of $2(p + 1)$, giving $Z - 2d = 2(p + 1)/M > 0$ ($p \ge 11$) and strict RS violations $3A > p + 2k$ for all $p \ge 23$ (best $M \ge 7$, $\varepsilon \le 2/7$) and $p \ge 29$ (universal $M = 12$, $\varepsilon = 1/6$; Theorem~7.5). Conversely, at $\mathrm{char}(\mathbb{F}_q) \ge p^2$, Decomposition Descent (Theorem~8.1) and tame monodromy classification (Corollary~8.2, via companion correspondence rigidity) eliminate every decomposable and non-alternating primitive genus-0 cover, isolating generic $A_{d_0}/S_{d_0}$ (or dihedral $g_0$ of degree $d_0/2$) monodromy. For large split primes, Minkowski degree-padding transfer slashes characteristic-zero thresholds from $p^{p^2/2}$ to single-exponential $q \ge p^{\frac{3(1 - \delta')}{\delta - \delta'}(p - 1)}$ (refined via Parseval and Markov to $(C_\delta p)^{\frac{2 + o(1)}{\delta}p}$, giving cutoffs $q \ge p^{30(p - 1)}$; Theorem~9.1, Proposition~9.3) and $q \ge p^{\frac{C(L)}{\delta}(p - 1)}$ for all $L \ge 3$ (Theorem~9.4).
 
-Conversely, we prove composite-$H_{3D}$ and $\mathrm{PGL}_2(\mathbb{F}_{t^2})$-inverted subfield barriers ($E_+(S') = 3t^2 - 5t + 3$ odd, $3t^2 - 2t$ char~2, projective Bombieri-Weil $\le 2\sqrt{t}$, Theorem~1.5), prove Dihedral Codimension-Halving with $\mathrm{Stab}_{\mathrm{PGL}_2(\overline{\mathbb{F}_q})}(H_p) = D_{2p}$ sharpness (Theorem~6.1) yielding perfect-Sidon witnesses past $q > p^{11}$ ($p = 29, A^2 - kp = +6$) and full-cycle swap witnesses past $15 p^4$ ($p = 19$) and $p = 13$, and prove a linear multi-shift Stepanov injectivity obstruction (Theorem~6.2). Manuscript proofs are paired with 36 zero-axiom Lean~4.37.1 theorems (leanchecker verified), an exact Python verifier, and a strict C99 phase-boundary engine.
+Directly in characteristic $q$, we also prove a prime-field differential toolkit (Theorem~1.1), the two-character curve bound $|Z| \le 4\lceil(p h^2)^{1/3}\rceil$ (Theorem~1.2), Minkowski sparse RS capacity (Theorem~1.3), explicit energy $E_+(H_N) \le 6 N^{5/2}$ ($q \ge N^{3/2}$, Theorem~1.4), Mason-Stothers $\theta$-congruences (Theorem~2.1), quantum-$g$ Wronskian nonvanishing, twisted $S_3$-Casoratians, and sharp all-dimension folded and multiplicity RS capacity (Theorem~2.2), Cyclic-Arc Stabilizer and Stickelberger-Tate Kummer rigidity yielding unconditional even-$m$ square-residual rigidity with odd-$m$ sharpness (Theorem~3.2, Corollary~3.4), composite-$H_{3D}$ and $\mathrm{PGL}_2$-inverted subfield barriers (Theorem~1.5), Dihedral Codimension-Halving with $\mathrm{Stab}_{\mathrm{PGL}_2(\overline{\mathbb{F}_q})}(H_p) = D_{2p}$ sharpness giving perfect-Sidon witnesses past $q > p^{11}$ ($p = 29, A^2 - kp = +6$; Theorem~6.1), and a linear multi-shift Stepanov no-go (Theorem~6.2). Proofs are paired with 50 zero-axiom Lean~4.37.1 theorems (leanchecker verified), an exact Python verifier, and a strict C99 engine.
 \end{abstract}
 
 \section{Introduction and Summary of Results}
 \label{sec:intro}
 
-Let $p \ge 3$ be an odd prime, let $q$ be a prime with $p \mid q - 1$, and let $H_p \subset \F_q^*$ be the unique multiplicative subgroup of order $p$. Questions about polynomial vanishing, sparse equations, additive structure, algebraic curve covers, and list decoding of Reed-Solomon codes evaluated on $H_p$ behave very differently depending on the size and structure of the ambient field.
+Let $p \ge 3$ be an odd prime, let $\F_q$ be a finite field containing the unique multiplicative subgroup $H_p \subset \F_q^*$ of order $p$ (so $p \mid q - 1$), and focus primarily on split prime fields ($q$ prime, $p \mid q - 1$) alongside their prime-power extensions. Questions about polynomial vanishing, sparse equations, additive structure, algebraic curve covers, and list decoding of Reed-Solomon codes evaluated on $H_p$ behave sharply differently across field characteristics and field sizes.
 
-In characteristic zero, Chebotarev's theorem on the cyclotomic field $\Q(\zeta_p)$ forbids vanishing Fourier minors on $H_p$. Transferring exact polynomial-rank lower bounds from $\Z[\zeta_p]$ to $\F_q$ by reduction modulo a split prime ideal requires $q$ to avoid all prime factors of the relevant Sylvester determinants, forcing exponential field size $q \ge 2^{\Omega(p)}$. At the opposite extreme, over composite-degree extension fields such as $\F_{2^m}$, proper subfields and the Frobenius map allow low-degree subspace polynomials and Frobenius powering to collapse list-decoding radii below the Johnson bound. Over a prime field $\F_q$ of polynomial size $q = p^{O(1)}$, neither mechanism is present: there are no proper subfields, no nontrivial field automorphisms, and no direct characteristic-zero rank transfer.
+In characteristic zero, Chebotarev's theorem on the cyclotomic field $\Q(\zeta_p)$ forbids vanishing Fourier minors on $H_p$, and characteristic-zero prime-cycle capacity theorems hold at every list size $L \ge 3$~\cite{HertnerCompanion2026}. Naive transfer of polynomial-rank lower bounds from $\Z[\zeta_p]$ to a split prime field $\F_q$ via Sylvester-determinant Hadamard bounds requires quadratic-exponential field size $q > p^{p^2/2}$. At the opposite extreme, over finite fields of small characteristic, Frobenius and norm-1 torus geometry collapse plain Reed-Solomon list-decoding radii below both the $L = 3$ capacity bound and the Johnson bound even when the ambient field size $q = \Theta(p^C)$ is an arbitrarily high polynomial in $p$.
 
-This paper develops intrinsic positive-characteristic methods operating directly inside $\F_q[X]$ down to linear field size $q \ge 2p + 1$ (or $q > k$ for multiplicity codes), and maps the sharp boundary between what these methods prove unconditionally and what fails or remains open for arbitrary dense plain Reed-Solomon codewords.
+This paper establishes two complementary pillars. First, we develop intrinsic positive-characteristic methods operating directly inside $\F_q[X]$ down to linear field size $q \ge 2p + 1$ (or $q > k$ for multiplicity codes), proving unconditional curve, sparse-RS, additive-energy, quantum-Wronskian folded/multiplicity-RS, and Stickelberger-Tate Kummer rigidity theorems while mapping exact dihedral and Stepanov structural boundaries (Sections~\ref{sec:mrs} to~\ref{sec:barriers}). Second, we establish a sharp \emph{Characteristic-Threshold Dichotomy} for dense plain ($\mu = 1$) linear-gap capacity $3A \le p + 2k + \varepsilon p$: refuting unconditional linear-gap capacity at $\charF(\F_q) \le 2p + 1$ across all polynomial field sizes $q = \Theta(p^C)$ (including prime fields $q = 2p + 1$ with zero proper subfields, Section~\ref{sec:dichotomy}), eliminating every decomposable and non-alternating primitive genus-0 cover at $\charF(\F_q) \ge p^2$ via Decomposition Descent and tame monodromy classification (Section~\ref{sec:monodromy}), and proving a universal all-$L$ single-exponential Minkowski degree-padding transfer at $q \ge p^{O_{L, \delta}(p)}$ (Section~\ref{sec:minkowski}).
 
 \subsection{Notation and Conventions}
 \label{subsec:notation}
 
-Throughout, $q$ denotes a prime and $\F_q$ the prime field of $q$ elements (except where an arbitrary finite field $\F_q$ of any characteristic is explicitly allowed, as in Theorem~\ref{thm:quantum-capacity}(a) and~(c), or a quadratic extension $\F_{t^2}$ in Theorem~\ref{thm:barriers}(b)). For an integer $N \ge 3$ dividing $q - 1$, $H_N \subset \F_q^*$ denotes the multiplicative subgroup of order $N$. For a subset $S$ of a finite field, the representation function of $S + S$ is $r_{S + S}(z) = |\{(x, y) \in S^2 : x + y = z\}|$, and the additive energy is
+Throughout Sections~\ref{sec:intro} to~\ref{sec:barriers}, $q$ denotes a prime and $\F_q$ the prime field of $q$ elements (except where an arbitrary finite field $\F_q$ of any characteristic is explicitly allowed, as in Theorem~\ref{thm:quantum-capacity}(a) and~(c), or a quadratic extension $\F_{t^2}$ in Theorem~\ref{thm:barriers}(b)). In Sections~\ref{sec:dichotomy} and~\ref{sec:monodromy}, $\F_q$ denotes an arbitrary finite field of prime-power order $q$ with $p \mid q - 1$ (explicitly specifying prime fields $q$ versus extensions $q = \ell^r$), while Section~\ref{sec:minkowski} works over split prime fields $q \equiv 1 \pmod p$. For an integer $N \ge 3$ dividing $q - 1$, $H_N \subset \F_q^*$ denotes the multiplicative subgroup of order $N$. For a subset $S$ of a finite field, the representation function of $S + S$ is $r_{S + S}(z) = |\{(x, y) \in S^2 : x + y = z\}|$, and the additive energy is
 \[
   E_+(S) := \sum_{z} r_{S + S}(z)^2 = |\{(x_1, x_2, x_3, x_4) \in S^4 : x_1 + x_2 = x_3 + x_4\}|.
 \]
@@ -222,28 +227,32 @@ Neither subgroup additive energy bounds (including the optimal Sidon floor $2N^2
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:dihedral} further proves $\Stab_{\PGL_2(\overline{\F_q})}(H_p) = D_{2p}$ for all odd primes $p \ge 5$ and all split primes $q \equiv 1 \pmod p$, showing that M\"obius folding can at most halve codimension (leaving linear gaps $G = \varepsilon p$ with linear codimension $\ge \varepsilon p / 2 - 1$), while Theorem~\ref{thm:stepanov-nogo} proves an exact injectivity no-go for linear multi-shift Stepanov polynomials without multiplicity. Table~\ref{tab:landscape} summarizes the complete split-prime landscape.
+Theorem~\ref{thm:dihedral} further proves $\Stab_{\PGL_2(\overline{\F_q})}(H_p) = D_{2p}$ for all odd primes $p \ge 5$ and all split primes $q \equiv 1 \pmod p$, showing that M\"obius folding can at most halve codimension (leaving linear gaps $G = \varepsilon p$ with linear codimension $\ge \varepsilon p / 2 - 1$), while Theorem~\ref{thm:stepanov-nogo} proves an exact injectivity no-go for linear multi-shift Stepanov polynomials without multiplicity. Sections~\ref{sec:dichotomy}, \ref{sec:monodromy}, and~\ref{sec:minkowski} then complete the Characteristic-Threshold Dichotomy for dense plain linear-gap capacity: refuting $3A \le p + 2k + \varepsilon p$ at $\charF(\F_q) \le 2p + 1$ across all polynomial field sizes $q = \Theta(p^C)$ (including prime fields $q = 2p + 1$ and the Perfect-Sidon barrier $E_+(H_p) = 2p^2 - p$ at $q_0 = (2p - 1)^2$), classifying all surviving large-characteristic covers at $\charF(\F_q) \ge p^2$ down to generic $A_{d_0}/S_{d_0}$ monodromy, and slashing characteristic-zero transfer to single-exponential $q \ge p^{O_{L, \delta}(p)}$ for all $L \ge 3$. Table~\ref{tab:landscape} summarizes the complete landscape.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of proved regimes, refuted small-excess hypotheses, and the open asymptotic frontier on split prime cycles $H_p \subset \F_q^*$ ($q$ prime, $p \mid q - 1$).}
+\caption{Summary of proved regimes, characteristic-threshold refutations, monodromy classification, and the sole remaining open window on prime-order cycles $H_p \subset \F_q^*$ ($p \mid q - 1$).}
 \label{tab:landscape}
-\footnotesize
-\setlength{\tabcolsep}{2.6pt}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Regime & Field size & Status & Result \\
+Regime & Characteristic / Field size & Status & Result \\
 \midrule
-Two-character curve $x^b = P(x^a)$ & Every $q \equiv 1 \pmod p$ & Proved & $|Z| \le 4 \lceil (p h^2)^{1/3} \rceil$ (Thm.~\ref{thm:curve-bound}) \\
-Sparse RS / $t$-nomial differences & Every $q \equiv 1 \pmod p$ & Proved & $A/p \le 1/L + O(L p^{-1/(t-1)})$ (Thm.~\ref{thm:tnomial}) \\
+Two-character curve $x^b = P(x^a)$ & Prime $q \equiv 1 \pmod p$ & Proved & $|Z| \le 4 \lceil (p h^2)^{1/3} \rceil$ (Thm.~\ref{thm:curve-bound}) \\
+Sparse RS / $t$-nomial differences & Prime $q \equiv 1 \pmod p$ & Proved & $A/p \le 1/L + O(L p^{-1/(t-1)})$ (Thm.~\ref{thm:tnomial}) \\
 Subgroup energy $E_+(H_N)$ ($N$ odd) & Prime $q \ge N^{3/2}$ & Proved & $E_+(H_N) \le 6 N^{5/2}$ (Thm.~\ref{thm:hbk}) \\
 All-dim Folded / Multiplicity RS & $\ord(g) > k$ / $q > k$ & Proved & Sharp cap \eqref{eq:all-dim-cap} (Thm.~\ref{thm:quantum-capacity}) \\
-Twisted $S_3$-Casoratians ($1 \le D < p$) & Every $q \equiv 1 \pmod p$ & Proved & $m_{\mathrm{id}} \le 2D - 2$, $m_\pi \le 2D$ (Thm.~\ref{thm:quantum-capacity}) \\
+Twisted $S_3$-Casoratians ($1 \le D < p$) & Prime $q \equiv 1 \pmod p$ & Proved & $m_{\mathrm{id}} \le 2D - 2$, $m_\pi \le 2D$ (Thm.~\ref{thm:quantum-capacity}) \\
 Kummer $A_{e, d}$ ($f = 1$; $f = 2$ prim.) & $q \equiv \pm 1 \pmod e$ & Proved & $\dim B \ge (p-1)/2, \lceil(p-1)/4\rceil$ (Thm.~\ref{thm:stickelberger}) \\
-Even-$m$ square residuals ($4 \le m < p$) & Every $q \equiv 1 \pmod p$ & Proved & No nonconstant $F/G$, $D \ge 1$ (Cor.~\ref{cor:even-m}) \\
-Exception-free constant gap $G \le 4$ & Past $q > p^{11}$ & Falsified & $(29, 1.62 \cdot 10^{16})$, $(19, 1.99 \cdot 10^6)$ (Thm.~\ref{thm:dihedral}) \\
-Linear multi-shift Stepanov & Every $q \equiv 1 \pmod p$ & Refuted & $\ker(\ev_{H_p} \circ \Phi) = \ker(\Phi)$ (Thm.~\ref{thm:stepanov-nogo}) \\
-Dense plain ($\mu = 1$) linear gap & $q = p^{O(1)}$, $p \to \infty$ & Open & Generic squarefree $Q$, $\deg Q = 3D - p$ \\
+Even-$m$ square residuals ($4 \le m < p$) & Prime $q \equiv 1 \pmod p$ & Proved & No nonconstant $F/G$, $D \ge 1$ (Cor.~\ref{cor:even-m}) \\
+Exception-free constant gap $G \le 4$ & Prime $q > p^{11}$ & Falsified & $(29, 1.62 \cdot 10^{16})$, $(19, 1.99 \cdot 10^6)$ (Thm.~\ref{thm:dihedral}) \\
+Linear multi-shift Stepanov & Prime $q \equiv 1 \pmod p$ & Refuted & $\ker(\ev_{H_p} \circ \Phi) = \ker(\Phi)$ (Thm.~\ref{thm:stepanov-nogo}) \\
+Plain linear gap, extension fields & $\charF(\F_q) < 2p$, $q = \Theta(p^C)$ & Refuted & 4 families, $\varepsilon \le 1/3$, Sidon (Thms.~\ref{thm:fam1}-\ref{thm:fam235}) \\
+Plain linear gap, prime $q = 2p + 1$ & Sophie Germain $p \ge 23$ & Refuted & Redei-Chebyshev, $\varepsilon \le 2/7$ (Thm.~\ref{thm:sg-prime-field}) \\
+Structured / non-$A_{d_0}, S_{d_0}$ covers & $\charF(\F_q) \ge p^2$ & Ruled out & Descent + monodromy (Thm.~\ref{thm:descent}, Cor.~\ref{cor:monodromy}) \\
+Plain all-$L$ capacity (transfer) & Prime $q \ge p^{O_{L, \delta}(p)}$ & Proved & Single-exp lift (Thms.~\ref{thm:minkowski-l3}, \ref{thm:minkowski-all-L}) \\
+Plain linear gap, generic $A_d/S_d$ & $4p + 1 \le q < p^{O_\delta(p)}$ & Open & Sole surviving window (Rem.~\ref{rem:transfer-barrier}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -798,37 +807,393 @@ Two related obstructions sharpen Theorem~\ref{thm:stepanov-nogo}:
   \item \emph{Multihomogeneous ideal floor $3D$:} For $r$ shifts $g^{s_1}, \dots, g^{s_r}$, any multihomogeneous polynomial in $(u_1, v_1; \dots; u_r, v_r)$ vanishing on all $3^r$ color tuples $\{[0 : 1], [1 : 0], [1 : -1]\}^r \subset (\PP^1)^r$ lies in the ideal $\langle u_i v_i (u_i + v_i) : 1 \le i \le r \rangle$, whose minimum substituted degree in $(F_0(g^{s_i} X), F_1(g^{s_i} X))$ is $3D$, which cannot beat $D \ge p/3$.
   \item \emph{Obstruction to transferring characteristic-zero $(1 - \zeta_p)$-adic collapse:} Although $\ker(D_g) = \F_q[X^p]$ mirrors $\ker(d/dx) = \F_p[x^p]$, characteristic-zero cyclotomic proofs rely on the ramified prime $\mathfrak{p} = (1 - \zeta_p)$ collapsing all $p$ points of $H_p$ to $x = 1 \in \F_p$ so that colorings become $(x - 1)$-adic Taylor approximations to $\log(x)^r$. In $\F_q$ ($q \equiv 1 \pmod p$), $H_p$ consists of $p$ separated points with no collapsing valuation, and the discrete-logarithm interpolation polynomial on $H_p$, $L_g(X) = \frac{p - 1}{2} + \sum_{k=1}^{p-1} (g^{-k} - 1)^{-1} X^k$, has maximal degree $p - 1$.
 \end{enumerate}
-Consequently, proving an unconditional linear-gap lower bound $D/p \ge 1/3 + \varepsilon_0$ (or asymptotic capacity $D/p \ge 1/2 - o(1)$) for arbitrary dense plain ($\mu = 1$) triples $F_0 F_1 F_2 = (X^p - 1) Q(X)$ with generic squarefree residuals $Q(X)$ of degree $3D - p = \Theta(p)$ over split prime fields of polynomial size $q = p^C$ remains open. Every linear-gap violation must kill $\Theta(\varepsilon p)$ independent minors of the Sylvester matrix modulo $q$, and both counting heuristics ($q_{\mathrm{crit}} = 3^{1/\varepsilon}$) and our C99 phase-boundary census show zero violations at $D \le 0.38 p$ for $q \ge p^2$.
+Consequently, proving an unconditional linear-gap lower bound $D/p \ge 1/3 + \varepsilon_0$ (or asymptotic capacity $D/p \ge 1/2 - o(1)$) for arbitrary dense plain ($\mu = 1$) triples $F_0 F_1 F_2 = (X^p - 1) Q(X)$ with generic squarefree residuals $Q(X)$ of degree $3D - p = \Theta(p)$ over split prime fields of polynomial size $q = p^C$ ($C \ge 2$) remains open. Sections~\ref{sec:dichotomy} to~\ref{sec:minkowski} now show why this open window sits strictly between $\charF(\F_q) = 2p + 1$ and $q = p^{O_\delta(p)}$, and isolate its exact monodromy structure.
+\end{remark}
+
+\section{Characteristic-Threshold Dichotomy: Linear-Gap Refutations at \texorpdfstring{$\charF(\F_q) \le 2p + 1$}{char(Fq) <= 2p + 1}}
+\label{sec:dichotomy}
+
+We now show that for dense plain ($\mu = 1$) Reed-Solomon codes evaluated on prime-order subgroups $H_p \subset \F_q^*$, the governing threshold for linear-gap $L = 3$ list-decoding capacity $3A \le p + 2k + \varepsilon p$ is the characteristic $\charF(\F_q)$ relative to $p$, not the ambient field size $|\F_q|$ relative to $p$. Whenever $\charF(\F_q) \le 2p + 1$, unconditional linear-gap capacity fails across arbitrarily high polynomial field sizes $q = \Theta(p^C)$, both over extension fields (even at the exact Sidon additive-energy floor $E_+(H_p) = 2p^2 - p$) and over Sophie Germain prime fields $q = 2p + 1$ (which have zero proper subfields).
+
+\subsection{Exact \texorpdfstring{$L = 3$}{L = 3} Equivalence, Belyi Pullback, and Coefficient-Field Descent}
+\label{subsec:l3-equiv}
+
+In this section and Section~\ref{sec:monodromy}, we use dimension $k$ for plain Reed-Solomon codes $\F_q[X]_{< k}$ (polynomials of degree strictly less than $k$, matching standard coding conventions; thus degree $d$ corresponds to dimension $k = d + 1$). For coprime $P, Q \in \F_q[X]$ of degree $\max(\deg P, \deg Q) = d$, write
+\[
+  Z_{H_p}(P, Q) := |Z_{H_p}(P)| + |Z_{H_p}(Q)| + |Z_{H_p}(P + Q)|,
+\]
+where $Z_{H_p}(F) := \{x \in H_p : F(x) = 0\}$. For a nonconstant rational function $f = N/D \in \overline{\F_q}(X)$ of degree $d$ ($\gcd(N, D) = 1$), write $Z_{H_p}(f) := |f^{-1}(0) \cap H_p| + |f^{-1}(1) \cap H_p| + |f^{-1}(\infty) \cap H_p|$ (so $Z_{H_p}(P, Q) = Z_{H_p}(-P/Q)$).
+
+\begin{proposition}[Exact $L = 3$ Equivalence, Belyi Pullback, and Coefficient-Field Descent]
+\label{prop:l3-equiv}
+Let $p \ge 5$ be an odd prime and let $\F_q$ be any finite field with $p \mid q - 1$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Agreement-to-$Z(P, Q)$ equivalence.)} Let $f_1, f_2, f_3 \in \F_q[X]_{< k}$ be distinct codewords agreeing with $y \colon H_p \to \F_q$ on $A_1, A_2, A_3 \subseteq H_p$. Set $G := \gcd(f_1 - f_2, f_2 - f_3)$ of degree $g := \deg G$, $P := (f_1 - f_2)/G$, $Q := (f_2 - f_3)/G$, and $d := \max(\deg P, \deg Q) \le k - 1 - g$. Then
+  \[
+    (|A_1| + |A_2| + |A_3|) - (p + 2k) \le Z_{H_p}(P, Q) - 2d - 2.
+  \]
+  Conversely, given coprime $P, Q \in \F_q[X]$ of degree $d$ with $|Z_{H_p}(P)| = |Z_{H_p}(Q)| = |Z_{H_p}(P + Q)| = d$ and $3d \le p$, the distinct codewords $(f_1, f_2, f_3) = (0, P, -Q)$ of dimension $k = d + 1$ admit an explicit received word $y \colon H_p \to \F_q$ with balanced minimum agreement $A = 2d + \lfloor (p - 3d)/3 \rfloor$ satisfying $3A - (p + 2k) \ge d - 4$.
+  \item \emph{(Universal $3$-value Belyi pullback.)} For any nonconstant rational function $f(X) = N(X)/D(X)$ of degree $d$ over any field $K$ ($\gcd(N, D) = 1$) and any three pairwise distinct values $c_0, c_1, c_2 \in K$, the polynomials
+  \[
+    P(X) := (c_1 - c_2)(N(X) - c_0 D(X)), \qquad Q(X) := (c_2 - c_0)(N(X) - c_1 D(X))
+  \]
+  are coprime and satisfy $P(X) + Q(X) = -(c_0 - c_1)(N(X) - c_2 D(X))$ identically, hence $Z_{H_p}(P, Q) = \sum_{j=0}^2 |f^{-1}(c_j) \cap H_p|$.
+  \item \emph{(Coefficient-field descent and extension propagation.)} Let $\F_{q_0}$ be the minimal finite field containing $H_p$. Because $\F_{q_0^r}^*$ is cyclic for every integer $r \ge 1$, $H_p \subset \F_{q_0}^*$ is the unique subgroup of order $p$ in $\F_{q_0^r}^*$. Every plain RS counterexample $(f_1, f_2, f_3, y)$ over $\F_{q_0}$ therefore embeds verbatim into $\F_{q_0^r}$ (and $\overline{\F_{q_0}}$) with unchanged $(p, k, A, d, Z_{H_p})$, achieving arbitrarily high polynomial field size $q = q_0^r = \Theta(p^C)$ for every $C \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Partition $H_p$ by agreement multiplicity $n_0 + n_1 + n_2 + n_3 = p$. Triple agreements vanish in $G$, so $n_3 \le g$; double agreements vanish in $P$, $Q$, or $P + Q$ (and not in $G$), so $n_2 \le Z_{H_p}(P, Q)$. Therefore $|A_1| + |A_2| + |A_3| = 3 n_3 + 2 n_2 + n_1 \le p + Z_{H_p}(P, Q) + 2g$ (exact factor $2g$ on triple agreements, kernel-checked in \texttt{thm32\ub rs\ub l3\ub agreement\ub upper}), and $2d + 2g + 2 \le 2k$ yields the upper bound. Conversely, setting $y = 0$ on $Z_{H_p}(P) \sqcup Z_{H_p}(Q)$, $y = P(x) = -Q(x)$ on $Z_{H_p}(P + Q)$, and splitting the remaining $p - 3d$ points cyclically among $f_1, f_2, f_3$ gives $A = 2d + \lfloor (p - 3d)/3 \rfloor$ and $3A - (p + 2k) \ge d - 4$ (\texttt{thm33\ub rs\ub l3\ub balanced\ub lower}).
+
+(b) Expanding $(c_1 - c_2)(N - c_0 D) + (c_2 - c_0)(N - c_1 D) + (c_0 - c_1)(N - c_2 D) = 0$ is immediate (\texttt{thm31\ub belyi\ub three\ub value\ub identity}), and $\gcd(P, Q) = 1$ follows from $c_0 \neq c_1$ and $\gcd(N, D) = 1$. Part~(c) follows immediately from cyclicity of $\F_{q_0^r}^*$.
+\end{proof}
+
+\subsection{Extension-Field Counterexample Families and the Exact Perfect-Sidon Barrier}
+\label{subsec:ext-families}
+
+Our first family lives over quadratic extensions $\F_{\ell^2}$ with $\ell = 2p - 1$ (minimal field size $q_0 = (2p - 1)^2 \approx 4p^2$, extending to every $q = \ell^{2r} = \Theta(p^C)$). It simultaneously shatters plain $L = 3$ linear-gap capacity up to the theoretical floor $\varepsilon \to 1/3$ and attains the literal Sidon additive-energy floor $E_+(H_p) = 2p^2 - p$.
+
+\begin{theorem}[{Palindromic Cyclotomic Trisection in $\F_{2p-1}[X]$ and Perfect-Sidon Barrier}]
+\label{thm:fam1}
+Let $p \ge 5$ be an odd prime such that $\ell := 2p - 1$ is an odd prime power, and let $q = \ell^{2r}$ ($r \ge 1$, minimal field $q_0 = \ell^2 \approx 4p^2$). Let $T_1 := \{y \in \F_{\ell^2}^* : y^{\ell + 1} = 1\} = H_p \sqcup (-H_p)$, fix a primitive element $g$ of $\F_\ell^*$, and pick $\alpha \in \F_{\ell^2} \setminus \F_\ell$ with $\alpha^2 = \Delta \in \F_\ell^* \setminus (\F_\ell^*)^2$. Under the Cayley isomorphism $\phi(u) := (u - \alpha)/(u + \alpha) \colon \PP^1(\F_\ell) \xrightarrow{\sim} T_1$, the involution $y \mapsto -y$ corresponds to $u \mapsto \Delta / u$, whose invariant $t := \frac{u^2 + \Delta}{2u}$ satisfies $\phi(t) = \phi(u)^2 = x \in H_p$, i.e.\ $2t = u + \Delta/u = 2\alpha \frac{1 + x}{1 - x}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Case~1: $3 \nmid \ell$, hence $p \equiv 1 \pmod 6$, covering every prime $\ell = 2p - 1$ and all odd prime powers with $3 \nmid \ell$.)} Set $e := (p - 1)/3 = (\ell - 1)/6$ (even), $\Delta := g^3$ (nonsquare and cube, so $\Delta^e = -1$), and $\zeta_6 := g^e \in \F_\ell^*$. Define the homogenized Dickson polynomial
+  \[
+    N(X) := (1 - X)^e D_e\!\left(2\alpha \frac{1 + X}{1 - X},\, \Delta\right),
+  \]
+  where $D_0(z, \Delta) = 2$, $D_1(z, \Delta) = z$, $D_n(z, \Delta) = z D_{n-1}(z, \Delta) - \Delta D_{n-2}(z, \Delta)$. Because $e$ is even, $N(X)$ descends to the base field $\F_\ell[X]$, is palindromic of exact degree $e$, and its dehomogenized ratio $N(X)/(1 - X)^e$ evaluates on $H_p \setminus \{1\}$ to $u^e + (\Delta/u)^e = u^e - u^{-e} \in \{0, +c_1, -c_1\}$ where $c_1 := 2\zeta_6 - 1 \in \F_\ell^*$, with each of the three fibers of exact size $e$. Setting $P(X) := N(X) - c_1(1 - X)^e$ and $Q(X) := N(X) + c_1(1 - X)^e$ yields coprime palindromic polynomials $P, Q, P + Q = 2N \in \F_\ell[X]$ of exact degree $d = (p - 1)/3$ satisfying the exact cyclotomic trisection identity in $\F_\ell[X]$:
+  \[
+    P(X) Q(X) (P(X) + Q(X)) = c \cdot \Phi_p(X) = c \cdot \frac{X^p - 1}{X - 1} \qquad (c \in \F_\ell^*).
+  \]
+  Hence $Z_{H_p}(P, Q) = 3d = p - 1$, $Z_{H_p}(P, Q) - 2d = (p - 1)/3$ ($\varepsilon \to 1/3$), rate $k/p \to 1/3$, and balanced agreement $A/p \to 2/3$ (giving strict $3A > p + 2k$ for all $p \ge 13$ and $A^2 > kp$ for all $p \ge 19$).
+  \item \emph{(Case~2: $\ell = 3^{2j}$, $p = (3^{2j} + 1)/2 \equiv 1 \pmod 4$.)} Set $e := (p - 1)/4 = (\ell - 1)/8$ and $\Delta := g$. For every prime $p > 5$ of this form (e.g.\ $p = 41, \ell = 81$), $j \ge 2$ must be a power of~$2$, so $e = (9^j - 1)/8$ is even and $N(X)$ again descends to $\F_\ell[X]$; the ratio $N(X)/(1 - X)^e$ takes $4$ distinct values on $H_p \setminus \{1\}$ with equal fiber size $e$, yielding coprime $P, Q \in \F_\ell[X]$ of degree $d = (p - 1)/4$ with $Z_{H_p}(P, Q) = 3(p - 1)/4$ and linear gap $Z_{H_p} - 2d = (p - 1)/4$ ($\varepsilon \to 1/4$; at $p = 41, \ell = 81$, $3A - (p + 2k) = +6$ and $A^2 - kp = +78$). At the boundary $j = 1$ ($p = 5, \ell = 9$), $e = 1$ is odd, so $N(X) = 2\alpha(1 + X)$ does not descend to $\F_9[X]$ (remaining in $\F_{81}[X]$) and yields $Z = 3, 3A - (p + 2k) = -3 < 0$ (no strict RS violation).
+  \item \emph{(Exact Perfect-Sidon Theorem.)} For \emph{every} odd prime $p$ and \emph{every} odd prime power $\ell$ with $p \mid (\ell + 1)$, the subgroup $H_p \subset T_1 \subset \F_{\ell^2}^*$ attains the exact Sidon additive-energy floor:
+  \[
+    E_+(H_p) = 2 p^2 - p.
+  \]
+  Consequently, no proof relying solely on additive energy (even at the literal Sidon floor $2p^2 - p$), sumset expansion, additive Fourier decay, and field size $q = \Theta(p^C)$ (without using $\charF(\F_q) \gg p$) can establish $Z_{H_p}(P, Q) \le 2d + \varepsilon p$ for any $\varepsilon < 1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $3 \nmid \ell$ and $\ell = 2p - 1$ is odd, we have $\ell \equiv 1 \pmod 6$, $p \equiv 1 \pmod 6$, and $e = (\ell - 1)/6 = (p - 1)/3$ is even. Because $g$ generates $\F_\ell^*$ and $\Delta = g^3$, we have $\Delta^e = g^{(\ell - 1)/2} = -1$ and $\zeta_6 = g^e$ is a primitive $6$th root of unity in $\F_\ell^*$, so $\zeta_6^2 - \zeta_6 + 1 = 0$. For $u \in \F_\ell^*$, set $y = \phi(u) \in T_1 \setminus \{\pm 1\}$ and $x = y^2 \in H_p \setminus \{1\}$. Direct algebra yields $u + \Delta/u = 2\alpha \frac{1 + x}{1 - x}$. By the standard Dickson identity $D_e(u + \Delta/u, \Delta) = u^e + (\Delta/u)^e$ and $\Delta^e = -1$, the dehomogenized ratio $N(X)/(1 - X)^e$ evaluates at $x$ to $u^e - u^{-e}$. As $u$ ranges over $\F_\ell^*$, $u^e$ ranges uniformly over the $6$-element subgroup $\langle \zeta_6 \rangle$, so $u^e - u^{-e}$ takes the three values $0$ (at $u^e = \pm 1$), $+(2\zeta_6 - 1)$ (at $u^e \in \{\zeta_6, -\zeta_6^{-1}\}$), and $-(2\zeta_6 - 1)$ (at $u^e \in \{-\zeta_6, \zeta_6^{-1}\}$), each $2e$ times in $\F_\ell^*$, hence $e$ times in $H_p \setminus \{1\}$ under the $2$-to-$1$ pairing $u \sim \Delta/u$. Because $e$ is even, $D_e(z, \Delta)$ contains only even powers of $z$, so $N(X)$ involves only powers of $(2\alpha(1 + X))^2 = 4\Delta(1 + X)^2$ and $(1 - X)^2$, placing $N(X)$ in $\F_\ell[X]$ and making $N(X), (1 - X)^e, P(X), Q(X)$ palindromic of degree $e$. Since $c_1 \neq 0$, $\gcd(P, Q) = \gcd(N, (1 - X)^e) = 1$ (as $N(1) = 2^e (2\alpha)^e = (4\Delta)^{e/2} 2^e \neq 0$). Together $P, Q, P + Q = 2N$ vanish on all $3e = p - 1$ distinct points of $H_p \setminus \{1\}$ and have combined degree $p - 1$, forcing $P Q (P + Q) = c \Phi_p(X)$ identically in $\F_\ell[X]$. This identity is verified in C99 across all $21$ primes $7 \le p < 600$ with $\ell = 2p - 1$ prime (up to $p = 577, \ell = 1153$), in exact Python for prime powers $\ell = 25, 121$ ($p = 13, 61$), and kernel-certified in Lean~4 at $p = 19, \ell = 37$ (\texttt{cert42}).
+
+(b) If $p = (3^{2j} + 1)/2 > 5$ is prime and $j$ had an odd divisor $r > 1$, then $3^{2j/r} + 1$ would properly divide $3^{2j} + 1$, contradicting primality of $p$. Hence $j = 2^a \ge 2$ and $e = (9^j - 1)/8 = (9^{j/2} - 1)(9^{j/2} + 1)/8$ is even. Thus $N(X)$ again involves only even powers of $2\alpha(1 + X)$ and descends to $\F_\ell[X]$. With $\Delta = g$, $\Delta^e = g^{(\ell - 1)/8}$ has order $8$; as $u$ runs over $\F_\ell^*$, $u^e$ runs uniformly over $\mu_8 \subset \F_\ell^*$, and $u^e + (\Delta/u)^e$ takes $4$ distinct values each $2e$ times in $\F_\ell^*$ ($e$ times in $H_p \setminus \{1\}$). Picking three of these values via Proposition~\ref{prop:l3-equiv}(b) gives $d = e = (p - 1)/4$ and $Z_{H_p} = 3e$. At $j = 1$ ($p = 5, \ell = 9$), $e = 1$ is odd and $D_1(2\alpha(1 + X), \Delta) = 2\alpha(1 + X) \notin \F_9[X]$.
+
+(c) Suppose $a + b = c + d$ with $a, b, c, d \in H_p \subset T_1$. Because $p$ is odd and $\ell$ is odd, $-1 \in \F_{\ell^2}^*$ has multiplicative order $2$, so $-1 \notin H_p$. Hence $a + b = 0 \iff b = -a \notin H_p$ is impossible, so $a + b = c + d \neq 0$. Raising $a + b = c + d$ to the $\ell$-th power and using $x^\ell = x^{-1}$ on $T_1 \supset H_p$ (valid whenever $p \mid (\ell + 1)$) gives $a^{-1} + b^{-1} = c^{-1} + d^{-1}$, i.e.\ $(a + b)/(ab) = (c + d)/(cd)$. Canceling $a + b = c + d \neq 0$ forces $ab = cd$, so $(T - a)(T - b) = (T - c)(T - d)$ and $\{a, b\} = \{c, d\}$. Counting all quadruples with $\{a, b\} = \{c, d\}$ gives $p$ diagonal quadruples plus $2 p(p - 1)$ off-diagonal quadruples, totaling $E_+(H_p) = 2p^2 - p$. (In characteristic $2$, $-1 = 1 \in H_p$ adds $p(p - 1)$ zero-sum quadruples $a + a = 0 = c + c$, raising the floor to $3p^2 - 2p$, verified at $p = 17, \ell = 16, q = 256$ where $E_+(H_{17}) = 833$, confirming that odd $\ell$ is sharp.)
+\end{proof}
+
+\begin{theorem}[Fermat, Mersenne, and Repunit/Affine-Borel Extension Towers]
+\label{thm:fam235}
+Three additional explicit families refute plain $L = 3$ linear-gap capacity across every polynomial field size $q = q_0^r = \Theta(p^C)$ ($r \ge 1$) via Proposition~\ref{prop:l3-equiv}(c):
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Family~2: Fermat norm-1 torus, $p = 2^m + 1$, $m \ge 2$ even, $q = (p - 1)^{2r}$.)} Under the Cayley bijection $\phi^{-1} \colon H_p \xrightarrow{\sim} \PP^1(\F_{2^m})$, pulling back $u^{(2^m - 1)/3}$ via Proposition~\ref{prop:l3-equiv}(b) gives coprime $P, Q \in \F_{2^{2m}}[X]$ of degree $d = (p - 2)/3$ with $P Q (P + Q) \mid (X^p + 1)$, $Z_{H_p} = 3d = p - 2$, and linear gap $Z_{H_p} - 2d = (p - 2)/3$ ($\varepsilon \to 1/3$), starting below $p^2$ at $q_0 = (p - 1)^2$. Verified in exact Python at $p = 5, 17, 257$ (at $p = 257, q_0 = 65{,}536$: $d = 85, Z = 255, 3A - (p + 2k) = +81, A^2 - kp = +6{,}798$), and kernel-certified in Lean~4 at $p = 17, q_0 = 256$ (\texttt{cert43}, including kernel-checked primality of $17$ and $\F_2[t]$-irreducibility of $t^8 + t^4 + t^3 + t^2 + 1$). (Alternatively, for any $m \ge 3$ and hence any Fermat prime with $m \ge 4$, codimension-$2$ $\F_2$-subspaces on the trace-$1$ affine hyperplane $S = \{u = x/(x^2 + 1) : \Tr_{\F_{2^m}/\F_2}(u) = 1\}$ have linearized degree $d_0 = 2^{m - 3}$ and $Z_0 = 3 \cdot 2^{m - 3}$, pulling back to $d = (p - 1)/4$ and $\varepsilon = 1/4$.)
+  \item \emph{(Family~3: Mersenne norm-1 torus, $p = 2^m - 1$, $m \ge 3$ prime, $q = (p + 1)^r$.)} Because $m \ge 3$ is odd, $3 \mid (2^m + 1) = p + 2$. Set $d := (p + 2)/3$ and pull back $\phi(x)^d$ from $T_1 \subset \F_{2^{2m}}^*$: under Frobenius $z \mapsto z^{2^m}$, $\omega \in \mu_3 \subset \F_{2^{2m}}^*$ maps to $\omega^2$, so the combinations $P = N + D$ and $Q = \omega N + \omega^2 D$ (for $\phi(x)^d = N/D$ in $\F_{2^{2m}}(x)$) are Frobenius-invariant and descend to base-field polynomials $P, Q \in \F_{2^m}[X]$ satisfying $P(X) Q(X) (P(X) + Q(X)) = c(X^{p + 1} + X)$ identically, covering $100\%$ of $H_p$ ($Z_{H_p} = p$, $Z_{H_p} - 2d = (p - 4)/3$, $\varepsilon \to 1/3$) over every extension $q = 2^{m r} = (p + 1)^r$. Verified at $p = 7, 31, 127$ (at $p = 127$: $d = 43, Z = 127, 3A - (p + 2k) = +37, A^2 - kp = +1{,}468$) and kernel-certified in Lean~4 at $p = 31, q_0 = 32$ (\texttt{cert44}, with kernel-checked primality of $31$ and $\F_2[t]$-irreducibility of $t^5 + t^2 + 1$).
+  \item \emph{(Family~5: Repunit/Affine-Borel subspace towers, $p = (s^m - 1)/(s - 1)$ prime, $s \ge 2$ any prime power, $m \ge 3$, $q = s^{m r}$.)} For any codimension-$2$ $\F_s$-subspace $V \subset \F_{s^m}$, the $s$-linearized polynomial $L_V(u) := \prod_{v \in V} (u - v)$ satisfies $L_V(\lambda u) = \lambda L_V(u)$ for $\lambda \in \F_s^*$, so $L_V(u)^{s - 1}$ depends only on $x = u^{s - 1} \in H_p$, descending to a degree-$d$ polynomial $F(x) \in \F_{s^m}[x]$ with $d = s^{m - 2}$ and $s + 1 \ge 3$ distinct nonzero fibers of exact size $d$ in $H_p$. Selecting three nonzero fibers yields $Z_{H_p} = 3 s^{m - 2}$ and gap $Z_{H_p} - 2d = s^{m - 2} = \frac{s - 1}{s^2} p + O(1)$, giving linear gap $\varepsilon = (s - 1)/s^2$ for fixed $s \ge 2$ and growing $m$ (e.g.\ $s = 3, m = 7, p = 1{,}093$: $d = 243, Z = 729, 3A - (p + 2k) = +240, A^2 - kp = +101{,}757$; prime-power base $s = 8 = 2^3, m = 3, p = 73, q_0 = 512$: $9$ nonzero fibers of exact size $d = 8$, $3A - (p + 2k) = +5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Galois subgroup classification in $\PGL_2(\F_\ell)$ and prime-value infinitude honesty]
+\label{rem:galois-honesty}
+By Dickson's classification of finite subgroups $\Gamma \le \PGL_2(\F_\ell)$~\cite{Dickson1901}, a Galois quotient $\PP^1 \to \PP^1/\Gamma$ descends from $G \in \{\F_\ell^*, T_1\}$ of order $\ell \pm 1 = c p$ to $H_p = G / C_c$ with degree $d = |\Gamma|/c \le p/3$ precisely when $C_c \le \Gamma$: index $c = 1$ yields Families~2 and~3 ($\varepsilon \to 1/3$), index $c = 2$ yields Family~1 ($\varepsilon \to 1/3$) and prime-field Family~4 below ($\varepsilon \le 2/7$), and index $c = s - 1$ yields affine-Borel Family~5 ($\varepsilon = (s - 1)/s^2$). At higher indices $c \ge 3$ in $T_1$, no subgroup containing $C_c$ achieves $|\Gamma|/c \in [\varepsilon p, p/3]$; direct C99 computation on the Wagstaff prime $p = 683 = (2^{11} + 1)/3$ ($c = 3$, $|S_u| = 341$ inside the $1{,}024$-element trace-$1$ hyperplane of $\F_{2^{11}}$) gives $E_+(S_u)/|S_u|^2 = 114.45$ against the pseudorandom $1/3$-density baseline $115.55$, confirming zero affine-subspace bias. Finally, we emphasize an essential number-theoretic caveat: Families~1, 3, 4, and~5 rely on open prime-value conjectures (Cunningham/Bateman-Horn, Mersenne, Sophie Germain, and Repunit conjectures) for infinitude of prime order $p$, while Family~2 (Fermat) is conjecturally finite. Each family produces abundant concrete primes in practice, but proving an unconditional infinite prime-order $H_p$ linear-gap family remains tied to those classical prime-value conjectures.
+\end{remark}
+
+\subsection{Prime Fields \texorpdfstring{$q = 2p + 1$}{q = 2p + 1}: Redei-Chebyshev Norm-1 Descent and Phase Cliff}
+\label{subsec:sg-prime-field}
+
+Extension-field counterexamples might suggest that proper subfields or nontrivial Frobenius automorphisms are required for linear-gap failures. The next theorem refutes this: even over \emph{prime fields} $\F_q$ (zero proper subfields, trivial Galois group), plain $L = 3$ linear-gap capacity fails universally on every Sophie Germain prime field $q = 2p + 1$.
+
+\begin{theorem}[Prime-Field $q = 2p + 1$ Linear-Gap Refutation: Redei-Chebyshev Norm-1 Descent]
+\label{thm:sg-prime-field}
+Let $p \ge 11$ be any Sophie Germain prime, so $q := 2p + 1$ is prime, $H_p = (\F_q^*)^2 \subset \F_q^*$, and $12 \mid (q + 1)$ unconditionally (since $p \equiv 2 \pmod 3$ for all Sophie Germain primes $p \ge 5$). Fix any nonsquare $\Delta \in \F_q^* \setminus H_p$ and let $\alpha = \sqrt{\Delta} \in \F_{q^2} \setminus \F_q$. For \emph{every} divisor $M \ge 7$ (even or odd) of $q + 1 = 2(p + 1)$, set $d := (q + 1)/M = 2(p + 1)/M$ and define
+\[
+  N_d(X) := 2 \sum_{j=0}^d \binom{2d}{2j} \Delta^j X^{d - j} \in \F_q[X], \qquad D_d(X) := (X - \Delta)^d \in \F_q[X].
+\]
+Then $\gcd(N_d, D_d) = 1$, and the prime-field rational function $F_d(X) := N_d(X)/D_d(X) = D_d\!\left(\frac{2(X + \Delta)}{X - \Delta}, 1\right) \in \F_q(X)$ takes $\lfloor (M - 1)/2 \rfloor \ge 3$ pairwise distinct unramified values in $\F_q$ whose preimages in $H_p$ each have exact cardinality $d$, with zero roots outside $H_p$. Selecting any three such values $c_0, c_1, c_2 \in \F_q$ via Proposition~\ref{prop:l3-equiv}(b) yields coprime $P, Q \in \F_q[X]$ of exact degree $d$ satisfying
+\[
+  P(X) Q(X) (P(X) + Q(X)) \mid (X^p - 1) \qquad \text{in } \F_q[X]
+\]
+with $Z_{H_p}(P, Q) = 3d = \frac{6(p + 1)}{M}$ and linear gap
+\[
+  Z_{H_p}(P, Q) - 2d = d = \frac{2(p + 1)}{M} > 0.
+\]
+Consequently, in plain Reed-Solomon list decoding on $H_p \subset \F_q^*$ (and on every extension $\F_{q^r}$ by Proposition~\ref{prop:l3-equiv}(c)):
+\begin{itemize}
+  \item $Z_{H_p}(P, Q) - 2d > 0$ holds for every Sophie Germain prime $p \ge 11$ (and even $p = 5, q = 11, M = 12$ with $d = 1, Z = 3$).
+  \item Strict plain RS capacity violation $3A > p + 2k$ holds for every Sophie Germain prime $p \ge 23$ (choosing the smallest divisor $M \ge 7$ of $2(p + 1)$, achieving $\varepsilon = 2/7$ when $7 \mid (p + 1)$ and $\varepsilon = 1/4$ when $4 \mid (p + 1)$) and for every Sophie Germain prime $p \ge 29$ universally at $M = 12$ ($\varepsilon = 1/6$, balanced $A \approx p/2$ at rate $k/p \approx 1/6$, violating $L = 3$ capacity by $+p/6$ and the Johnson bound by $A^2 - kp \approx +p^2/12$).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Under the Cayley isomorphism $\phi(u) := (u - \alpha)/(u + \alpha) \colon \PP^1(\F_q) \xrightarrow{\sim} T_1 = \{y \in \F_{q^2}^* : y^{q + 1} = 1\}$, we have $y + y^{-1} = \frac{2(u^2 + \Delta)}{u^2 - \Delta} = \frac{2(x + \Delta)}{x - \Delta}$ where $x := u^2 \in H_p$. Both the sign involution $u \mapsto -u$ and Frobenius $z \mapsto z^q$ act on $T_1$ as $y \mapsto y^{-1}$, so $h(y) := y^d + y^{-d} = D_d(y + y^{-1}, 1)$ is invariant under both and equals $F_d(x) = N_d(x)/D_d(x) \in \F_q(x)$. Expanding $(u - \alpha)^{2d} + (u + \alpha)^{2d} = 2\sum_{j=0}^d \binom{2d}{2j} \Delta^j u^{2(d - j)}$ and dividing by $(u^2 - \Delta)^d$ yields the explicit formula for $N_d(X)$ and $D_d(X)$. Evaluating at $X = \Delta$ gives $N_d(\Delta) = 2 \cdot 2^{2d - 1} \Delta^d = 4^d \Delta^d \not\equiv 0 \pmod q$ (since $q$ is odd and $\Delta \neq 0$), so $\gcd(N_d, D_d) = 1$ unconditionally.
+
+Because $M \mid (q + 1)$ and $d = (q + 1)/M$, the map $y \mapsto y^d$ maps $T_1$ surjectively ($d$-to-$1$) onto the subgroup $\mu_M \subset T_1$. Since $q \equiv -1 \pmod M$, Frobenius sends each $\zeta_M^j \in \mu_M$ to $\zeta_M^{-j}$, so every $c_j := \zeta_M^j + \zeta_M^{-j}$ ($1 \le j \le \lfloor (M - 1)/2 \rfloor$) lies in the prime field $\F_q$, giving $\lfloor (M - 1)/2 \rfloor \ge 3$ pairwise distinct values in $\F_q \setminus \{\pm 2\}$ (for all $M \ge 7$, even or odd). The map $y \mapsto y^d + y^{-d}$ ramifies only over $\{\pm 2, \infty\}$, and its values at $u = \infty$ ($y = 1$, value $+2$) and $u = 0$ ($y = -1$, value $2(-1)^d \in \{\pm 2\}$) avoid every $c_j$. Each $c_j$ therefore has exactly $2d$ distinct preimages $y \in T_1 \setminus \{\pm 1\}$, corresponding to $2d$ distinct $u \in \F_q^*$ pairing as $\{u, -u\}$ into $d$ distinct squares $x = u^2 \in H_p$. Since $\deg(N_d - c_j D_d) \le d$, all $d$ roots of $N_d - c_j D_d$ lie in $H_p$ with multiplicity~$1$, with zero roots in $-H_p$, zero roots at $0$ or $\infty$, and exact degree $d$. Applying Proposition~\ref{prop:l3-equiv}(b) yields coprime $P, Q \in \F_q[X]$ of degree $d$ with $P Q (P + Q) \mid (X^p - 1)$ and $Z_{H_p}(P, Q) = 3d$.
+
+For the exact finite RS threshold, Proposition~\ref{prop:l3-equiv}(a) gives $3A - (p + 2k) = d - 2 - ((p - 3d) \bmod 3) \ge d - 4$: at $p = 11, q = 23$, $M = 8$ gives $d = 3, k = 4, A = 6, 3A - (p + 2k) = -1$ and $M = 12$ gives $d = 2, 3A - (p + 2k) = -2$; at $p = 23, q = 47$, $M = 8$ gives $d = 6, k = 7, A = 13, 3A - (p + 2k) = +2$ (\texttt{cert40}) while $M = 12$ gives $d = 4, 3A - (p + 2k) = 0$; at $p = 29, q = 59$, $M = 12$ gives $d = 5, (p - 3d) \bmod 3 = 2, 3A - (p + 2k) = 5 - 2 - 2 = +1 > 0$; and for every Sophie Germain prime $p \ge 41$ (the next after $29$), $M = 12$ already has $d = (p + 1)/6 \ge 7$, giving $3A - (p + 2k) \ge d - 4 \ge +3 > 0$. The construction is verified in C99 across all $34$ Sophie Germain primes $11 \le p < 1{,}000$ and all $470$ divisor pairs $(p, M \ge 7)$, in exact Python across all $17$ primes $11 \le p < 300$, and kernel-certified in Lean~4 at $p = 23, q = 47, M = 8$ (\texttt{cert40}) and $p = 41, q = 83, M = 7$ (\texttt{cert41}, $d = 12, Z = 36, 3A - (p + 2k) = +8, A^2 - kp = +92$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Complete catalog of linear-gap plain $L = 3$ RS counterexample families at $\charF(\F_q) \le 2p + 1$ (all propagate to $q = q_0^r = \Theta(p^C)$ for every $C \ge 1$ via Proposition~\ref{prop:l3-equiv}(c)).}
+\label{tab:five-families}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Family & Prime $p$ & Minimal $q_0$ & $\charF(\F_q)$ & $(Z - 2d)/p$ & Notable witness $(p, q_0)$ & Lean \\
+\midrule
+1 (Palindr.) & $(\ell + 1)/2$ ($3 \nmid \ell$) & $\ell^2 \approx 4p^2$ & $\ell$ or $p_0 \mid \ell$ & $\to 1/3$ & $(19, 37^2)$: $+3$; $E_+ = 2p^2 - p$ & \texttt{cert42} \\
+1 (Case~2) & $(3^{2j} + 1)/2 > 5$ & $3^{4j} \approx 4p^2$ & $3$ & $\to 1/4$ & $(41, 81^2)$: $d = 10, +6, +78$ & Python \\
+2 (Fermat) & $2^m + 1$ ($m \ge 2$ even) & $(p - 1)^2 < p^2$ & $2$ & $\to 1/3$ & $(17, 256)$: $+1$; $(257, 2^{16})$: $+81$ & \texttt{cert43} \\
+3 (Mersenne) & $2^m - 1$ ($m \ge 3$ prime) & $p + 1$ & $2$ & $\to 1/3$ & $(31, 32)$: $Z = 31, +5, +28$ & \texttt{cert44} \\
+4 (Prime SG) & Sophie Germain $p \ge 23$ & $2p + 1$ (prime) & $2p + 1$ & $2/M \le 2/7$ & $(23, 47)$: $+2$; $(41, 83)$: $+8, +92$ & \texttt{cert40,41} \\
+5 (Repunit) & $(s^m - 1)/(s - 1)$ & $s^m$ & $p_0 \mid s$ & $(s - 1)/s^2$ & $(73, 512)$, $(1093, 2187)$: $+240$ & Python \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sharp phase cliff at $q = 2p + 1 \to 4p + 1$ and the zero-block/$\theta$-kernel barrier]
+\label{rem:cliff-and-barrier}
+Theorem~\ref{thm:sg-prime-field} produces two immediate structural consequences:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Zero-block and $\theta$-kernel barrier:} In Family~4 ($q = 2p + 1$ prime), $P Q (P + Q) V = c(X^p - 1)$ holds with residual $U = c$ of degree $0$ (a maximal contiguous zero-block of width $p - 1$) and total degree $p < q$, so $\theta = X \frac{d}{dX}$ has zero kernel on every polynomial in the identity. Consequently, any proof of linear-gap capacity at $q = \mathrm{poly}(p)$ must genuinely fail at $q = 2p + 1$, ruling out pure zero-block/Hankel or formal $\theta$-kernel arguments below $q > 2p + 1$.
+  \item \emph{Why prime fields exhibit a sharp phase cliff at $q \ge 4p + 1$:} Moving from $q = 2p + 1$ to $q = 4p + 1$ or $6p + 1$ destroys the norm-1 torus quotient, and CM elliptic curves fail for geometric degree reasons: at $q = 4p + 1$, the $j = 1728$ curve $v^2 = u^4 - \Delta$ maps $(u, v) \mapsto x = u^4$ with degree $8$ (not $4$) while only about $p/2$ points of $H_p$ lift to $E(\F_q)$; at $q = 6p + 1$, the $j = 0$ curve $v^2 = u^3 + c$ descends to $(\F_q^*)^3$ of size $2p$, where $H_p$ has index $2$ so three fibers cover only $\approx 1.5 d < 2d$ points of $H_p$. Across our C99 sweeps ($17 \le p \le 89$, $q \ge 4p + 1, q \sim p^2, q \sim p^3$), zero linear-gap violations are observed above $q = 2p + 1$.
+\end{enumerate}
+\end{remark}
+
+\section{Decomposition Descent and Tame Monodromy Classification at \texorpdfstring{$\charF(\F_q) \ge p^2$}{char(Fq) >= p squared}}
+\label{sec:monodromy}
+
+All five counterexample families in Section~\ref{sec:dichotomy} arise from low-degree correspondences ($m = 1$ for Families~2, 3, 5; bidegree-$(2, 2)$ conics for Families~1 and~4) and evade positive-characteristic correspondence rigidity solely because $\charF(\F_q) \le 2p + 1$. We now prove that once $\charF(\F_q) \ge p^2$, Decomposition Descent together with tame genus-$0$ monodromy classification eliminates every decomposable and non-alternating primitive rational function.
+
+\begin{theorem}[Decomposition Descent]
+\label{thm:descent}
+Let $f = g \circ h \in \overline{\F_q}(X)$ be a composite rational function of degree $d = r d_0$ ($r := \deg g \ge 2$, $d_0 := \deg h \ge 2$), and set $T := g^{-1}(\{0, 1, \infty\}) \subset \PP^1(\overline{\F_q})$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Kill branch.)} If $|T| \le 2r$, then $Z_{H_p}(f) \le |T| d_0 \le 2 r d_0 = 2d$ (zero positive gap is possible for any inner map $h$). In particular, this rules out every outer unshifted power map $g(z) = z^r$ ($r \ge 2$, $|T| = r + 2 \le 2r$) and every outer normalized Chebyshev polynomial $g(z) = T_r(z)$ ($r \ge 4$, ramified over $\{\pm 1, \infty\}$, giving $|T_r^{-1}(\{0, 1, \infty\})| \le \lfloor 3r/2 \rfloor + 2 \le 2r$).
+  \item \emph{(Pigeonhole descent branch.)} If $Z_{H_p}(f) \ge 2d + \delta p$ (forcing $2r < |T| \le 3r$, which includes Dickson polynomials $D_r(z, 1)$ where branch values $\{\pm 2, \infty\}$ give $|D_r^{-1}(\{0, 1, \infty\})| = 2r + 1 > 2r$, as well as M\"obius-shifted outer maps $\mu \circ z^r$ and $\mu \circ T_r$ where $|T|$ can reach $3r$), then the three largest fibers of $h$ over $T$ sum to $S_3 \ge \frac{3}{|T|} Z_{H_p}(f) \ge 2 d_0 + \frac{\delta}{r} p$. After a M\"obius normalization on the codomain sending those three values of $T$ to $\{0, 1, \infty\}$, the inner factor $h$ satisfies $Z_{H_p}(h) \ge 2 d_0 + \delta_0 p$ with degree $d_0 = d/r$ and gap $\delta_0 \ge \delta / r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\deg(g \circ h) = \deg(g)\deg(h) = r d_0$ over $\overline{\F_q}$, the sets $h^{-1}(t) \cap H_p$ ($t \in T$) are pairwise disjoint and each has size at most $d_0$ (ramification only decreases distinct preimage counts). Hence $Z_{H_p}(f) = \sum_{t \in T} |h^{-1}(t) \cap H_p| \le |T| d_0$. If $|T| \le 2r$, then $Z_{H_p}(f) \le 2 r d_0 = 2d$ (\texttt{thm34\ub decomposition\ub descent\ub kill}). Otherwise $2r < |T| \le 3r$, and by averaging over all $3$-element subsets of $T$, the sum $S_3$ of the three largest fiber sizes satisfies $|T| S_3 \ge 3 Z_{H_p}(f) \ge 3(2 r d_0 + \delta p)$. Dividing by $3$ and using $|T| \le 3r$ yields $r S_3 \ge 2 r d_0 + \delta p$, i.e.\ $S_3 \ge 2 d_0 + (\delta/r) p$ (\texttt{thm35\ub decomposition\ub descent\ub pigeonhole}).
+\end{proof}
+
+To classify the resulting indecomposable rational functions at $\charF(\F_q) \ge p^2$, we import the positive-characteristic correspondence rigidity bound proved in the companion paper~\cite{HertnerCompanion2026}: for any odd prime $p \ge 5$, any field $\F_q$ with $p \mid q - 1$, any nonconstant $f \in \overline{\F_q}(X)$ of degree $d < p$ with $Z = Z_{H_p}(f)$, and any non-toric geometrically irreducible component $C \subset \operatorname{num}(f(Y) - \pi(f(X)))$ ($\pi \in S_3$) of equal projection degrees $(m, m)$,
+\begin{equation}
+\label{eq:dense-corr}
+  2 Z - 3 d < \max\!\left\{8 (m p^2)^{1/3},\, \frac{7 m p^2}{\charF(\F_q)}\right\}.
+\end{equation}
+Since $2 Z - 3 d = 3(Z - 2d) + (3d - Z) \ge 3\delta p$ whenever $Z \ge 2d + \delta p$, at $\charF(\F_q) \ge p^2$ the inequality \eqref{eq:dense-corr} forces $m > \min\!\left(\frac{27}{512}\delta^3, \frac{3}{7}\delta\right) p = \frac{27}{512}\delta^3 p$ (for $\delta \le 1/3$).
+
+\begin{corollary}[Tame Monodromy Reduction to $A_{d_0}/S_{d_0}$ at $\charF(\F_q) \ge p^2$]
+\label{cor:monodromy}
+Assume the correspondence rigidity bound \eqref{eq:dense-corr} from~\cite{HertnerCompanion2026}. Fix $\delta \in (0, 1/3]$. For all sufficiently large primes $p \ge p_0(\delta)$ and every finite field $\F_q$ with $p \mid q - 1$ and $\charF(\F_q) \ge p^2$ (both prime fields $q \ge p^2$ and extensions $q = \ell^r$ with $\ell \ge p^2$), suppose $f \in \F_q(X)$ of degree $d < p/2$ satisfies $Z_{H_p}(f) \ge 2d + \delta p$. Then exactly one of the following holds over $\overline{\F_q}$:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Generic indecomposable branch.)} Writing $f = g \circ h$ with $h \in \overline{\F_q}(X)$ indecomposable of degree $d_0$ and $r = \deg g = d/d_0$, we have $d_0 > \frac{27}{512} \delta^3 p$, $r < \frac{256}{27 \delta^3} = O_\delta(1)$, and after a codomain M\"obius normalization $h$ has gap $\delta_0 \ge \delta / r > \frac{27}{256}\delta^4$ and tame geometric monodromy group $G_h \in \{A_{d_0}, S_{d_0}\}$.
+  \item \emph{(Dihedral palindromic branch.)} There exists a unique $c \in H_p$ such that $f(X) = g(X + c/X)$, folding $H_p$ onto $Y_p := \{x + c/x : x \in H_p\}$ of exact cardinality $|Y_p| = (p + 1)/2$ (fixing the unique $a \in H_p$ with $a^2 = c$). Writing $g = g_1 \circ g_0$ with $g_0$ indecomposable of degree $d_0 / 2$, we have $d_0 / 2 > \frac{27}{1024} \delta^3 p$ and tame geometric monodromy group $G_{g_0} \in \{A_{d_0/2}, S_{d_0/2}\}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We give the four-step reduction in full detail.
+
+\medskip
+\noindent\textbf{Step 1: Bounding $d_0$ and $r = O_\delta(1)$ \emph{before} descending to $h$.}
+Factor $f = g \circ h$ over $\overline{\F_q}$ with $h$ indecomposable of degree $d_0 \ge 2$ and $r = d / d_0 \ge 1$ (if $f$ is already indecomposable, $r = 1$ and $h = f$). Before applying Theorem~\ref{thm:descent}(b) to $h$, inspect the inner-fiber correspondence $C_h := \operatorname{num}((h(Y) - h(X))/(Y - X)) = 0$, which is a union of components of $f(Y) = f(X)$ of total bidegree $(d_0 - 1, d_0 - 1)$:
+\begin{itemize}
+  \item If $C_h$ has a toric component $Y = \zeta X$ ($\zeta \neq 1$), then $\zeta \in H_p$ would force $f(\zeta X) = f(X)$ and $f \in \overline{\F_q}(X^p)$, contradicting $d < p/2$; if $h(X) = X^k$ (so $k \ge 2, p \nmid k$), then $h$ is a bijection on $H_p$, forcing $Z_{H_p}(f) = Z_{H_p}(g) \le 3 r \le \frac{3}{2} d < 2d$, impossible.
+  \item If $C_h$ has a toric inversion component $X Y = c$, then $h$ factors through $X + c/X$ (hence $d_0 = 2$ and $f(X) = g(X + c/X)$). Necessarily $c \in H_p$: if $c \notin H_p$, then $X + c/X$ is injective on $H_p$, again giving $Z_{H_p}(f) \le \frac{3}{2} d < 2d$. Since $p$ is odd, $c = a^2$ for a unique $a \in H_p$ fixed by $x \mapsto c/x$, while the remaining $p - 1$ elements of $H_p$ pair up, giving exact image size $|Y_p| = (p + 1)/2$. This places $f$ in branch~(b).
+  \item Otherwise every geometric component $C$ of $C_h$ is non-toric of bidegree $m \le d_0 - 1$. Applying \eqref{eq:dense-corr} directly to $f$ itself (at the full gap $\delta$) yields $d_0 - 1 \ge m > \frac{27}{512}\delta^3 p$. Because $d < p/2$, this immediately forces $r = d / d_0 < \frac{p/2}{(27/512)\delta^3 p} = \frac{256}{27\delta^3} = O_\delta(1)$.
+\end{itemize}
+Only now do we invoke Theorem~\ref{thm:descent}(b) on $f = g \circ h$: after a codomain M\"obius map sending the three largest fibers of $h$ over $T$ to $\{c_0, c_1, c_2\}$, we obtain $Z_{H_p}(h) \ge 2 d_0 + \delta_0 p$ where $\delta_0 := \delta / r > \frac{27}{256}\delta^4$ is a strictly positive constant depending only on $\delta$.
+
+\medskip
+\noindent\textbf{Step 2: Ramified-fiber multiplicity bound on suborbit correspondences.}
+Because $h$ is indecomposable of degree $d_0 < p < p^2 \le \charF(\F_q)$, its geometric monodromy group $G_h \le S_{d_0}$ is primitive and satisfies $|G_h| \mid d_0!$, which is coprime to $\charF(\F_q)$. Thus the Galois closure of $h$ is tamely ramified, and by Grothendieck's specialization theorem for $\pi_1^{\mathrm{tame}}$, $G_h$ lifts to a characteristic-$0$ primitive genus-$0$ monodromy group.
+
+Let $m_1$ be the length of any nontrivial suborbit of $G_h$ on $\{1, \dots, d_0\}$, corresponding to a non-diagonal geometrically irreducible component $C_1 \subset \operatorname{num}((h(Y) - h(X))/(Y - X))$ of bidegree $(m_1, m_1)$. After moving $\{c_0, c_1, c_2\}$ away from $h(\infty)$ by a codomain M\"obius map, let $A := h^{-1}(\{c_0, c_1, c_2\})$ ($\sum_{a \in A} e_h(a) = 3 d_0$), $S := A \cap H_p$ ($|S| = Z_{H_p}(h) \ge 2 d_0 + \delta_0 p$), and $G := C_1 \cap (S \times S)$. For every $(a, b) \in C_1 \cap (A \times A)$, write $E_x(a, b) := (C_1 \cdot \{X = a\})_{(a, b)}$ and $E_y(a, b) := (C_1 \cdot \{Y = b\})_{(a, b)}$. Because $C_1$ is a reduced component of $F(X, Y) := \operatorname{num}(h(Y) - h(X))$, we have $E_x(a, b) \le (F \cdot \{X = a\})_{(a, b)} = e_h(b)$, and at each branch $P$ of the normalization $\tilde{C}_1$ over $(a, b)$, $e_x(P) e_h(a) = e_y(P) e_h(b)$ gives $E_x(a, b) = \frac{e_h(b)}{e_h(a)} E_y(a, b) \le e_h(b) E_y(a, b)$. Summing over $a \in A$ gives $\sum_{a \in A} E_x(a, b) \le m_1 e_h(b)$, while on $G$ we have $E_x(a, b) - 1 \le (e_h(b) - 1) E_y(a, b)$ (since $E_y(a, b) \ge 1$). Summing $\sum_{b \in A} E_x(a, b) = m_1$ over $a \in S$ yields
+\begin{align*}
+  m_1 |S| &= |G| + \sum_{b \in S} \sum_{a \in S : (a, b) \in G} (E_x(a, b) - 1) + \sum_{b \in A \setminus S} \sum_{a \in S} E_x(a, b) \\
+  &\le |G| + m_1 \sum_{b \in S} (e_h(b) - 1) + m_1 \sum_{b \in A \setminus S} e_h(b) = |G| + m_1 (3 d_0 - |S|).
+\end{align*}
+Hence $|C_1 \cap (H_p \times H_p)| \ge |G| \ge m_1 (2 |S| - 3 d_0) \ge 3 \delta_0 p m_1$ regardless of ramification or singularities. (Equivalently, thresholding at $e_x \le 2$ gives $\sum_{i=0}^2 (2 W_{\le 2, i} - d_0) \ge 3 \delta_0 p$ and at least $\frac{3}{4} \delta_0 p m_1$ distinct pairs.) Applying \eqref{eq:dense-corr} to $C_1$ forces every nontrivial suborbit of $G_h$ to satisfy $m_1 > \frac{27}{512} \delta_0^3 p = \Omega_\delta(p)$.
+
+\medskip
+\noindent\textbf{Step 3: Elimination of all non-alternating primitive genus-$0$ groups.}
+By the classification of primitive genus-$0$ monodromy groups due to Aschbacher~\cite{Aschbacher1990}, Guralnick-Thompson~\cite{GuralnickThompson1990}, Neubauer~\cite{Neubauer1992}, Frohardt-Magaard~\cite{FrohardtMagaard2001}, and Guralnick-Shareshian~\cite{GuralnickShareshian2007}, every primitive genus-$0$ monodromy group $G_h \le S_{d_0}$ outside the natural action of $A_{d_0}$ or $S_{d_0}$ falls into one of three classes:
+\begin{itemize}
+  \item Affine / cyclic / dihedral / Latt\`es groups ($C_{d_0}$, $D_{2 d_0}$, or $(\Z/\ell_0)^2 \rtimes H$ with $|H| \in \{2, 3, 4, 6\}$), which all admit a nontrivial suborbit of length $m_1 \le 6$;
+  \item Product actions ($S_n \wr S_2$, $d_0 = n^2$) or $A_n / S_n$ acting on $2$-sets ($d_0 = \binom{n}{2}$), which admit a nontrivial suborbit of length $m_1 = O(\sqrt{d_0}) = O(\sqrt{p})$;
+  \item Finitely many sporadic, Lie-type, diagonal, or twisted-wreath exceptions of bounded degree $d_0 \le C_0$.
+\end{itemize}
+For all $p \ge p_0(\delta)$, both $C_0$ and $O(\sqrt{p})$ lie strictly below $\frac{27}{512} \delta_0^3 p$, eliminating every non-natural case and forcing $G_h \in \{A_{d_0}, S_{d_0}\}$.
+
+\medskip
+\noindent\textbf{Step 4: Composite dihedral branch~(b).}
+In branch~(b), $f(X) = g(X + c/X)$ with $c = a^2 \in H_p$. Factor $g = g_1 \circ g_0$ with $g_0$ indecomposable of degree $d_0 / 2 \ge 2$ (if $g$ is linear, $d = 2$ cannot have a linear gap for large $p$). Applying Step~1 to $C_{g_0(X + c/X)} \subset C_f$ (total bidegree $d_0 - 1$) eliminates every small inner degree $d_0 / 2 \le \frac{27}{1024}\delta^3 p$: note that unshifted Chebyshev $g_0 = T_k$ yields $W^k + W^{-k}$ ($W = a^{-1} X$), which is bijective on $H_p$ since $\gcd(k, p) = 1$ and gives $Z_{H_p}(f) \le \frac{3}{2} d < 2d$, while shifted Chebyshev or cyclic/dihedral/Latt\`es $g_0$ produce non-toric correspondences of degree $\le 12$ killed by \eqref{eq:dense-corr}. Descending via Theorem~\ref{thm:descent}(b) to $g_0$ and repeating Steps~2 and~3 on the tame primitive group $G_{g_0} \le S_{d_0/2}$ forces $G_{g_0} \in \{A_{d_0/2}, S_{d_0/2}\}$.
+\end{proof}
+
+\section{Universal All-\texorpdfstring{$L$}{L} Single-Exponential Minkowski Degree-Padding Transfer}
+\label{sec:minkowski}
+
+Naive transfer of characteristic-$0$ prime-cycle capacity theorems to split prime fields $q \equiv 1 \pmod p$ via Hadamard determinant bounds in $\Z[\zeta_p]$ requires $q > p^{p^2/2}$ ($\log q \asymp p^2 \log p$). We slash this by a full factor of $p$ in the exponent to single-exponential $q \ge p^{O_{L, \delta}(p)}$ for every fixed list size $L \ge 3$.
+
+\begin{theorem}[$L = 3$ Zero-Loss Minkowski Degree-Padding Transfer]
+\label{thm:minkowski-l3}
+Let $p \ge 11$ be prime, let $0 \le \delta' < \delta \le 1/3$ with $(\delta - \delta') p \ge 2$, and suppose characteristic-$0$ $L = 3$ capacity holds at gap $\delta'$: every coprime pair $(P_0, Q_0) \in \Q(\zeta_p)[X]_{\le d_0}^2$ ($1 \le d_0 < p$) satisfies $Z_{H_p}(P_0, Q_0) < 2 d_0 + \delta' p$. Then for \emph{every} split prime $q \equiv 1 \pmod p$ satisfying
+\begin{equation}
+\label{eq:minkowski-l3-bound}
+  q \ge p^{\frac{3(1 - \delta')}{\delta - \delta'}(p - 1)},
+\end{equation}
+every coprime pair $(P, Q) \in \F_q[X]_{\le d}^2$ ($1 \le d < p$) satisfies $Z_{H_p}(P, Q) < 2 d + \delta p$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $(P, Q) \in \F_q[X]_{\le d}^2$ is coprime with $Z := |Z_0| + |Z_1| + |Z_2| \ge 2d + \delta p$ (where $Z_0, Z_1, Z_2 \subseteq H_p$ are the disjoint root sets of $P, Q, P + Q$ in $H_p$). Since $Z \le p$, we have $2d \le (1 - \delta) p$. Set $G := Z - 2d \ge \delta p$, $\Delta := \lfloor \frac{\delta - \delta'}{2} p \rfloor \ge 1$, $D := d + \Delta$, and $N := 2(D + 1)$. Writing $u := (\Delta + 1) - \frac{\delta - \delta'}{2} p \in (0, 1]$, we have $2(D + 1) = 2d + (2\Delta + 2) \le (1 - \delta') p + 2u$. Because $1 - \delta > 0$, cross-multiplying cancels the floor loss strictly (\texttt{thm36\ub minkowski\ub zero\ub rounding\ub loss}):
+\[
+  \frac{\Delta + 1}{2(D + 1)} \ge \frac{\frac{\delta - \delta'}{2} p + u}{(1 - \delta') p + 2u} > \frac{\delta - \delta'}{2(1 - \delta')}.
+\]
+Note also that $\Delta \le \frac{\delta - \delta'}{2} p \le \frac{1}{2} G < G$ (since $G \ge 2$), and $2(D + 1) \le p + 2$.
+
+Let $K := \Q(\zeta_p)$ with ring of integers $\CO_K = \Z[\zeta_p]$, $[K : \Q] = p - 1 = 2s$, and $|\disc(\CO_K)|^{1/2} = p^{(p - 2)/2}$. Fix a split prime ideal $\mathfrak{q} \mid q$ in $\CO_K$ with $\CO_K / \mathfrak{q} \cong \F_q$ sending $\zeta_p \bmod \mathfrak{q}$ to a generator of $H_p \subset \F_q^*$, and let $\Lambda_{\zeta_p}(D) \subset \CO_K[X]_{\le D}^2 \cong \CO_K^N$ be the full-rank $\CO_K$-lattice of pairs $(\tilde{A}, \tilde{B})$ whose reductions modulo $\mathfrak{q}$ vanish on $(Z_0, Z_1, Z_2)$. Because the $\Delta + 1$ degree-padded vectors $(X^j P, X^j Q)$ ($0 \le j \le \Delta$) are $\F_q$-linearly independent in the mod-$\mathfrak{q}$ evaluation kernel, the index $[\CO_K^N : \Lambda_{\zeta_p}(D)] = q^{r_D}$ satisfies $r_D \le N - (\Delta + 1)$, hence
+\[
+  1 - \frac{r_D}{N} \ge \frac{\Delta + 1}{N} > \frac{\delta - \delta'}{2(1 - \delta')}.
+\]
+Under the canonical Minkowski embedding $\Phi \colon K^N \hookrightarrow \C^{N s} \cong \R^{2 N s}$ (with real/imaginary coordinates per conjugate pair, Jacobian factor $2^{-s}$ per $\CO_K$-coordinate), we have $\covol(\Phi(\Lambda_{\zeta_p}(D))) = q^{r_D} \cdot 2^{-N s} p^{N(p - 2)/2}$. The closed symmetric polydisc $K_{B_0}^N \subset \C^{N s}$ of radius $B_0$ has Euclidean volume $\pi^{N s} B_0^{2 N s}$. Choosing
+\[
+  B_0 := \sqrt{\frac{2}{\pi}} \, p^{\frac{p - 2}{2(p - 1)}} q^{\frac{r_D}{N(p - 1)}},
+\]
+we have $\Vol(K_{B_0}^N) = 2^{2 N s} \covol(\Phi(\Lambda_{\zeta_p}(D)))$, so Minkowski's Convex Body Theorem yields a nonzero $(\tilde{A}, \tilde{B}) \in \Lambda_{\zeta_p}(D)$ with every coefficient conjugate bounded by $B_0$.
+
+For each $x \in Z_0 \sqcup Z_1 \sqcup Z_2$ and corresponding polynomial $F_x \in \{\tilde{A}, \tilde{B}, \tilde{A} + \tilde{B}\}$, every conjugate of $\zeta_p^x$ has modulus~$1$, so $|\sigma_k(F_x(\zeta_p^x))| \le 2(D + 1) B_0$. Using $\pi > 25/8 = 3.125$ ($\sqrt{2/\pi} < 4/5$) and $2(D + 1) \le p + 2$, for every $p \ge 11$ we have $2(D + 1)\sqrt{2/\pi} \le \frac{4}{5}(p + 2) < p$. Combined with $p^{\frac{p - 2}{2(p - 1)}} < p^{1/2}$ and \eqref{eq:minkowski-l3-bound},
+\[
+  |N_{K/\Q}(F_x(\zeta_p^x))| < \left(p^{3/2} q^{\frac{r_D}{N(p - 1)}}\right)^{p - 1} = p^{\frac{3}{2}(p - 1)} q^{r_D / N} \le q,
+\]
+since $q^{1 - r_D/N} > q^{\frac{\delta - \delta'}{2(1 - \delta')}} \ge p^{\frac{3}{2}(p - 1)}$. Because $\mathfrak{q} \mid F_x(\zeta_p^x)$ forces $q = N(\mathfrak{q}) \mid N_{K/\Q}(F_x(\zeta_p^x))$, every $F_x(\zeta_p^x) = 0$ identically in $\CO_K$.
+
+To check non-degeneracy, if $\tilde{A} \equiv 0$, then $\tilde{B} \not\equiv 0$ of degree $\le D$ vanishes on $Z_1 \sqcup Z_2$, forcing $Z = |Z_0| + |Z_1| + |Z_2| \le d + (d + \Delta) < Z$ because $\Delta < G$ (\texttt{thm37\ub l3\ub lift\ub nondegeneracy}, covering even the boundary $\delta' = 0$ with even $G \ge 2$). Symmetrically $\tilde{B} \not\equiv 0$ and $\tilde{A} + \tilde{B} \not\equiv 0$. Dividing by $G_0 := \gcd(\tilde{A}, \tilde{B}) \in K[X]$ of degree $g_0$ leaves coprime $(P_0, Q_0) \in K[X]_{\le d_0}^2$ ($1 \le d_0 \le D - g_0 < p$) satisfying $Z_{H_p}(P_0, Q_0) - 2 d_0 \ge (Z - g_0) - 2(D - g_0) \ge Z - 2D \ge \delta' p$ (\texttt{thm38\ub l3\ub gcd\ub gap\ub monotonicity}), contradicting the characteristic-$0$ hypothesis.
+\end{proof}
+
+\begin{corollary}[Explicit Split-Prime Cutoffs]
+\label{cor:explicit-cutoffs}
+Importing the explicit characteristic-$0$ three-color prime-cycle bounds $Z_{H_p}(P_0, Q_0) < 2 d_0 + p/6$ for $p \ge 12{,}574{,}963{,}911$ and $Z_{H_p}(P_0, Q_0) < 2 d_0 + p/5$ for $p \ge 9{,}770{,}266$ from~\cite{HertnerCompanion2026}, Theorem~\ref{thm:minkowski-l3} gives unconditionally for every split prime $q \equiv 1 \pmod p$:
+\begin{itemize}
+  \item $Z_{H_p}(P, Q) < 2d + p/4$ for all $p \ge 12{,}574{,}963{,}911$ and $q \ge p^{30(p - 1)}$ ($\delta' = 1/6, \delta = 1/4$);
+  \item $Z_{H_p}(P, Q) < 2d + p/3$ for all $p \ge 12{,}574{,}963{,}911$ and $q \ge p^{15(p - 1)}$ ($\delta' = 1/6, \delta = 1/3$);
+  \item $Z_{H_p}(P, Q) < 2d + 3p/10$ for all $p \ge 9{,}770{,}266$ and $q \ge p^{24(p - 1)}$ ($\delta' = 1/5, \delta = 3/10$).
+\end{itemize}
+\end{corollary}
+
+\begin{proposition}[Cyclotomic Parseval and Markov Exponent Drop to $\frac{2 + o(1)}{\delta} p$]
+\label{prop:parseval-markov}
+Assume characteristic-$0$ asymptotic $L = 3$ capacity $Z_{H_p}(P_0, Q_0) < 2 d_0 + \delta' p$ holds for every fixed $\delta' > 0$ and $p \ge p_0(\delta')$~\cite{HertnerCompanion2026}. Then for every fixed $\delta \in (0, 1/3]$ and $\eta > 0$, for all sufficiently large primes $p \ge p_1(\delta, \eta)$ and every split prime $q \equiv 1 \pmod p$ satisfying
+\[
+  q \ge (C_{\delta, \eta} p)^{\frac{2 + \eta}{\delta} p},
+\]
+every coprime $(P, Q) \in \F_q[X]_{\le d}^2$ ($1 \le d < p$) satisfies $Z_{H_p}(P, Q) < 2d + \delta p$.
+\end{proposition}
+
+\begin{proof}
+Replace the polydisc $K_{B_0}^N$ in Theorem~\ref{thm:minkowski-l3} by the single Euclidean ball $\Omega_\rho \subset \C^{N s} \cong \R^{2 N s}$ of radius $\rho$. By Stirling's formula, $\Vol(\Omega_\rho) = \frac{\pi^{N s}}{(N s)!} \rho^{2 N s} \ge 2^{2 N s} \covol(\Phi(\Lambda_{\zeta_p}(D)))$ holds with $\rho^2 = (1 + o(1)) \frac{N(p - 1)}{\pi e} p^{\frac{p - 2}{p - 1}} q^{\frac{2 r_D}{N(p - 1)}}$. By exact cyclotomic Parseval, for every conjugate $\sigma_k$ ($1 \le k \le s$) and polynomial $\tilde{A}(X) = \sum_{j=0}^D a_j X^j \in \CO_K[X]$, $\sum_{x=0}^{p-1} |\sigma_k(\tilde{A}(\zeta_p^x))|^2 = p \sum_{j=0}^D |\sigma_k(a_j)|^2$ (since $D < p$). Summing over $k = 1, \dots, s$ and the three disjoint subsets $Z_0, Z_1, Z_2$ (using $|u + v|^2 \le 2(|u|^2 + |v|^2)$ on $\tilde{A} + \tilde{B}$) yields
+\[
+  \sum_{x \in Z_0 \sqcup Z_1 \sqcup Z_2} \sum_{k=1}^s |\sigma_k(F_x(\zeta_p^x))|^2 \le 3 p \rho^2.
+\]
+Choose $\delta', \varepsilon_1 > 0$ small relative to $\delta, \eta$ and set $\Delta := \lfloor \frac{\delta - \delta' - \varepsilon_1}{2} p \rfloor$. By Markov's inequality, discarding at most $\varepsilon_1 p$ bad points of $Z_0 \sqcup Z_1 \sqcup Z_2$ leaves $Z' \ge 2d + (\delta - \varepsilon_1)p$ good points, each satisfying $\frac{1}{s}\sum_{k=1}^s |\sigma_k(F_x(\zeta_p^x))|^2 \le \frac{3 \rho^2}{s \varepsilon_1}$. Crucially, the factor $s = (p - 1)/2$ in $\rho^2 \propto N \cdot 2s$ cancels the $1/s$ in the AM-GM inequality, giving
+\[
+  |N_{K/\Q}(F_x(\zeta_p^x))| \le \left(\frac{3 \rho^2}{s \varepsilon_1}\right)^s \le \left(C_{\varepsilon_1} N p \, q^{\frac{2 r_D}{N(p - 1)}}\right)^{(p - 1)/2} \le (C'_{\varepsilon_1} p)^{p - 1} q^{r_D / N} < q
+\]
+whenever $q^{1 - r_D/N} \ge (C'_{\varepsilon_1} p)^{p - 1}$, i.e.\ $q \ge (C_{\delta, \eta} p)^{\frac{2 + \eta}{\delta} p}$ as $\delta', \varepsilon_1 \to 0$. All $Z'$ good points lift to exact characteristic-$0$ zeros, leaving gap $Z' - 2D \ge \delta' p$ and contradicting the characteristic-$0$ bound.
+\end{proof}
+
+\begin{theorem}[Universal All-$L$ Single-Exponential Transfer via Induction on $L$]
+\label{thm:minkowski-all-L}
+Assume characteristic-$0$ all-$L$, all-rates prime-cycle capacity holds~\cite{HertnerCompanion2026}: for every fixed integer $L \ge 3$ and $\varepsilon > 0$, there exists $p_0^{\mathrm{char}\,0}(L, \varepsilon)$ such that for all primes $p \ge p_0^{\mathrm{char}\,0}(L, \varepsilon)$, every $1 \le k < p$, any $L$ distinct polynomials $h_1, \dots, h_L \in \Q(\zeta_p)[X]_{< k}$, and any word $\tilde{y} \colon H_p \to \Q(\zeta_p)$ satisfy $\sum_{i=1}^L |\{x \in H_p : h_i(\zeta_p^x) = \tilde{y}(x)\}| < p + (L - 1)k + \varepsilon p$. Define recursively
+\[
+  C(3) := 32, \qquad C(L) := \max\!\big(4 L \, C(L - 1),\, 8(L - 1)^2\big) \quad (L \ge 4).
+\]
+Then for every fixed $L \ge 3$ and $\delta \in (0, L - 1)$, there exists $p_0(L, \delta)$ such that for all primes $p \ge p_0(L, \delta)$ and every split prime $q \equiv 1 \pmod p$ satisfying
+\begin{equation}
+\label{eq:minkowski-all-L}
+  q \ge p^{\frac{C(L)}{\delta}(p - 1)},
+\end{equation}
+any $L$ distinct codewords $f_1, \dots, f_L \in \F_q[X]_{< k}$ ($1 \le k < p$) and any word $y \colon H_p \to \F_q$ with agreement sets $A_i := \{x \in H_p : f_i(x) = y(x)\}$ satisfy
+\[
+  \sum_{i=1}^L |A_i| < p + (L - 1) k + \delta p.
+\]
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $L \ge 3$. Suppose for contradiction that $f_1, \dots, f_L \in \F_q[X]_{< k}$ are distinct with $\sum_{i=1}^L |A_i| \ge p + (L - 1)k + \delta p$.
+
+\medskip
+\noindent\textbf{Step 1: Rate ceiling $k + \Delta < p$ and Minkowski degree-padding lift.}
+Because $\sum_{i=1}^L |A_i| \le L p$, we have $p + (L - 1)k + \delta p \le L p$, forcing $k \le \left(1 - \frac{\delta}{L - 1}\right) p$. Set $\Delta := \lfloor \frac{\delta}{4(L - 1)} p \rfloor \ge 1$ (for $p \ge 4(L - 1)/\delta$) and $D := k - 1 + \Delta$; then across all rates,
+\[
+  D + 1 = k + \Delta \le \left(1 - \frac{3\delta}{4(L - 1)}\right) p < p.
+\]
+Shifting $f_i \leftarrow f_i - f_1$ and $y \leftarrow y - f_1$, assume $f_1 = 0$ and write $g_i := f_i \in \F_q[X]_{< k}$ ($2 \le i \le L$), with $g_2 \not\equiv 0$. Let $\Lambda \subset \CO_K[X]_{\le D}^{L - 1} \cong \CO_K^N$ ($N := (L - 1)(D + 1) < (L - 1)p$) be the lattice of tuples $(\tilde{g}_2, \dots, \tilde{g}_L)$ (setting $\tilde{g}_1 := 0$) satisfying $\tilde{g}_i(\zeta_p^x) \equiv \tilde{g}_{i'}(\zeta_p^x) \pmod{\mathfrak{q}}$ for all $1 \le i < i' \le L$ and all $x \in A_i \cap A_{i'}$. Because $(X^j g_2, \dots, X^j g_L)$ ($0 \le j \le \Delta$) are $\Delta + 1$ linearly independent vectors in the mod-$\mathfrak{q}$ kernel, the index $[\CO_K^N : \Lambda] = q^r$ satisfies $r \le N - (\Delta + 1)$, so
+\[
+  1 - \frac{r}{N} \ge \frac{\Delta + 1}{(L - 1)(k + \Delta)} > \frac{\frac{\delta}{4(L - 1)} p}{(L - 1) p} = \frac{\delta}{4(L - 1)^2}.
+\]
+Applying Minkowski's Convex Body Theorem on the polydisc $K_{B_0}^N$ with $B_0 = \sqrt{\frac{2}{\pi}} p^{\frac{p - 2}{2(p - 1)}} q^{\frac{r}{N(p - 1)}}$ produces a nonzero tuple $(\tilde{g}_2, \dots, \tilde{g}_L) \in \Lambda$. For every $1 \le i < i' \le L$ and $x \in A_i \cap A_{i'}$, each conjugate of $(\tilde{g}_i - \tilde{g}_{i'})(\zeta_p^x)$ has modulus at most $2(D + 1) B_0 < \frac{8}{5} p^{3/2} q^{\frac{r}{N(p - 1)}} < p^2 q^{\frac{r}{N(p - 1)}}$ (as $p \ge 3$), so
+\[
+  |N_{K/\Q}((\tilde{g}_i - \tilde{g}_{i'})(\zeta_p^x))| < p^{2(p - 1)} q^{r/N} \le q,
+\]
+because $q^{1 - r/N} > q^{\frac{\delta}{4(L - 1)^2}} \ge p^{\frac{C(L)}{4(L - 1)^2}(p - 1)} \ge p^{2(p - 1)}$ (using $C(L) \ge 8(L - 1)^2$). Therefore $\tilde{g}_i(\zeta_p^x) = \tilde{g}_{i'}(\zeta_p^x)$ holds identically in $\CO_K$ for every $1 \le i < i' \le L$ and every $x \in A_i \cap A_{i'}$.
+
+\medskip
+\noindent\textbf{Step 2: Equivalence-class collapse and the $y_a$-extension trick.}
+Partition $\{1, \dots, L\}$ into $m$ equivalence classes $B_1, \dots, B_m$ by $i \sim i' \iff \tilde{g}_i = \tilde{g}_{i'}$ in $K[X]$. Because $\tilde{g}_1 = 0$ and $(\tilde{g}_2, \dots, \tilde{g}_L) \neq 0$, we have $2 \le m \le L$. Let $\tilde{h}_a \in K[X]_{< k + \Delta}$ be the common polynomial on block $B_a$ and set $U_a := \bigcup_{i \in B_a} A_i$. For any $x \in U_a \cap U_b$, choosing $i \in B_a, i' \in B_b$ with $x \in A_i \cap A_{i'}$ gives $\tilde{h}_a(\zeta_p^x) = \tilde{g}_i(\zeta_p^x) = \tilde{g}_{i'}(\zeta_p^x) = \tilde{h}_b(\zeta_p^x)$, so defining $\tilde{y}(x) := \tilde{h}_a(\zeta_p^x)$ for $x \in U_a$ (and $0$ outside $\bigcup_a U_a$) produces a well-defined characteristic-$0$ word $\tilde{y} \colon H_p \to K$ matching $\tilde{h}_a$ on $U_a$.
+
+For each block $B_a$ of size $b_a := |B_a|$, we bound the intra-block agreement loss $\mathrm{loss}_a := \sum_{i \in B_a} |A_i| - |U_a|$:
+\begin{itemize}
+  \item If $b_a = 1$, $\mathrm{loss}_a = 0$.
+  \item If $b_a = 2$ ($B_a = \{i, j\}$), $\mathrm{loss}_a = |A_i \cap A_j| \le k - 1 < (b_a - 1) k$.
+  \item If $3 \le b_a \le L - 1$, pick one representative $i_a \in B_a$ and define a modified received word $y_a \colon H_p \to \F_q$ by $y_a(x) := y(x)$ for $x \in U_a$ and $y_a(x) := f_{i_a}(x)$ for $x \in H_p \setminus U_a$. This adds $p - |U_a|$ agreements to $f_{i_a}$ without decreasing the agreement of any other $f_i$ ($i \in B_a$). Setting $\delta_1 := \delta / (4L)$, the induction hypothesis applies to $(\{f_i\}_{i \in B_a}, y_a)$ because $C(L) \ge 4 L \, C(L - 1) \ge 4 L \, C(b_a)$ makes $q \ge p^{\frac{C(b_a)}{\delta_1}(p - 1)}$ (and we choose $p_0(L, \delta) \ge \max_{3 \le b < L} p_0(b, \delta/(4L))$), giving $(p - |U_a|) + \sum_{i \in B_a} |A_i| < p + (b_a - 1)k + \delta_1 p$. Canceling $p$ yields $\mathrm{loss}_a < (b_a - 1)k + \delta_1 p$.
+\end{itemize}
+Summing over all $m$ blocks ($\sum_{a=1}^m (b_a - 1) = L - m$, $m \delta_1 \le \delta / 4$) gives $\mathrm{loss} := \sum_{a=1}^m \mathrm{loss}_a \le (L - m) k + \frac{\delta}{4} p$. Since $(m - 1)\Delta \le (L - 1)\Delta \le \frac{\delta}{4} p$, the budget inequality (\texttt{thm39\ub all\ub L\ub collapse\ub budget}) yields
+\[
+  \sum_{a=1}^m |U_a| = \sum_{i=1}^L |A_i| - \mathrm{loss} \ge p + (m - 1)(k + \Delta) + \frac{\delta}{2} p.
+\]
+If $m = 2$, two distinct polynomials $\tilde{h}_1, \tilde{h}_2 \in K[X]_{< k + \Delta}$ satisfy $|U_1| + |U_2| = |U_1 \cup U_2| + |U_1 \cap U_2| \le p + k + \Delta - 1$, immediate contradiction. If $3 \le m \le L$, taking $p_0(L, \delta) \ge \max_{3 \le m \le L} p_0^{\mathrm{char}\,0}(m, \delta/2)$ contradicts the characteristic-$0$ capacity hypothesis on $\tilde{h}_1, \dots, \tilde{h}_m \in \Q(\zeta_p)[X]_{< k + \Delta}$ (as $k + \Delta < p$).
+\end{proof}
+
+\begin{remark}[The cyclotomic discriminant barrier and the exact surviving open window]
+\label{rem:transfer-barrier}
+No cyclotomic-norm lifting theorem over $\Z[\zeta_p]$ can cross below $q \approx 2^p$, because $|\disc(\Z[\zeta_p])|^{1/2} = p^{(p - 2)/2}$ (even unit-size elements such as $2 - \zeta_p$ have norm $2^p - 1$) and our certified palindromic $G = 4$ witness at $p = 29$ already reaches $q > 29^{11}$ from a $6 \times 6$ determinant in $\Z[\zeta_{29}^+]$ (Theorem~\ref{thm:dihedral}). Combining Sections~\ref{sec:dichotomy}, \ref{sec:monodromy}, and~\ref{sec:minkowski} therefore narrows the entire plain polynomial-$q$ linear-gap problem to one sharply defined open window: split prime fields $4p + 1 \le q < p^{O_\delta(p)}$ (in particular $q = p^C$, $C \ge 2$), restricted to indecomposable rational functions with generic monodromy $G_h \in \{A_{d_0}, S_{d_0}\}$ (or palindromic $g(X + c/X)$ with $G_{g_0} \in \{A_{d_0/2}, S_{d_0/2}\}$).
 \end{remark}
 
 \section{Formalization Scope and Verification Receipts}
 \label{sec:verification}
 
-To keep the boundary between machine-checked kernel proofs and manuscript proofs explicit, Table~\ref{tab:scope} maps all $36$ zero-axiom (\texttt{[]}) Lean~4.37.1 declarations in \texttt{\small anc/\allowbreak PrimeCycle\allowbreak SplitPrime\allowbreak Rigidity.lean}, separating the $15$ universal symbolic \texttt{Nat}/\texttt{Bool} arithmetic skeletons from the $21$ self-certifying finite parameter tables and finite-field certificates, and distinguishing both from the manuscript algebraic-geometry, Stickelberger-Tate, Wronskian, and analytic proofs.
+To keep the boundary between machine-checked kernel proofs and manuscript proofs explicit, Table~\ref{tab:scope} maps all $50$ zero-axiom (\texttt{[]}) Lean~4.37.1 declarations in \texttt{\small anc/\allowbreak PrimeCycle\allowbreak SplitPrime\allowbreak Rigidity.lean}, separating the $24$ universal symbolic \texttt{Nat}/\texttt{Bool} arithmetic skeletons from the $26$ self-certifying finite parameter tables and finite-field certificates, and distinguishing both from the manuscript algebraic-geometry, Stickelberger-Tate, Wronskian, monodromy, and Minkowski proofs.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete formalization scope for all $36$ zero-axiom (\texttt{[]}) Lean~4.37.1 theorems, explicitly distinguishing arithmetic skeletons and finite kernel certificates from manuscript proofs and Python/C99 verification.}
+\caption{Complete formalization scope for all $50$ zero-axiom (\texttt{[]}) Lean~4.37.1 theorems, explicitly distinguishing arithmetic skeletons and finite kernel certificates from manuscript proofs and Python/C99 verification.}
 \label{tab:scope}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
 \toprule
-Result & Kernel-checked in Lean~4.37.1 (36 theorems, axioms \texttt{[]}) & Manuscript / Python / C99 \\
+Result & Kernel-checked in Lean~4.37.1 (50 theorems, axioms \texttt{[]}) & Manuscript / Python / C99 \\
 \midrule
 Thm.~\ref{thm:diff-toolkit} (Toolkit) & None (elementary 4-15 line algebra) & Proved in Sec.~\ref{subsec:proof-1-1}; 5-term example in Python \\
-Thm.~\ref{thm:curve-bound} (Curves, $C = 4$) & Arithmetic skeletons: 6-sector norm (\texttt{thm1}), $1728 h$ (\texttt{thm2}), Pick-Wronskian identity (\texttt{thm3}), Stepanov $M_{732}$ (\texttt{thm4}), tail $u \ge 400$ (\texttt{thm5}). Finite tables: all $391$ values $u \in [9, 399]$ (\texttt{cert10a..d}) & Minkowski's Second Thm., Pick's Thm., char-$q$ multiplicity (Sec.~\ref{subsec:proof-1-2}); Python cross-check \\
+Thm.~\ref{thm:curve-bound} (Curves, $C = 4$) & Arithmetic skeletons: 6-sector norm (\texttt{thm1}), $1728 h$ (\texttt{thm2}), Pick-Wronskian (\texttt{thm3}), Stepanov $M_{732}$ (\texttt{thm4}), tail $u \ge 400$ (\texttt{thm5}). Finite tables: all $391$ values $u \in [9, 399]$ (\texttt{cert10a..d}) & Minkowski's Second Thm., Pick's Thm., char-$q$ multiplicity (Sec.~\ref{subsec:proof-1-2}); Python cross-check \\
 Thm.~\ref{thm:tnomial} ($t$-nomials, RS) & Arithmetic skeleton: inclusion-exclusion $2LA \le 2p + L(L-1)B$ (\texttt{thm8}) & $\Vol(K_R) = t R^{t-1}$ and Minkowski (Sec.~\ref{subsec:proof-1-3}); Ehrhart check $2 \le t \le 6$ in Python \\
 Thm.~\ref{thm:hbk} (HBK energy) & Arithmetic skeleton: $M = 2A$, $N \le 36$, Karamata, tail $N \ge 256$ (\texttt{thm6}). Finite table: all $110$ odd $N \in [37, 255]$ with head check $y \ge N$ (\texttt{cert11}) & Multi-coset Stepanov, Karamata-Cauchy-Schwarz, Parseval (Sec.~\ref{sec:hbk}); 19-row census in Python \\
-Thms.~\ref{thm:mrs}-\ref{thm:quantum-capacity} (Mason-Stothers, $W_g$, $S_3$-Casoratians, Folded/MRS) & Arithmetic skeletons: $m = 2$ MRS algebra (\texttt{thm7}), all-dim combination, $k \ge 1$ collinear bound, and $m = 2, 3, 4$ Johnson crossings (\texttt{thm17}). Certificates: $p \in \{11, 13, 17, 19\}$ witnesses with primality, coprimality, $W \neq 0$, both $\theta$-congs (\texttt{cert12a..d}); $H_{15}$ $C_{5,(021)} = 0$ collapse (\texttt{cert25}); char-2 $\F_{32}$ $W_g = 9 X^3$ (\texttt{cert28}); $k = 0$ sharpness (\texttt{cert30}) & Mason-Stothers, Artin-lemma $W_g$ nonvanishing, twisted $S_3$-Casoratians, corank divisibility (Sec.~\ref{sec:mrs}); Frobenius lift and $S_3$-Casoratians in Python \\
-Lem.~\ref{lem:cyclic-arc}, Thm.~\ref{thm:stickelberger}, Cor.~\ref{cor:even-m} (Kummer) & Arithmetic skeletons: 2-branch pair inequality (\texttt{thm16}), even-$e$/mod-$3$ parity (\texttt{thm19}), CM($-15$) norm $232^2 + 15 \cdot 66^2 = 4 \cdot 31^3$ (\texttt{thm20}). Certificates: exhaustive interval checks with exact counts 9 to 252 for $5 \le p \le 23$ (\texttt{cert26}); integer Stickelberger $f \le 2$ and $e = 6$ imprimitive check (\texttt{cert27}); odd-$m$ sharpness ($m = 5$ at $(7, 43)$ and $m = 3$, \texttt{cert30}) & Cyclic-arc bijection, Stickelberger ideal and Honda-Tate theory, Albanese even-$m$ rigidity (Sec.~\ref{sec:kummer}); Jacobi sums and $\F_{q^2}$ counts in Python \\
-Thms.~\ref{thm:barriers}, \ref{thm:dihedral}, \ref{thm:stepanov-nogo} (Barriers, Dihedral, No-Go) & Arithmetic skeletons: $\PGL_2$ energy bounds (\texttt{thm9}), $L = 3$ gap and swap/palindromic dimensions (\texttt{thm18}), Stepanov subtraction monotonicity (\texttt{thm21}). Certificates: $H_{15}, H_{21}$ (\texttt{cert13}); odd and char-2 $\PGL_2$ energies (\texttt{cert14}); $(47, 104059)$ Sidon floor (\texttt{cert15}); $p = 29, q > 29^{11}$ witness (\texttt{cert22}); $p = 19, 13$ swap witnesses with $\theta$-congs and $S_3$-Casoratians (\texttt{cert23}, \texttt{cert24}); $p = 13$ Stepanov ranks (\texttt{cert29}) & General-$t$ $\PGL_2$ proof, Bombieri-Weil, Dickson $\Stab = D_{2p}$ proof, $\ev_{H_p}$ injectivity (Sec.~\ref{sec:barriers}); exhaustive $p = 11, 13$ swap/squarefree-$Q$ orbits and $p = 17$ to $89$ sampling in C99 and Python \\
+Thms.~\ref{thm:mrs}-\ref{thm:quantum-capacity} (Mason-Stothers, $W_g$, $S_3$-Casoratians, Folded/MRS) & Arithmetic skeletons: $m = 2$ MRS algebra (\texttt{thm7}), all-dim combination, $k \ge 1$ collinear bound, $m = 2, 3, 4$ Johnson crossings (\texttt{thm17}). Certificates: $p \in \{11, 13, 17, 19\}$ witnesses (\texttt{cert12a..d}); $H_{15}$ $C_{5,(021)} = 0$ (\texttt{cert25}); char-2 $\F_{32}$ $W_g = 9 X^3$ (\texttt{cert28}); $k = 0$ sharpness (\texttt{cert30}) & Mason-Stothers, Artin-lemma $W_g$ nonvanishing, twisted $S_3$-Casoratians, corank divisibility (Sec.~\ref{sec:mrs}); Frobenius lift and $S_3$-Casoratians in Python \\
+Lem.~\ref{lem:cyclic-arc}, Thm.~\ref{thm:stickelberger}, Cor.~\ref{cor:even-m} (Kummer) & Arithmetic skeletons: 2-branch pair inequality (\texttt{thm16}), even-$e$/mod-$3$ parity (\texttt{thm19}), CM($-15$) norm $232^2 + 15 \cdot 66^2 = 4 \cdot 31^3$ (\texttt{thm20}). Certificates: exhaustive interval checks $5 \le p \le 23$ (\texttt{cert26}); integer Stickelberger $f \le 2$ and $e = 6$ imprimitive (\texttt{cert27}); odd-$m$ sharpness (\texttt{cert30}) & Cyclic-arc bijection, Stickelberger ideal and Honda-Tate theory, Albanese even-$m$ rigidity (Sec.~\ref{sec:kummer}); Jacobi sums and $\F_{q^2}$ counts in Python \\
+Thms.~\ref{thm:barriers}, \ref{thm:dihedral}, \ref{thm:stepanov-nogo} (Barriers, Dihedral, No-Go) & Arithmetic skeletons: $\PGL_2$ energy (\texttt{thm9}), $L = 3$ gap and swap/palindromic dimensions (\texttt{thm18}), Stepanov monotonicity (\texttt{thm21}). Certificates: $H_{15}, H_{21}$ (\texttt{cert13}); $\PGL_2$ energies (\texttt{cert14}); $(47, 104059)$ Sidon (\texttt{cert15}); $p = 29, q > 29^{11}$ (\texttt{cert22}); $p = 19, 13$ swaps (\texttt{cert23,24}); $p = 13$ Stepanov ranks (\texttt{cert29}) & General-$t$ $\PGL_2$ proof, Bombieri-Weil, Dickson $\Stab = D_{2p}$ proof, $\ev_{H_p}$ injectivity (Sec.~\ref{sec:barriers}); exhaustive $p = 11, 13$ orbits and $p = 17$ to $89$ sampling in C99 and Python \\
+Prop.~\ref{prop:l3-equiv}, Thms.~\ref{thm:fam1}, \ref{thm:fam235}, \ref{thm:sg-prime-field} (Dichotomy Families 1-5) & Arithmetic skeletons: 3-value Belyi identity (\texttt{thm31}), exact $2g$ $L = 3$ upper bound (\texttt{thm32}), balanced lower bound (\texttt{thm33}). Certificates: prime-field SG $(23, 47)$ (\texttt{cert40}) and $(41, 83, M = 7)$ (\texttt{cert41}); Family~1 $p = 19$ palindromic trisection (\texttt{cert42}); Fermat $(17, 256)$ with $\F_2[t]$-irred (\texttt{cert43}); Mersenne $(31, 32)$ with $\F_2[t]$-irred (\texttt{cert44}) & Cayley/Dickson trisection, Perfect-Sidon $2p^2 - p$, Redei-Chebyshev descent (Sec.~\ref{sec:dichotomy}); 34/34 SG primes ($470$ pairs), 21/21 Family~1 primes, Wagstaff $p = 683$ in C99 and Python \\
+Thm.~\ref{thm:descent}, Cor.~\ref{cor:monodromy}, Thms.~\ref{thm:minkowski-l3}, \ref{thm:minkowski-all-L} (Descent, Monodromy, Minkowski) & Arithmetic skeletons: Decomposition Descent kill (\texttt{thm34}) and pigeonhole (\texttt{thm35}); zero-rounding-loss padding (\texttt{thm36}); sharp lifted non-degeneracy $\Delta < G$ (\texttt{thm37}); GCD-gap monotonicity (\texttt{thm38}); all-$L$ block-collapse budget (\texttt{thm39}) & Tame lift, ramified-fiber multiplicity, Frohardt-Magaard/Guralnick-Shareshian classification, Minkowski covolume, Parseval-Markov, $y_a$-extension (Secs.~\ref{sec:monodromy}-\ref{sec:minkowski}); Python checks \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection*{Reproducibility Receipts}
-The standalone Lean~4.37.1 module \texttt{\small anc/PrimeCycleSplitPrimeRigidity.lean} has zero imports (core \texttt{Init} only), zero \texttt{set\_option} directives, zero \texttt{sorry}, zero \texttt{native\_decide}, and $36 / 36$ exported theorems whose \texttt{\#print axioms} footprint is empty (\texttt{[]}). It compiles cleanly with zero warnings via
+The standalone Lean~4.37.1 module \texttt{\small anc/PrimeCycleSplitPrimeRigidity.lean} has zero imports (core \texttt{Init} only), zero \texttt{set\_option} directives, zero \texttt{sorry}, zero \texttt{native\_decide}, and $50 / 50$ exported theorems whose \texttt{\#print axioms} footprint is empty (\texttt{[]}). It compiles cleanly with zero warnings via
 \begin{center}
 \texttt{\footnotesize lean -o PrimeCycleSplitPrimeRigidity.olean PrimeCycleSplitPrimeRigidity.lean}
 \end{center}
@@ -836,10 +1201,15 @@ and passes the independent external kernel verifier via
 \begin{center}
 \texttt{\footnotesize LEAN\_PATH=. leanchecker PrimeCycleSplitPrimeRigidity}
 \end{center}
-with exit status~$0$. The zero-dependency Python~3 script \texttt{\small anc/verify\ub split\ub prime\ub rigidity.py} passes under \texttt{\small python3 -W error} with exit status~$0$, and the companion strict C99 phase-boundary engine \texttt{\small scripts/phase\ub boundary\ub c99.c} in the public repository compiles cleanly under \texttt{\small clang -O3 -Wall -Wextra -Werror -std=c99} and reproduces all exhaustive $p = 11, 13$ orbit/swap/squarefree-$Q$ counts and $p = 17$ to $89$ sampled tables.
+with exit status~$0$. The zero-dependency Python~3 script \texttt{\small anc/verify\ub split\ub prime\ub rigidity.py} passes under \texttt{\small python3 -W error} with exit status~$0$, and the companion strict C99 engine \texttt{\small scripts/phase\ub boundary\ub c99.c} in the public repository compiles cleanly with zero warnings under \texttt{\small clang -O3 -Wall -Wextra -Werror -std=c99} and reproduces all exhaustive $p = 11, 13$ orbit/swap/squarefree-$Q$ counts, $p = 17$ to $89$ sampled tables, all $34$ Sophie Germain primes $11 \le p < 1{,}000$ ($470$ divisor pairs), all $21$ Family~1 primes $7 \le p < 600$ with Perfect-Sidon energy checks, and the Wagstaff $p = 683$ probe.
 
 \clearpage
-\begin{thebibliography}{17}
+\begin{thebibliography}{23}
+
+\bibitem{Aschbacher1990}
+M.~Aschbacher,
+\emph{On conjectures of Guralnick and Thompson},
+Journal of Algebra \textbf{135} (1990), no.~2, 277-343.
 
 \bibitem{Bombieri1966}
 E.~Bombieri,
@@ -856,6 +1226,21 @@ L.~E.~Dickson,
 \emph{Linear Groups with an Exposition of the Galois Field Theory},
 B.~G.~Teubner, Leipzig, 1901.
 
+\bibitem{FrohardtMagaard2001}
+D.~Frohardt and K.~Magaard,
+\emph{Composition factors of monodromy groups},
+Annals of Mathematics \textbf{154} (2001), no.~2, 327-345.
+
+\bibitem{GuralnickShareshian2007}
+R.~M.~Guralnick and J.~Shareshian,
+\emph{Symmetric and Alternating Groups as Monodromy Groups of Riemann Surfaces~I: Generic Covers and Covers with Many Branch Points},
+Memoirs of the American Mathematical Society \textbf{189} (2007), no.~886.
+
+\bibitem{GuralnickThompson1990}
+R.~M.~Guralnick and J.~G.~Thompson,
+\emph{Finite groups of genus zero},
+Journal of Algebra \textbf{131} (1990), no.~1, 303-341.
+
 \bibitem{GuruswamiSudan1999}
 V.~Guruswami and M.~Sudan,
 \emph{Improved decoding of Reed-Solomon and algebraic-geometry codes},
@@ -870,6 +1255,11 @@ IEEE Transactions on Information Theory \textbf{59} (2013), no.~6, 3257-3268.
 D.~R.~Heath-Brown and S.~V.~Konyagin,
 \emph{New bounds for Gauss sums derived from $k$-th powers, and for Heilbronn's exponential sum},
 The Quarterly Journal of Mathematics \textbf{51} (2000), no.~2, 221-235.
+
+\bibitem{HertnerCompanion2026}
+J.~Hertner,
+\emph{List-decoding capacity for plain Reed-Solomon codes on prime cycles: explicit characteristic-zero cutoffs, all-$L$ capacity, and positive-characteristic correspondence rigidity},
+companion preprint, 2026; code and verification archive at \url{https://github.com/jonashertner/prime-cycle-rs-list-decoding-capacity}.
 
 \bibitem{Honda1968}
 T.~Honda,
@@ -890,6 +1280,11 @@ Journal of the ACM \textbf{61} (2014), no.~5, Art.~28, 1-20.
 R.~C.~Mason,
 \emph{Diophantine Equations over Function Fields},
 London Mathematical Society Lecture Note Series, vol.~96, Cambridge University Press, 1984.
+
+\bibitem{Neubauer1992}
+M.~G.~Neubauer,
+\emph{On monodromy groups of fixed genus},
+Journal of Algebra \textbf{153} (1992), no.~1, 215-261.
 
 \bibitem{Shkredov2013}
 I.~D.~Shkredov,

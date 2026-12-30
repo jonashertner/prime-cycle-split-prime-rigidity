@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Intrinsic Positive-Characteristic Rigidity and Structural Boundaries on Split Prime Cycles"
-version: "2.0.0"
+title: "Characteristic-Threshold Dichotomy, Positive-Characteristic Rigidity, and Structural Boundaries on Split Prime Cycles"
+version: "3.0.0"
 date-released: "2026-12-30"
 license: MIT
 authors:
@@ -14,11 +14,11 @@ authors:
 keywords:
   - "prime-order subgroups"
   - "split prime fields"
+  - "Reed-Solomon codes"
   - "Stepanov method"
   - "folded Reed-Solomon codes"
-  - "multiplicity codes"
   - "Stickelberger theorem"
-  - "Kummer covers"
-  - "additive energy"
+  - "tame monodromy"
+  - "Minkowski transfer"
   - "Sidon sets"
   - "Lean 4"
