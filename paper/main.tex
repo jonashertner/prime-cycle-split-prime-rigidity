@@ -61,19 +61,26 @@
 \newtheorem{example}[theorem]{Example}
 
 \newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\RS}{\mathrm{RS}}
 \newcommand{\MRS}{\mathrm{MRS}}
+\newcommand{\FRS}{\mathrm{FRS}}
 \newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Jac}{\mathrm{Jac}}
+\newcommand{\Stab}{\mathrm{Stab}}
 \newcommand{\ord}{\mathrm{ord}}
 \newcommand{\rad}{\mathrm{rad}}
 \newcommand{\Tr}{\mathrm{Tr}}
 \newcommand{\Area}{\mathrm{Area}}
 \newcommand{\Vol}{\mathrm{Vol}}
 \newcommand{\conv}{\mathrm{conv}}
+\newcommand{\ev}{\mathrm{ev}}
 \newcommand{\ub}{\_\allowbreak}
 
 \begin{document}
@@ -90,37 +97,46 @@
 
 \vspace{0.3em}
 \begin{abstract}
-We study algebraic and additive-combinatorial rigidity for prime-order multiplicative subgroups $H_p \subset \mathbb{F}_q^*$ over prime fields $\mathbb{F}_q$ with $p \mid q - 1$ and polynomial field size $q$. In this split-prime regime, characteristic-zero cyclotomic lifting requires exponential field size, while prime fields lack proper subfields and Frobenius-trace collapse. Working directly in characteristic $q$, we prove five positive rigidity theorems and an explicit structural boundary for dense plain Reed-Solomon words.
+We study algebraic, geometric, and additive-combinatorial rigidity for prime-order multiplicative subgroups $H_p \subset \mathbb{F}_q^*$ over split prime fields $\mathbb{F}_q$ ($q$ prime, $p \mid q - 1$, polynomial field size $q$). In this regime, characteristic-zero cyclotomic lifting requires exponential field size, while prime fields lack proper subfields and Frobenius-trace collapse. Working directly in characteristic $q$, we prove seven positive rigidity results and map the exact structural boundaries for dense plain Reed-Solomon words.
 
-First, we establish a prime-field differential toolkit (Theorem~1.1): sparse root multiplicity $\mathrm{ord}_\beta(F) \le K - 1$ below degree $q$, Wronskian nonvanishing below degree $q$, and a sharp polynomial-coefficient $S$-unit height bound for $\mathbb{F}_q$-linearly minimal dependencies. Second, combining a weighted hexagonal norm, Minkowski's Second Theorem, Pick's Theorem, and Stepanov's operator $D = X P(X)\frac{d}{dX}$, we show that for every odd prime $p$, every split prime $q \equiv 1 \pmod p$, every nonconstant $P \in \mathbb{F}_q[X]$ of degree $h \ge 1$ with $P(0) \neq 0$, and every $a, b \in (\mathbb{Z}/p\mathbb{Z})^*$, the curve $x^b = P(x^a)$ has at most $4 \lceil (p h^2)^{1/3} \rceil$ solutions in $H_p$ (Theorem~1.2, nontrivial for $h < p/8$; at $h = 1$, every trinomial has at most $4 \lceil p^{1/3} \rceil$ roots). Third, a Minkowski simplex-difference bound limits $t$-nomial roots in $H_p$ to $\lfloor 2 t^{-1/(t-1)} p^{1 - 1/(t-1)} \rfloor$ ($t \ge 3$), giving unconditional beyond-Johnson sparse Reed-Solomon list-decoding capacity over every split prime field (Theorem~1.3). Fourth, we prove non-asymptotic bounds $E_+(H_N) \le 6 N^{5/2}$, $|H_N + H_N| \ge N^{3/2}/6$, and exponential sum decay $\le 6^{1/4} q^{1/4} N^{3/8}$ for every odd $N \ge 3$ and prime $q \ge N^{3/2}$ with $N \mid q - 1$ (Theorem~1.4). Fifth, prime-field Mason-Stothers rigidity yields exact $\theta$-Wronskian congruences modulo $X^p - 1$ and the multiplicity-$\mu$ Reed-Solomon bound $3(\mu - 1)A \le (\mu - 1)N + 2k$ at linear prime field size $q > k$ (Theorem~2.1), beating pairwise counting for $\mu \ge 4$, crossing half-rate Johnson $1/\sqrt{2}$ for $\mu \ge 10$, and separating prime fields from characteristic-2 Frobenius lifts.
+First, we prove a prime-field differential toolkit (Theorem~1.1), a lattice-reduced Stepanov bound $|Z| \le 4\lceil(p h^2)^{1/3}\rceil$ for curves $x^b = P(x^a)$ in $H_p$ ($P(0) \neq 0$, $\deg P = h \ge 1$; trinomials $\le 4\lceil p^{1/3}\rceil$, Theorem~1.2), a Minkowski simplex-difference bound $\lfloor 2 t^{-1/(t-1)} p^{1 - 1/(t-1)}\rfloor$ giving unconditional sparse Reed-Solomon capacity (Theorem~1.3), and non-asymptotic bounds $E_+(H_N) \le 6 N^{5/2}$, $|H_N + H_N| \ge N^{3/2}/6$, and exponential sum decay $\le 6^{1/4} q^{1/4} N^{3/8}$ for every odd $N \ge 3$ and prime $q \ge N^{3/2}$ with $N \mid q - 1$ (Theorem~1.4). Second, prime-field Mason-Stothers rigidity gives exact $\theta$-Wronskian congruences modulo $X^p - 1$ (Theorem~2.1), while the quantum $g$-Wronskian $W_g$ yields nonvanishing and $\deg W_g \le mk - m(m - 1)$ in every characteristic, all six twisted $S_3$-Casoratian bounds for $1 \le D < p$ (separating prime $H_p$ from composite $H_{3D}$), and sharp all-dimension capacity $(m + 1)(\mu - m + 1)A + m(m - 1) \le (\mu - m + 1)N + mk$ for both $\mu$-folded RS ($\mu \le \mathrm{ord}(g)$) and multiplicity-$\mu$ RS ($q > k$), unconditionally at $m = 2$ for $k \ge 1$ and crossing half-rate Johnson at $m = 2, 3, 4$ (Theorem~2.2). Third, a four-line Cyclic-Arc Stabilizer Lemma (Lemma~3.1) yields Stickelberger-Tate dimension bounds on $A_{e, d} = \ker(\mathrm{Jac}(C_{e, d}) \to \mathrm{Jac}(C_{e, d}/\mu_p))$ for $C_{e, d} : y^e = c X^d(X^p - 1)$ when $ep \mid q - 1$ (sharp at $p = 5$ via $\mathbb{Q}(\sqrt{-15})$) and on the primitive part of $A_{e, d}$ when $q \equiv -1 \pmod e$ (supersingular iff $e$ is odd and $2d \equiv -p \pmod e$, with Weil-maximal $C_{3, p \bmod 3}$, Theorem~3.2). This implies unconditional multi-word square-residual rigidity $\prod_{i=1}^m (F - \lambda_i G) \neq c X^d(X^p - 1)J^2$ for every even $4 \le m \le p - 1$ (and homogenized odd forms, including $FG(F - G)(F - \lambda G)$) over every split prime field (Corollary~3.4), with explicit coprime odd-$m$ counterexamples proving parity sharpness.
 
-Conversely, Theorem~1.5 proves that additive energy, sumset expansion, Weil-order Fourier decay, and multiplicity-1 Wronskian nonvanishing cannot alone force capacity on arbitrary dense plain words. We exhibit composite prime-field subgroups $H_{3D}$, prove the exact energy dichotomy for $\mathrm{PGL}_2(\mathbb{F}_{t^2})$-inverted subfields ($E_+(S') = 3t^2 - 5t + 3$ for odd prime powers $t$ and $E_+(S') = 3t^2 - 2t$ for $t = 2^m$, both $\le 3|S'|^2$, with projective Bombieri-Weil bound $\le 2\sqrt{t}$), certify split-prime rank drops above $p^2$ ($p = 17, q = 307$ and $p = 19, q = 419$), and diagnose the exact Sidon floor ($E_+(H_{47}) = 4{,}371$) and codimension-4 regime at $p = 47, q = 104{,}059 > 47^3$. Analytic and geometric proofs reside in this manuscript; arithmetic backbones, finite tables, and witnesses are kernel-checked with zero axioms in a standalone Lean~4.37.1 module (21 theorems, leanchecker verified) and cross-checked in exact Python.
+Conversely, we prove composite-$H_{3D}$ and $\mathrm{PGL}_2(\mathbb{F}_{t^2})$-inverted subfield barriers ($E_+(S') = 3t^2 - 5t + 3$ odd, $3t^2 - 2t$ char~2, projective Bombieri-Weil $\le 2\sqrt{t}$, Theorem~1.5), prove Dihedral Codimension-Halving with $\mathrm{Stab}_{\mathrm{PGL}_2(\overline{\mathbb{F}_q})}(H_p) = D_{2p}$ sharpness (Theorem~6.1) yielding perfect-Sidon witnesses past $q > p^{11}$ ($p = 29, A^2 - kp = +6$) and full-cycle swap witnesses past $15 p^4$ ($p = 19$) and $p = 13$, and prove a linear multi-shift Stepanov injectivity obstruction (Theorem~6.2). Manuscript proofs are paired with 36 zero-axiom Lean~4.37.1 theorems (leanchecker verified), an exact Python verifier, and a strict C99 phase-boundary engine.
 \end{abstract}
 
 \section{Introduction and Summary of Results}
 \label{sec:intro}
 
-Let $p \ge 3$ be an odd prime, let $q$ be a prime with $p \mid q - 1$, and let $H_p \subset \F_q^*$ be the unique multiplicative subgroup of order $p$. Questions about polynomial vanishing, sparse equations, additive structure, and list decoding of Reed-Solomon codes evaluated on $H_p$ behave very differently depending on the size and structure of the ambient field.
+Let $p \ge 3$ be an odd prime, let $q$ be a prime with $p \mid q - 1$, and let $H_p \subset \F_q^*$ be the unique multiplicative subgroup of order $p$. Questions about polynomial vanishing, sparse equations, additive structure, algebraic curve covers, and list decoding of Reed-Solomon codes evaluated on $H_p$ behave very differently depending on the size and structure of the ambient field.
 
-In characteristic zero, Chebotarev's theorem on the cyclotomic field $\mathbb{Q}(\zeta_p)$ forbids vanishing Fourier minors on $H_p$. Transferring exact polynomial-rank lower bounds from $\mathbb{Z}[\zeta_p]$ to $\F_q$ by reduction modulo a split prime ideal requires $q$ to avoid all prime factors of the relevant Sylvester determinants, forcing exponential field size $q \ge 2^{\Omega(p)}$. At the opposite extreme, over composite-degree extension fields such as $\F_{2^m}$, proper subfields and the Frobenius map allow low-degree subspace polynomials and Frobenius powering to collapse list-decoding radii below the Johnson bound. Over a prime field $\F_q$ of polynomial size $q = p^{O(1)}$, neither mechanism is present: there are no proper subfields, no nontrivial field automorphisms, and no direct characteristic-zero rank transfer.
+In characteristic zero, Chebotarev's theorem on the cyclotomic field $\Q(\zeta_p)$ forbids vanishing Fourier minors on $H_p$. Transferring exact polynomial-rank lower bounds from $\Z[\zeta_p]$ to $\F_q$ by reduction modulo a split prime ideal requires $q$ to avoid all prime factors of the relevant Sylvester determinants, forcing exponential field size $q \ge 2^{\Omega(p)}$. At the opposite extreme, over composite-degree extension fields such as $\F_{2^m}$, proper subfields and the Frobenius map allow low-degree subspace polynomials and Frobenius powering to collapse list-decoding radii below the Johnson bound. Over a prime field $\F_q$ of polynomial size $q = p^{O(1)}$, neither mechanism is present: there are no proper subfields, no nontrivial field automorphisms, and no direct characteristic-zero rank transfer.
 
-This paper develops intrinsic positive-characteristic methods that operate directly inside $\F_q[X]$ down to linear field size $q \ge 2p + 1$ (or $q > k$ for multiplicity codes), and maps the exact boundary between what these methods prove unconditionally and what remains blocked for arbitrary dense plain Reed-Solomon codewords.
+This paper develops intrinsic positive-characteristic methods operating directly inside $\F_q[X]$ down to linear field size $q \ge 2p + 1$ (or $q > k$ for multiplicity codes), and maps the sharp boundary between what these methods prove unconditionally and what fails or remains open for arbitrary dense plain Reed-Solomon codewords.
 
 \subsection{Notation and Conventions}
 \label{subsec:notation}
 
-Throughout, $q$ denotes a prime and $\F_q$ the prime field of $q$ elements. For any integer $N \ge 3$ dividing $q - 1$, $H_N \subset \F_q^*$ denotes the multiplicative subgroup of order $N$. For a subset $S \subset \F_q$ (or $S \subset \F_{t^2}$), the representation function of $S + S$ is $r_{S + S}(z) = |\{(x, y) \in S^2 : x + y = z\}|$, and the additive energy is
+Throughout, $q$ denotes a prime and $\F_q$ the prime field of $q$ elements (except where an arbitrary finite field $\F_q$ of any characteristic is explicitly allowed, as in Theorem~\ref{thm:quantum-capacity}(a) and~(c), or a quadratic extension $\F_{t^2}$ in Theorem~\ref{thm:barriers}(b)). For an integer $N \ge 3$ dividing $q - 1$, $H_N \subset \F_q^*$ denotes the multiplicative subgroup of order $N$. For a subset $S$ of a finite field, the representation function of $S + S$ is $r_{S + S}(z) = |\{(x, y) \in S^2 : x + y = z\}|$, and the additive energy is
 \[
   E_+(S) := \sum_{z} r_{S + S}(z)^2 = |\{(x_1, x_2, x_3, x_4) \in S^4 : x_1 + x_2 = x_3 + x_4\}|.
 \]
-For $F \in \F_q[X]$ and $\beta \in \overline{\F_q}$, $\ord_\beta(F) = v_\beta(F)$ denotes the vanishing order of $F$ at $\beta$, and $\theta := X \frac{d}{dX}$ denotes the logarithmic derivation on $\F_q[X]$. The ordinary Wronskian of $f_1, \dots, f_m \in \F_q[X]$ is $W(f_1, \dots, f_m) := \det(f_j^{(i)})_{0 \le i < m,\, 1 \le j \le m}$, and for a pair $F_0, F_1 \in \F_q[X]$ we write $W_\theta(F_0, F_1) := X W(F_0, F_1) = F_0 (\theta F_1) - (\theta F_0) F_1$. For a polynomial $F \neq 0$ over $\F_q$, $\rad(F)$ denotes its squarefree part over $\overline{\F_q}$ and $m(F) := \deg(F) - \deg(\rad(F))$ denotes its total excess root multiplicity.
+For $F \in \F_q[X]$ and $\beta \in \overline{\F_q}$, $\ord_\beta(F) = v_\beta(F)$ denotes the vanishing order of $F$ at $\beta$, and $\theta := X \frac{d}{dX}$ denotes the logarithmic derivation on $\F_q[X]$. The ordinary Wronskian of $f_1, \dots, f_m \in \F_q[X]$ is $W(f_1, \dots, f_m) := \det(f_j^{(i)})_{0 \le i < m,\, 1 \le j \le m}$, and for a pair $F_0, F_1 \in \F_q[X]$ we write $W_\theta(F_0, F_1) := X W(F_0, F_1) = F_0 (\theta F_1) - (\theta F_0) F_1$. For $g \in \F_q^*$ of order $n \ge 2$, the shift operator is $(S_g f)(X) := f(g X)$, the quantum $g$-derivative is
+\[
+  (D_g f)(X) := \frac{f(g X) - f(X)}{(g - 1) X},
+\]
+and the $m \times m$ quantum $g$-Wronskian is $W_g(f_1, \dots, f_m) := \det(D_g^i f_j)_{0 \le i < m,\, 1 \le j \le m}$. For a nonzero $F \in \F_q[X]$, $\rad(F)$ denotes its squarefree part over $\overline{\F_q}$ and $m(F) := \deg(F) - \deg(\rad(F))$ its total excess root multiplicity.
 
-For an evaluation set $S \subset \F_q$ of size $N$, $\RS[\F_q, S, k]$ denotes the plain Reed-Solomon code of polynomials $f \in \F_q[X]$ with $\deg(f) \le k$ (where $k < N$). For multiplicity $\mu \ge 1$, the univariate multiplicity Reed-Solomon code $\MRS[\F_q, S, k, \mu]$ encodes polynomials $f \in \F_q[X]$ of degree at most $k$ by their $\mu$-jets of Hasse derivatives $(f^{[0]}(x), f^{[1]}(x), \dots, f^{[\mu - 1]}(x))$ at each $x \in S$; its rate is $\rho = k / (\mu N)$ (or $(k + 1)/(\mu N)$; our inequalities bound $k$ directly and are unaffected by this convention). When $q > k$, Hasse derivatives up to order $\mu - 1$ coincide up to nonzero factorials with ordinary derivatives for every $\mu \le k$, and two distinct polynomials of degree at most $k$ agree in $\mu$-jet at $x$ if and only if $(X - x)^\mu \mid (f_1 - f_2)$.
+For an evaluation set $S \subset \F_q$ of size $N$, $\RS[\F_q, S, k]$ denotes the plain Reed-Solomon code of polynomials $f \in \F_q[X]$ with $\deg(f) \le k$ ($k < N$). For multiplicity $\mu \ge 1$, the univariate multiplicity Reed-Solomon code $\MRS[\F_q, S, k, \mu]$ encodes $f \in \F_q[X]_{\le k}$ by its $\mu$-jets of Hasse derivatives $(f^{[0]}(x), \dots, f^{[\mu - 1]}(x))$ at each $x \in S$ (rate $\rho = k/(\mu N)$; when $q > k$, Hasse derivatives up to order $\mu - 1$ coincide up to nonzero factorials with ordinary derivatives for every $\mu \le k$). For a multiplicative element $g \in \F_q^*$ of order $n \ge \mu$ and pairwise disjoint size-$\mu$ blocks $B_i = \{x_i, g x_i, \dots, g^{\mu - 1} x_i\} \subset \langle g \rangle$ ($1 \le i \le N$), the $\mu$-folded Reed-Solomon code $\FRS[\F_q, g, \{B_i\}, k, \mu]$ encodes $f \in \F_q[X]_{\le k}$ by the tuples $(f(x_i), f(g x_i), \dots, f(g^{\mu - 1} x_i)) \in \F_q^\mu$ ($1 \le i \le N$), also with rate $\rho = k/(\mu N)$.
+
+For an odd prime $p \ge 5$, an integer $2 \le e < p$, a split prime $q \equiv 1 \pmod p$ with $q \nmid e$, $c \in \F_q^*$, and $d \in \Z$, let $C_{e, d}$ denote the smooth projective model of the superelliptic Kummer curve $y^e = c X^d (X^p - 1)$ over $\F_q$, equipped with the $\mu_p$-action $(X, y) \mapsto (\zeta X, y)$ (for $\zeta \in H_p$), and set
+\[
+  A_{e, d} := \ker\big(\Jac(C_{e, d}) \to \Jac(C_{e, d}/\mu_p)\big).
+\]
 
 \subsection{Main Results}
 \label{subsec:main-results}
 
-Our first result collects three elementary characteristic-$q$ differential facts that underlie all subsequent positive bounds.
+Our first four theorems establish intrinsic characteristic-$q$ differential, curve, sparse-polynomial, and additive-energy bounds directly on split prime cycles.
 
 \begin{theorem}[Prime-Field Differential Toolkit]
 \label{thm:diff-toolkit}
@@ -139,9 +155,7 @@ Let $q$ be a prime.
 \end{enumerate}
 \end{theorem}
 
-The requirement of minimal $\F_q$-linear dependence in Theorem~\ref{thm:diff-toolkit}(c) is strictly stronger than asking for a minimal vanishing subsum (no proper nonempty subset summing to zero). Section~\ref{subsec:proof-1-1} gives an explicit five-term example over $\F_q[X]$ (every prime $q \ge 5$) with pairwise distinct $(\alpha_j, \gamma_j)$ and zero proper vanishing subsums whose four-term Wronskian vanishes identically for every ordering of the summands. Selecting a minimal $\F_q$-linearly dependent subset and absorbing its nonzero scalars into $A_j$ preserves $\deg A_j \le A - 1$ and makes the Wronskian argument unconditional.
-
-Applying Theorem~\ref{thm:diff-toolkit}(c) inside a lattice-reduced Stepanov construction yields a sharp universal bound for two-character polynomial curves and trinomials on every split prime cycle.
+The minimal $\F_q$-linear dependence hypothesis in Theorem~\ref{thm:diff-toolkit}(c) is strictly stronger than asking for a minimal vanishing subsum; Section~\ref{subsec:proof-1-1} gives an explicit five-term example over $\F_q[X]$ ($q \ge 5$) with zero proper vanishing subsums whose four-term Wronskian vanishes identically for every ordering.
 
 \begin{theorem}[Unified Two-Character Curve and Trinomial Bound]
 \label{thm:curve-bound}
@@ -155,8 +169,6 @@ The bound is nontrivial whenever $h < p/8$, and its asymptotic constant in the p
 \]
 \end{theorem}
 
-Theorem~\ref{thm:curve-bound} requires no lower bound on $q$ beyond the bare split-prime condition $q \equiv 1 \pmod p$ ($q \ge 2p + 1$). Both hypotheses $P(0) \neq 0$ and $a, b \in (\Z/p\Z)^*$ are necessary: taking $P(X) = X^r$ or $a \equiv b \equiv 0 \pmod p$ produces $p$ solutions on $H_p$. For general $t$-nomials with $t \ge 3$, a derivative-free Minkowski geometry-of-numbers argument works in every split prime field with zero characteristic restrictions.
-
 \begin{theorem}[Minkowski Simplex-Difference Bound and Sparse RS Capacity]
 \label{thm:tnomial}
 Let $p \ge 3$ be an odd prime, let $q$ be any prime with $p \mid q - 1$, and let $t \ge 3$ be an integer.
@@ -165,20 +177,16 @@ Let $p \ge 3$ be an odd prime, let $q$ be any prime with $p \mid q - 1$, and let
   \[
     |Z(f) \cap H_p| \le \left\lfloor \frac{2}{t^{1/(t-1)}} \, p^{1 - \frac{1}{t - 1}} \right\rfloor.
   \]
-  \item Suppose $L \ge 2$ distinct codewords $f_1, \dots, f_L \in \RS[\F_q, H_p, k]$ ($k < p$) each agree with a received word $w \colon H_p \to \F_q$ on at least $A$ coordinates. If every pairwise difference $f_i - f_j$ ($i \neq j$) is at most a trinomial (for instance, shifted monomials $f_i(X) = c_i + d_i X^{e_i}$), then
+  \item Suppose $L \ge 2$ distinct codewords $f_1, \dots, f_L \in \RS[\F_q, H_p, k]$ ($k < p$) each agree with a received word $w \colon H_p \to \F_q$ on at least $A$ coordinates. If every pairwise difference $f_i - f_j$ ($i \neq j$) is at most a trinomial, then
   \[
     \frac{A}{p} \le \frac{1}{L} + \frac{2(L - 1) \lceil p^{1/3} \rceil}{p}.
   \]
-  More generally, if every pairwise difference $f_i - f_j$ ($i \neq j$) has at most $t$ nonzero terms modulo $X^p - 1$ (for instance, $s$-sparse codewords with $t = 2s$), then
+  More generally, if every pairwise difference $f_i - f_j$ ($i \neq j$) has at most $t$ nonzero terms modulo $X^p - 1$, then
   \[
     \frac{A}{p} \le \frac{1}{L} + \frac{L - 1}{t^{1/(t-1)}} \, p^{-\frac{1}{t - 1}}.
   \]
 \end{enumerate}
 \end{theorem}
-
-For any fixed list size $L \ge 3$ and sparsity $t \ge 3$, Theorem~\ref{thm:tnomial}(b) gives list-decoding agreement fraction $1/L + o(1)$ as $p \to \infty$ over every split prime field, surpassing both the Johnson radius $\sqrt{\rho}$ and the dense 3-word Singleton bound $(1 + 2\rho)/3$ even as $\rho \to 1$.
-
-Our fourth theorem provides a completely self-contained, explicit non-asymptotic version of the Heath-Brown-Konyagin~\cite{HeathBrownKonyagin2000} subgroup additive energy bound valid for every odd subgroup order $N \ge 3$ and every prime $q \ge N^{3/2}$ with $N \mid q - 1$.
 
 \begin{theorem}[Explicit Non-Asymptotic Subgroup Additive Energy]
 \label{thm:hbk}
@@ -189,179 +197,301 @@ Let $N \ge 3$ be any odd integer, let $q \ge N^{3/2}$ be any prime with $N \mid 
 As $N \to \infty$, the same proof yields the asymptotic constant $2\sqrt{6} \approx 4.8990$ in $E_+(H) \le (2\sqrt{6} + o(1)) N^{5/2}$. The exponential sum bound is nontrivial whenever $N^{3/2} \le q < N^{5/2}/6$.
 \end{theorem}
 
-In Section~\ref{sec:mrs} we prove Theorem~\ref{thm:mrs} (Theorem~2.1), establishing prime-field Mason-Stothers $H_p$-$abc$ rigidity, exact $\theta$-Wronskian congruences modulo $X^p - 1$, and unconditional 3-word capacity for univariate multiplicity-$\mu$ Reed-Solomon codes at linear prime field size $q > k$. Theorem~\ref{thm:mrs}(b) strictly improves trivial pairwise degree counting for every $\mu \ge 4$, crosses the half-rate Johnson bound $1/\sqrt{2}$ for every $\mu \ge 10$, approaches exact 3-word capacity $(1 + 2\rho)/3$ as $\mu \to \infty$, and cleanly separates prime fields from characteristic-2 Frobenius lifts.
+The next two sections develop our difference-differential and algebraic-geometric rigidity theorems:
+\begin{itemize}
+  \item In Section~\ref{sec:mrs}, Theorem~\ref{thm:mrs} establishes prime-field Mason-Stothers $H_p$-$abc$ bounds and exact $\theta$-Wronskian congruences modulo $X^p - 1$. Theorem~\ref{thm:quantum-capacity} then proves quantum-$g$ Wronskian nonvanishing ($\deg W_g \le mk - m(m - 1)$ in every characteristic), all six twisted $S_3$-Casoratian bounds on $H_p$ for $1 \le D < p$ (directly separating prime $H_p$ from composite $H_{3D}$), and sharp all-dimension list-decoding capacity $(m + 1)(\mu - m + 1)A + m(m - 1) \le (\mu - m + 1)N + mk$ for both $\mu$-folded RS ($\mu \le \ord(g)$, any characteristic) and multiplicity-$\mu$ RS (prime $q > k$), holding unconditionally at $m = 2$ for every $k \ge 1$ and crossing the half-rate Johnson bound $1/\sqrt{2}$ at $m = 2$ ($\mu \ge 10$), $m = 3$ ($\mu \ge 12$), and $m = 4$ ($\mu \ge 15$).
+  \item In Section~\ref{sec:kummer}, a four-line Cyclic-Arc Stabilizer Lemma (Lemma~\ref{lem:cyclic-arc}) drives our Stickelberger-Tate classification of $A_{e, d}$ for $C_{e, d} : y^e = c X^d (X^p - 1)$ (Theorem~\ref{thm:stickelberger}), covering all split primes when $ep \mid q - 1$ (with sharp $\Q(\sqrt{-15})$ CM exception at $p = 5$) and the primitive part of $A_{e, d}$ whenever $q \equiv -1 \pmod e$ (supersingular iff $e$ is odd and $2d \equiv -p \pmod e$, with Weil-maximal $C_{3, p \bmod 3}$ over $\F_{q^2}$). Corollary~\ref{cor:even-m} deduces unconditional even-$m$ ($4 \le m \le p - 1$, or homogenized odd form) multi-word square-residual rigidity over every split prime field with zero $q$-upper-bound and no $D < p$ restriction, while Remark~\ref{rem:odd-m-sharpness} proves parity sharpness via explicit coprime odd-$m$ counterexamples ($m = 5$ at $p = 7, q = 43, D = 3$ and a universal coprime $m = 3$ family).
+\end{itemize}
 
-Finally, we establish the exact structural limits of additive-energy and multiplicity-1 Wronskian techniques for arbitrary dense plain ($\mu = 1$) Reed-Solomon codewords.
+Conversely, we establish the exact structural barriers blocking dense plain ($\mu = 1$) capacity arguments built from additive energy, M\"obius folding, or linear multi-shift Stepanov polynomials.
 
 \begin{theorem}[Structural Barriers for Dense Plain Words]
 \label{thm:barriers}
-Neither subgroup additive energy bounds (including the optimal Sidon floor $2N^2 - N$), nor sumset expansion $|S + S| \gg N^{3/2}$, nor Weil-order additive Fourier decay, nor multiplicity-1 Wronskian nonvanishing $W(F_0, F_1) \not\equiv 0$ suffice by themselves to prevent 3-word Johnson or capacity violations on arbitrary dense plain ($\mu = 1$) Reed-Solomon codewords. Specifically:
+Neither subgroup additive energy bounds (including the optimal Sidon floor $2N^2 - N$), nor sumset expansion $|S + S| \gg N^{3/2}$, nor Weil-order additive Fourier decay, nor multiplicity-1 Wronskian nonvanishing $W(F_0, F_1) \not\equiv 0$ suffice by themselves to force capacity on arbitrary dense plain ($\mu = 1$) Reed-Solomon codewords. Specifically:
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{(Composite prime-field subgroups.)} For every odd integer $D \ge 5$ and every prime $q > (3D)^2$ with $3D \mid q - 1$, the subgroup $H_{3D} \subset \F_q^*$ satisfies the full Theorem~\ref{thm:hbk} energy bound $E_+(H_{3D}) \le 6(3D)^{5/2}$, and the coprime polynomials $F_0 = X^D - 1$, $F_1 = \omega(X^D - \omega)$, $F_2 = \omega^2(X^D - \omega^2)$ (where $\omega \in \F_q^*$ has order $3$) satisfy $F_0 + F_1 + F_2 = 0$, $F_0 F_1 F_2 = X^{3D} - 1$, $W(F_0, F_1) \not\equiv 0$, minimum 3-partition degree $D = N/3$, and 3-word agreement $A = 2D$ violating the Johnson bound $A^2 > (D + 1)N$. Explicit kernel-certified prime-field instances are $H_{15} \subset \F_{241}^*$ ($E_+ = 555$, $A^2 = 100 > 90$) and $H_{21} \subset \F_{463}^*$ ($E_+ = 1{,}197$, $A^2 = 196 > 168$).
-  \item \emph{($\PGL_2$-inverted subfield energy dichotomy.)} Let $t$ be any prime power and let $\alpha \in \F_{t^2} \setminus \F_t$. The set $S' := \{(x - \alpha)^{-1} : x \in \F_t\} \subset \F_{t^2}^*$ of size $t$ is $\PGL_2(\F_{t^2})$-equivalent to the subfield $\F_t$ (hence retains identical list-decoding failures and 3-partition degree bounds), yet satisfies the exact additive energy dichotomy
+  \item \emph{(Composite prime-field subgroups.)} For every odd integer $D \ge 5$ and every prime $q > (3D)^2$ with $3D \mid q - 1$, the subgroup $H_{3D} \subset \F_q^*$ satisfies Theorem~\ref{thm:hbk} ($E_+(H_{3D}) \le 6(3D)^{5/2}$), yet the coprime polynomials $F_0 = X^D - 1$, $F_1 = \omega(X^D - \omega)$, $F_2 = \omega^2(X^D - \omega^2)$ ($\ord(\omega) = 3$) satisfy $F_0 + F_1 + F_2 = 0$, $F_0 F_1 F_2 = X^{3D} - 1$, $W(F_0, F_1) \not\equiv 0$, $D = N/3$, and $A = 2D$ with $A^2 > (D + 1)N$. Kernel-certified instances are $H_{15} \subset \F_{241}^*$ ($E_+ = 555$, $100 > 90$) and $H_{21} \subset \F_{463}^*$ ($E_+ = 1{,}197$, $196 > 168$).
+  \item \emph{($\PGL_2$-inverted subfield energy dichotomy.)} For any prime power $t$ and $\alpha \in \F_{t^2} \setminus \F_t$, the set $S' := \{(x - \alpha)^{-1} : x \in \F_t\} \subset \F_{t^2}^*$ of size $t$ is $\PGL_2(\F_{t^2})$-equivalent to $\F_t$ (retaining identical list-decoding failures), yet satisfies the exact additive energy dichotomy
   \[
     E_+(S') = \begin{cases}
       3 t^2 - 5 t + 3, & \text{if } t \text{ is an odd prime power}, \\
       3 t^2 - 2 t, & \text{if } t = 2^m \text{ (characteristic } 2\text{)},
     \end{cases}
   \]
-  so $E_+(S') \le 3 |S'|^2$ in every characteristic, together with the projective Bombieri-Weil Fourier bound $\left|1 + \sum_{s \in S'} \psi(c s)\right| \le 2\sqrt{t}$ (hence $\left|\sum_{s \in S'} \psi(c s)\right| \le 2\sqrt{t} + 1$) for every nontrivial additive character $\psi$ of $\F_{t^2}$ and every $c \in \F_{t^2}^*$.
-  \item \emph{(Split-prime 3-partition rank drops above $p^2$ and exact Sidon-floor regime above $p^3$.)} Exception-free exact-capacity degree rigidity $D_{\min} \ge (p - 1)/2$ fails on prime-order subgroups $H_p \subset \F_q^*$ even for $q > p^2$: explicit coprime triples with $W(F_0, F_1) \not\equiv 0$ exist at $(p, q, D) = (11, 23, 4)$, $(13, 53, 5)$, $(17, 307, 7)$ ($307 > 17^2$), and $(19, 419, 8)$ ($419 > 19^2$). Moreover, at $(p, q) = (47, 104{,}059)$ ($q > 47^3 = 103{,}823$), the subgroup $H_{47} \subset \F_{104{,}059}^*$ attains the absolute Sidon floor $E_+(H_{47}) = 4{,}371 = 2 \cdot 47^2 - 47$ ($|H_{47} + H_{47}| = 1{,}128$, zero nontrivial additive quadruples), while the 3-word parameter tuple $(k = 23, A = 33, L = 3)$ with $3A = 99 > 47 + 2k = 93$ and $33^2 = 1{,}089 > 23 \cdot 47 = 1{,}081$ sits inside the finite-length codimension-4 counting regime $3^{47}/104{,}059^4 \approx 226.77 > 1$.
+  so $E_+(S') \le 3 |S'|^2$ in every characteristic, together with the projective Bombieri-Weil Fourier bound $\left|1 + \sum_{s \in S'} \psi(c s)\right| \le 2\sqrt{t}$ for every nontrivial additive character $\psi$ of $\F_{t^2}$ and every $c \in \F_{t^2}^*$.
+  \item \emph{(Split-prime rank drops past $p^2$, $15 p^4$, and $p^{11}$ at the exact Sidon floor.)} Exception-free constant-excess rigidity ($G \le 4$) fails on prime-order subgroups $H_p \subset \F_q^*$ well past $q > p^2$ and $q > p^3$. In addition to $(p, q, D) \in \{(11, 23, 4), (13, 53, 5), (17, 307, 7), (19, 419, 8)\}$ and the $(47, 104{,}059 > 47^3)$ Sidon-floor codimension-4 diagnosis ($E_+(H_{47}) = 4{,}371$), Dihedral Codimension-Halving (Theorem~\ref{thm:dihedral}) yields certified perfect-Sidon split-prime witnesses at full cycle ($s_3 = 0, G = 3$) for $(13, 1{,}301, D = 5)$ and $(19, 1{,}988{,}579 > 15 \cdot 19^4, D = 8)$, and a palindromic witness ($G = 4$) at $p = 29, q = 16{,}218{,}980{,}830{,}230{,}877 > 29^{11}$ ($E_+(H_{29}) = 1{,}653$, $k = 15, A = 21$, $3A = p + 2k + 4$, $A^2 - kp = +6 > 0$).
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:landscape} summarizes the resulting split-prime landscape.
+Theorem~\ref{thm:dihedral} further proves $\Stab_{\PGL_2(\overline{\F_q})}(H_p) = D_{2p}$ for all odd primes $p \ge 5$ and all split primes $q \equiv 1 \pmod p$, showing that M\"obius folding can at most halve codimension (leaving linear gaps $G = \varepsilon p$ with linear codimension $\ge \varepsilon p / 2 - 1$), while Theorem~\ref{thm:stepanov-nogo} proves an exact injectivity no-go for linear multi-shift Stepanov polynomials without multiplicity. Table~\ref{tab:landscape} summarizes the complete split-prime landscape.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of proved regimes, refuted small-prime hypotheses, and the open asymptotic frontier on split prime cycles $H_p \subset \F_q^*$ ($q$ prime, $p \mid q - 1$).}
+\caption{Summary of proved regimes, refuted small-excess hypotheses, and the open asymptotic frontier on split prime cycles $H_p \subset \F_q^*$ ($q$ prime, $p \mid q - 1$).}
 \label{tab:landscape}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Regime & Field size & Status & Result \\
 \midrule
 Two-character curve $x^b = P(x^a)$ & Every $q \equiv 1 \pmod p$ & Proved & $|Z| \le 4 \lceil (p h^2)^{1/3} \rceil$ (Thm.~\ref{thm:curve-bound}) \\
-Trinomials $c_0 + c_1 x^{a_1} + c_2 x^{a_2}$ & Every $q \equiv 1 \pmod p$ & Proved & $|Z \cap H_p| \le 4 \lceil p^{1/3} \rceil$ (Thm.~\ref{thm:curve-bound}) \\
 Sparse RS / $t$-nomial differences & Every $q \equiv 1 \pmod p$ & Proved & $A/p \le 1/L + O(L p^{-1/(t-1)})$ (Thm.~\ref{thm:tnomial}) \\
 Subgroup energy $E_+(H_N)$ ($N$ odd) & Prime $q \ge N^{3/2}$ & Proved & $E_+(H_N) \le 6 N^{5/2}$ (Thm.~\ref{thm:hbk}) \\
-Multiplicity-$\mu$ MRS ($\mu \ge 4, 10$) & Prime $q > k$ & Proved & $3(\mu - 1)A \le (\mu - 1)N + 2k$ (Thm.~\ref{thm:mrs}) \\
-Exception-free $D_{\min} \ge (p-1)/2$ & $q > p^2$ & Falsified & $(17, 307, D = 7)$, $(19, 419, D = 8)$ (Thm.~\ref{thm:barriers}) \\
-Dense plain ($\mu = 1$) capacity & $q = p^{O(1)}$, $p \to \infty$ & Open & Needs prime-$p$ tool beyond $E_+$ \\
+All-dim Folded / Multiplicity RS & $\ord(g) > k$ / $q > k$ & Proved & Sharp cap \eqref{eq:all-dim-cap} (Thm.~\ref{thm:quantum-capacity}) \\
+Twisted $S_3$-Casoratians ($1 \le D < p$) & Every $q \equiv 1 \pmod p$ & Proved & $m_{\mathrm{id}} \le 2D - 2$, $m_\pi \le 2D$ (Thm.~\ref{thm:quantum-capacity}) \\
+Kummer $A_{e, d}$ ($f = 1$; $f = 2$ prim.) & $q \equiv \pm 1 \pmod e$ & Proved & $\dim B \ge (p-1)/2, \lceil(p-1)/4\rceil$ (Thm.~\ref{thm:stickelberger}) \\
+Even-$m$ square residuals ($4 \le m < p$) & Every $q \equiv 1 \pmod p$ & Proved & No nonconstant $F/G$, $D \ge 1$ (Cor.~\ref{cor:even-m}) \\
+Exception-free constant gap $G \le 4$ & Past $q > p^{11}$ & Falsified & $(29, 1.62 \cdot 10^{16})$, $(19, 1.99 \cdot 10^6)$ (Thm.~\ref{thm:dihedral}) \\
+Linear multi-shift Stepanov & Every $q \equiv 1 \pmod p$ & Refuted & $\ker(\ev_{H_p} \circ \Phi) = \ker(\Phi)$ (Thm.~\ref{thm:stepanov-nogo}) \\
+Dense plain ($\mu = 1$) linear gap & $q = p^{O(1)}$, $p \to \infty$ & Open & Generic squarefree $Q$, $\deg Q = 3D - p$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Prime-Field Mason-Stothers Rigidity and Multiplicity-\texorpdfstring{$\mu$}{mu} Capacity}
+\section{Mason-Stothers, Quantum-\texorpdfstring{$g$}{g} Wronskians, and All-Dimension Capacity}
 \label{sec:mrs}
 
-In this section we state and prove our polynomial-derivative rigidity theorem for three-partitions on $H_p$ and for univariate multiplicity-$\mu$ Reed-Solomon codes over prime fields. The argument uses only Theorem~\ref{thm:diff-toolkit}(b) (proved in Section~\ref{subsec:proof-1-1}) and requires linear prime field size $q > k$.
+In this section we combine prime-field differential rigidity with the multiplicative shift structure of $H_p$. First we prove the plain Mason-Stothers $H_p$-$abc$ bounds and exact $\theta$-Wronskian congruences modulo $X^p - 1$. Then we introduce the quantum $g$-Wronskian $W_g$ and twisted $S_3$-Casoratians, proving sharp all-dimension list-decoding capacity for both $\mu$-folded RS codes (in every characteristic) and multiplicity-$\mu$ RS codes (over prime fields $q > k$).
 
-\begin{theorem}[Prime-Field Mason-Stothers $H_p$-$abc$ and Multiplicity-$\mu$ MRS Capacity]
+\begin{theorem}[Prime-Field Mason-Stothers $H_p$-$abc$ and $\theta$-Wronskian Congruences]
 \label{thm:mrs}
+Let $p \ge 3$ be an odd prime, let $q > D$ be a prime, and let $F_0, F_1, F_2 \in \F_q[X]$ be nonzero pairwise coprime polynomials with $F_0 + F_1 + F_2 = 0$, $\max_j \deg(F_j) = D \ge 1$, and $F_0 F_1 F_2 = (X^p - 1) Q(X)$ for some $Q \in \F_q[X]$. Then $q \nmid p$, $W(F_0, F_1) \not\equiv 0$, $\deg(\rad(F_0 F_1 F_2)) \ge D + 1$, the total excess multiplicity satisfies
+\[
+  m(F_0) + m(F_1) + m(F_2) \le \deg(F_0) + \deg(F_1) + \deg(F_2) - (D + 1) \le 2D - 1,
+\]
+and the following two congruences hold in $\F_q[X]/(X^p - 1)$:
+\begin{align}
+  p^2 Q(X)^2 &\equiv W_\theta(X)^2 S(X) \pmod{X^p - 1}, \label{eq:theta-cong-1} \\
+  2 p^3 Q(X)^3 &\equiv W_\theta(X)^3 \delta(X) \pmod{X^p - 1}, \label{eq:theta-cong-2}
+\end{align}
+where $W_\theta = X W(F_0, F_1)$, $S = F_0^2 + F_0 F_1 + F_1^2$, and $\delta = (F_0 - F_1)(F_1 - F_2)(F_2 - F_0)$.
+\end{theorem}
+
+\begin{proof}
+Because $\gcd(F_0, F_1) = 1$ and $F_0 + F_1 + F_2 = 0$, the polynomials $F_0$ and $F_1$ are $\F_q$-linearly independent (otherwise coprimality forces $\deg F_0 = \deg F_1 = 0$, contradicting $D \ge 1$). Since $\max(\deg F_0, \deg F_1) \le D < q$, Theorem~\ref{thm:diff-toolkit}(b) (proved in Section~\ref{subsec:proof-1-1}) gives $W := W(F_0, F_1) \not\equiv 0$. Moreover, if $q \mid p$, then $(X - 1)^q \mid (X^p - 1) \mid F_0 F_1 F_2$, so pairwise coprimality forces $(X - 1)^q \mid F_j$ for some $j$, contradicting $\deg(F_j) \le D < q$. Hence $q \nmid p$, so $X^p - 1$ is separable over $\overline{\F_q}$.
+
+For the Mason-Stothers inequality~\cite{Stothers1981,Mason1984}, set $G_j := \gcd(F_j, F_j')$ ($j \in \{0, 1, 2\}$). Every root $z \in \overline{\F_q}$ of multiplicity $e \ge 1$ in $F_j$ satisfies $e \le D < q$, so $q \nmid e$ and $\ord_z(F_j') = e - 1$; hence $\deg(G_j) = m(F_j)$. Because $F_0, F_1, F_2$ are pairwise coprime and $W(F_0, F_1) = W(F_1, F_2) = W(F_2, F_0)$, the product $G_0 G_1 G_2$ divides $W$ in $\F_q[X]$. Picking $i \neq j$ to exclude a polynomial of maximum degree $D$ gives
+\[
+  m(F_0) + m(F_1) + m(F_2) = \deg(G_0 G_1 G_2) \le \deg(W) \le \deg(F_0) + \deg(F_1) + \deg(F_2) - D - 1.
+\]
+Rearranging yields $\deg(\rad(F_0 F_1 F_2)) \ge D + 1$ and $m(F_0) + m(F_1) + m(F_2) \le 2D - 1$.
+
+Applying $\theta = X \frac{d}{dX}$ to $F_0 F_1 F_2 = (X^p - 1) Q(X)$ gives
+\[
+  \theta(F_0 F_1 F_2) = p X^p Q(X) + (X^p - 1) \theta Q(X) \equiv p Q(X) \pmod{X^p - 1}.
+\]
+Each $p$-th root of unity $\zeta \in \overline{\F_q}$ is a root of exactly one $F_j$. If $F_0(\zeta) = 0$, then $F_2(\zeta) = -F_1(\zeta)$, so $\theta(F_0 F_1 F_2)(\zeta) = -(\theta F_0)(\zeta) F_1(\zeta)^2$ and $W_\theta(\zeta) = -(\theta F_0)(\zeta) F_1(\zeta)$, giving $p Q(\zeta) = W_\theta(\zeta) F_1(\zeta)$. At $F_0(\zeta) = 0$ we also have $S(\zeta) = F_1(\zeta)^2$ and $\delta(\zeta) = 2 F_1(\zeta)^3$, so $p^2 Q(\zeta)^2 = W_\theta(\zeta)^2 S(\zeta)$ and $2 p^3 Q(\zeta)^3 = W_\theta(\zeta)^3 \delta(\zeta)$. Since $W_\theta$, $S = F_1^2 + F_1 F_2 + F_2^2$, and $\delta$ are invariant under cyclic permutation of $(F_0, F_1, F_2)$, both identities hold at every $p$-th root of unity $\zeta$, and separability of $X^p - 1$ gives \eqref{eq:theta-cong-1} and \eqref{eq:theta-cong-2}.
+\end{proof}
+
+\begin{theorem}[Quantum-$g$ Wronskian, Twisted $S_3$-Casoratians, and All-Dimension Folded/MRS Capacity]
+\label{thm:quantum-capacity}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{(Plain $\mu = 1$ $H_p$-$abc$ and $\theta$-Wronskian congruences.)} Let $p \ge 3$ be an odd prime, let $q > D$ be a prime, and let $F_0, F_1, F_2 \in \F_q[X]$ be nonzero pairwise coprime polynomials with $F_0 + F_1 + F_2 = 0$, $\max_j \deg(F_j) = D \ge 1$, and $F_0 F_1 F_2 = (X^p - 1) Q(X)$ for some $Q \in \F_q[X]$. Then $q \nmid p$, $W(F_0, F_1) \not\equiv 0$, $\deg(\rad(F_0 F_1 F_2)) \ge D + 1$, the total excess multiplicity satisfies
+  \item \emph{(Quantum-$g$ Wronskian in arbitrary characteristic.)} Let $\F_q$ be any finite field of any characteristic, let $g \in \F_q^*$ have exact order $n \ge 2$, and let $f_1, \dots, f_m \in \F_q[X]$ be $\F_q$-linearly independent with $\max_{1 \le j \le m} \deg(f_j) \le k < n$. Then $W_g(f_1, \dots, f_m) \not\equiv 0$ in $\F_q[X]$ and
   \[
-    m(F_0) + m(F_1) + m(F_2) \le \deg(F_0) + \deg(F_1) + \deg(F_2) - (D + 1) \le 2D - 1,
+    \deg W_g(f_1, \dots, f_m) \le m k - m(m - 1).
   \]
-  and the following two congruences hold in $\F_q[X]/(X^p - 1)$:
-  \begin{align}
-    p^2 Q(X)^2 &\equiv W_\theta(X)^2 S(X) \pmod{X^p - 1}, \label{eq:theta-cong-1} \\
-    2 p^3 Q(X)^3 &\equiv W_\theta(X)^3 \delta(X) \pmod{X^p - 1}, \label{eq:theta-cong-2}
-  \end{align}
-  where $W_\theta = X W(F_0, F_1)$, $S = F_0^2 + F_0 F_1 + F_1^2$, and $\delta = (F_0 - F_1)(F_1 - F_2)(F_2 - F_0)$.
-  \item \emph{(Multiplicity-$\mu$ RS 3-word capacity at linear prime field size $q > k$.)} Let $\mu \ge 2$, let $q > k$ be a prime, and let $S \subset \F_q$ be any $N$-element evaluation set. If three distinct codewords $f_0, f_1, f_2 \in \MRS[\F_q, S, k, \mu]$ (with rate $\rho := k / (\mu N)$) each agree in $\mu$-jet with a received word on at least $A$ points of $S$, then
-  \begin{equation}
-  \label{eq:mrs-cap}
-    3(\mu - 1) A \le (\mu - 1) N + 2k \qquad \Longleftrightarrow \qquad \frac{A}{N} \le \frac{1}{3} + \frac{2\mu}{3(\mu - 1)} \rho.
-  \end{equation}
-  In particular:
+  \item \emph{(Twisted $S_3$-Casoratian rigidity on prime cycles.)} Let $p \ge 5$ be prime, let $q \equiv 1 \pmod p$ be a split prime, and let $F_0, F_1, F_2 \in \F_q[X]$ be pairwise coprime polynomials with $F_0 + F_1 + F_2 = 0$ and $1 \le D := \max_j \deg(F_j) < p$, covering a subset $S \subseteq H_p = \langle g \rangle$ via color $c(x) = j$ when $F_j(x) = 0$. For each nonzero shift $s \in (\Z/p\Z)^*$ and each permutation $\pi \in S_3$, let $C_{s, \pi}(X)$ be the bidegree-$(1, 1)$ Casoratian in $(F_0(X), F_1(X), F_2(X))$ and $(F_0(g^s X), F_1(g^s X), F_2(g^s X))$ vanishing on the graph of $\pi$:
+  \begin{align*}
+    C_{s, \mathrm{id}} &= F_0 F_1^s - F_1 F_0^s, &
+    C_{s, (01)} &= F_0 F_0^s - F_1 F_1^s, &
+    C_{s, (12)} &= F_1 F_1^s - F_2 F_2^s, \\
+    C_{s, (02)} &= F_0 F_0^s - F_2 F_2^s, &
+    C_{s, (012)} &= F_0 F_0^s + F_0 F_1^s + F_1 F_1^s, &
+    C_{s, (021)} &= F_0 F_0^s + F_1 F_0^s + F_1 F_1^s,
+  \end{align*}
+  where $F_j^s(X) := F_j(g^s X)$. Then $C_{s, \pi}(X) \not\equiv 0$ for all $s \in (\Z/p\Z)^*$ and all $\pi \in S_3$, and the shift-match counts $m_\pi(s) := |\{x \in S : g^s x \in S \text{ and } c(g^s x) = \pi(c(x))\}|$ satisfy
+  \[
+    m_{\mathrm{id}}(s) \le 2D - 2, \qquad m_\pi(s) \le 2D \quad (\pi \in S_3 \setminus \{\mathrm{id}\}).
+  \]
+  \item \emph{(Sharp all-dimension $\mu$-folded RS and multiplicity-$\mu$ RS capacity.)}
   \begin{itemize}
-    \item At $\mu = 3$, \eqref{eq:mrs-cap} reduces to $3A \le N + k$, tying trivial pairwise root counting; for every $\mu \ge 4$, \eqref{eq:mrs-cap} strictly improves trivial pairwise degree counting ($2\mu / (\mu - 1) < 3$).
-    \item At half rate $\rho = 1/2$, \eqref{eq:mrs-cap} gives $A/N \le (2\mu - 1)/(3(\mu - 1))$, which strictly beats the Johnson bound $1/\sqrt{2} \approx 0.70711$ for every $\mu \ge 10$ (at $\mu = 10$, $19/27 \approx 0.70370 < 1/\sqrt{2}$).
-    \item As $\mu \to \infty$, \eqref{eq:mrs-cap} converges to the 3-word Singleton capacity $A/N \le (1 + 2\rho)/3$ at linear prime field size $q > k$.
+    \item \emph{$\mu$-Folded RS (any finite field $\F_q$ of any characteristic):} Let $g \in \F_q^*$ have order $n$, let $1 \le m \le \mu \le n$, let $k < n$, and let $B_1, \dots, B_N \subset \langle g \rangle$ be pairwise disjoint size-$\mu$ blocks $B_i = \{x_i, g x_i, \dots, g^{\mu - 1} x_i\}$. If $m + 1$ affinely independent codewords $f_0, \dots, f_m \in \FRS[\F_q, g, \{B_i\}, k, \mu]$ each agree with a received folded word on at least $A$ blocks, then
+    \begin{equation}
+    \label{eq:all-dim-cap}
+      (m + 1)(\mu - m + 1) A + m(m - 1) \le (\mu - m + 1) N + m k.
+    \end{equation}
+    Equivalently, whenever $A/N > \frac{1}{m + 1} + \frac{m}{m + 1}\frac{\mu}{\mu - m + 1}\rho - \frac{m(m - 1)}{(m + 1)(\mu - m + 1)N}$ ($\rho = k/(\mu N)$), all agreeing codewords lie in an affine subspace of dimension at most $m - 1$. At $m = 2$, provided $k \ge 1$ and $2 \le \mu \le n$,
+    \begin{equation}
+    \label{eq:m2-uncond}
+      3(\mu - 1) A + 2 \le (\mu - 1) N + 2 k
+    \end{equation}
+    holds unconditionally for \emph{any} three distinct codewords, whether affinely independent or collinear.
+    \item \emph{Multiplicity-$\mu$ RS (prime field $q > k$):} Let $q > k$ be prime, $1 \le m \le \mu$, and $S \subset \F_q$ any $N$-element set. If $m + 1$ affinely independent codewords $f_0, \dots, f_m$ in $\MRS[\F_q, S, k, \mu]$ each agree in $\mu$-jet with a received word on at least $A$ points of $S$, then \eqref{eq:all-dim-cap} holds with an extra $+2\sum_{x \in S} \binom{r_x}{2}$ on the left ($r_x = \max(0, m_x - 1)$). At $m = 2$, for every $\mu \ge 2$, the bound $3(\mu - 1)A \le (\mu - 1)N + 2k$ holds unconditionally for any three distinct codewords (and with $+2$ on the left whenever $k \ge 1$).
+    \item \emph{Half-rate Johnson crossings ($\rho = 1/2$):} For both folded RS and multiplicity RS, \eqref{eq:all-dim-cap} beats the Johnson bound $1/\sqrt{2} \approx 0.70711$ for every $m = 2, \mu \ge 10$ ($19/27 \approx 0.70370$), every $m = 3, \mu \ge 12$ ($56/80 = 0.70000$), and every $m = 4, \mu \ge 15$ ($42/60 = 0.70000$), converging to $(1 + m \rho)/(m + 1)$ as $\mu \to \infty$.
   \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We first prove (a). Because $\gcd(F_0, F_1) = 1$ and $F_0 + F_1 + F_2 = 0$, the polynomials $F_0$ and $F_1$ are $\F_q$-linearly independent (if $c_0 F_0 + c_1 F_1 = 0$ with $(c_0, c_1) \neq (0, 0)$, coprimality forces $\deg F_0 = \deg F_1 = 0$, contradicting $D \ge 1$). Since $\max(\deg F_0, \deg F_1) \le D < q$, Theorem~\ref{thm:diff-toolkit}(b) gives $W := W(F_0, F_1) \not\equiv 0$. Moreover, if $q \mid p$, then $(X - 1)^q \mid (X^p - 1) \mid F_0 F_1 F_2$, and pairwise coprimality forces $(X - 1)^q \mid F_j$ for some $j$, contradicting $\deg(F_j) \le D < q$. Hence $q \nmid p$, so $X^p - 1$ is separable over $\overline{\F_q}$.
+(a) Observe that $(D_g^i f)(X)$ is a linear combination of $(S_g^r f)(X)$ ($0 \le r \le i$) over $\F_q[X^{-1}]$ whose leading $S_g^i$-coefficient is $g^{-\binom{i}{2}} (g - 1)^{-i} X^{-i}$ (nonzero because $g \neq 1$). By row operations over $\F_q(X)$,
+\[
+  W_g(f_1, \dots, f_m) = c_{g, m} X^{-\binom{m}{2}} \det\big(S_g^i f_j\big)_{0 \le i < m,\, 1 \le j \le m}
+\]
+for a nonzero scalar $c_{g, m} \in \F_q^*$. Suppose $W_g(f_1, \dots, f_m) \equiv 0$, and let $1 \le r \le m$ be minimal such that $\det(S_g^i f_j)_{0 \le i < r,\, 1 \le j \le r} \equiv 0$ after relabeling. If $r = 1$, then $f_1 \equiv 0$, impossible. For $r \ge 2$, the $(r - 1) \times (r - 1)$ leading Casoratian is invertible over $\F_q(X)$, so there exist unique $c_1, \dots, c_{r - 1} \in \F_q(X)$ with $\sum_{j=1}^{r-1} c_j (S_g^i f_j) + S_g^i f_r = 0$ for $0 \le i \le r - 1$. Applying $S_g$ to the equations for $0 \le i \le r - 2$ and subtracting the equations for $i + 1$ yields $\sum_{j=1}^{r-1} (S_g c_j - c_j)(S_g^{i+1} f_j) = 0$ ($0 \le i \le r - 2$). Since $S_g$ is a field automorphism of $\F_q(X)$, the matrix $(S_g^{i+1} f_j)_{0 \le i < r-1,\, 1 \le j < r} = S_g\big((S_g^i f_j)_{0 \le i < r-1,\, 1 \le j < r}\big)$ is invertible, forcing $S_g c_j = c_j$. By Artin's lemma for the cyclic group $\langle S_g \rangle$ of order $n$, $\F_q(X)^{\langle S_g \rangle} = \F_q(X^n)$. Clearing denominators gives a nontrivial relation $\sum_{j=1}^r h_j(X^n) f_j(X) = 0$ with $h_j \in \F_q[T]$. Writing $h_j(T) = \sum_a \lambda_{j, a} T^a$, each $X^{a n}$-block has degree at most $k < n$, so distinct blocks have disjoint exponent ranges $[a n, (a + 1)n - 1]$, forcing $\sum_{j=1}^r \lambda_{j, a} f_j \equiv 0$ for all $a$, contradicting $\F_q$-linear independence.
 
-For the Mason-Stothers inequality~\cite{Stothers1981,Mason1984}, let $G_j := \gcd(F_j, F_j')$ for $j \in \{0, 1, 2\}$. In characteristic $q$, any root $z \in \overline{\F_q}$ of multiplicity $e \ge 1$ in $F_j$ has $e \le \deg(F_j) \le D < q$, so $q \nmid e$ and $\ord_z(F_j') = e - 1$; thus $\deg(G_j) = m(F_j)$. Because $F_0, F_1, F_2$ are pairwise coprime and $W(F_0, F_1) = W(F_1, F_2) = W(F_2, F_0)$, the product $G_0 G_1 G_2$ divides $W$ in $\F_q[X]$. Since $W \not\equiv 0$ and $\deg(W) \le \deg(F_0) + \deg(F_1) - 1$ (and by symmetry $\deg(W) \le \deg(F_i) + \deg(F_j) - 1$ for every pair $i \neq j$), picking $i, j$ to exclude a polynomial of maximum degree $D$ gives
+For the degree bound, apply $\GL_m(\F_q)$ column operations (which multiply $W_g$ by a nonzero scalar) to put $f_1, \dots, f_m$ in strict degree echelon $k \ge d_1 > d_2 > \dots > d_m \ge 0$, so $d_j \le k - j + 1$. Since $\deg(D_g^i f_j) \le d_j - i$ whenever $D_g^i f_j \not\equiv 0$, every nonzero term in the Leibniz expansion of $W_g$ has degree at most
 \[
-  m(F_0) + m(F_1) + m(F_2) = \deg(G_0 G_1 G_2) \le \deg(W) \le \deg(F_0) + \deg(F_1) + \deg(F_2) - D - 1.
+  \sum_{j=1}^m d_j - \sum_{i=0}^{m-1} i \le \sum_{j=0}^{m-1} (k - j) - \binom{m}{2} = m k - m(m - 1).
 \]
-Rearranging yields $\deg(\rad(F_0 F_1 F_2)) = \sum_{j=0}^2 (\deg F_j - m(F_j)) \ge D + 1$ and $m(F_0) + m(F_1) + m(F_2) \le 2D - 1$.
 
-To derive \eqref{eq:theta-cong-1} and \eqref{eq:theta-cong-2}, apply $\theta = X \frac{d}{dX}$ to $F_0 F_1 F_2 = (X^p - 1) Q(X)$:
-\[
-  \theta(F_0 F_1 F_2) = p X^p Q(X) + (X^p - 1) \theta Q(X) \equiv p Q(X) \pmod{X^p - 1}.
-\]
-Because $X^p - 1$ is separable over $\overline{\F_q}$ and $F_0, F_1, F_2$ are pairwise coprime, each $p$-th root of unity $\zeta \in \overline{\F_q}$ is a root of exactly one $F_j$. Suppose $F_0(\zeta) = 0$. Then $F_2(\zeta) = -F_1(\zeta)$, so
-\[
-  \theta(F_0 F_1 F_2)(\zeta) = (\theta F_0)(\zeta) F_1(\zeta) F_2(\zeta) = -(\theta F_0)(\zeta) F_1(\zeta)^2,
-\]
-while $W_\theta(\zeta) = F_0(\zeta)(\theta F_1)(\zeta) - (\theta F_0)(\zeta) F_1(\zeta) = -(\theta F_0)(\zeta) F_1(\zeta)$. Hence $p Q(\zeta) = W_\theta(\zeta) F_1(\zeta)$. At $F_0(\zeta) = 0$ and $F_2(\zeta) = -F_1(\zeta)$, we also have $S(\zeta) = F_1(\zeta)^2$ and
-\[
-  \delta(\zeta) = (-F_1(\zeta))(2 F_1(\zeta))(-F_1(\zeta)) = 2 F_1(\zeta)^3.
-\]
-Consequently,
-\[
-  p^2 Q(\zeta)^2 = W_\theta(\zeta)^2 F_1(\zeta)^2 = W_\theta(\zeta)^2 S(\zeta), \qquad 2 p^3 Q(\zeta)^3 = 2 W_\theta(\zeta)^3 F_1(\zeta)^3 = W_\theta(\zeta)^3 \delta(\zeta).
-\]
-Using $F_0 + F_1 + F_2 = 0$, the three quantities $W_\theta = F_0(\theta F_1) - (\theta F_0)F_1$, $S = F_0^2 + F_0 F_1 + F_1^2 = -\frac{1}{2}(F_0^2 + F_1^2 + F_2^2)$ (checked directly without dividing by $2$ via $F_1^2 + F_1 F_2 + F_2^2 = F_1^2 - F_1(F_0 + F_1) + (F_0 + F_1)^2 = S$), and $\delta = (F_0 - F_1)(F_1 - F_2)(F_2 - F_0)$ are all invariant under cyclic permutation of $(F_0, F_1, F_2)$. Therefore both identities hold at every $p$-th root of unity $\zeta$, and separability of $X^p - 1$ gives \eqref{eq:theta-cong-1} and \eqref{eq:theta-cong-2} in $\F_q[X]/(X^p - 1)$.
+(b) Set $t(X) := -F_0(X)/F_1(X) \in \F_q(X)$. Because $F_0, F_1$ are coprime and $D \ge 1$, $t$ is a nonconstant rational function of degree $D$ mapping the roots of $F_0, F_1, F_2$ to $0, \infty, 1 \in \PP^1(\overline{\F_q})$, respectively. Direct expansion using $F_2 = -(F_0 + F_1)$ verifies that each $C_{s, \pi}$ vanishes whenever $(t(X), t(g^s X))$ lies on the graph of the corresponding M\"obius permutation $M_\pi \in \PGL_2(\F_q)$ of $\{0, \infty, 1\}$ (specifically, $M_{\mathrm{id}}(z) = z$, $M_{(01)}(z) = 1/z$, $M_{(12)}(z) = 1 - z$, $M_{(02)}(z) = z/(z - 1)$, $M_{(012)}(z) = 1/(1 - z)$, and $M_{(021)}(z) = (z - 1)/z$). Hence $C_{s, \pi} \equiv 0$ implies $t(g^s X) = M_\pi(t(X))$. Every $M_\pi$ has order $r \in \{1, 2, 3\}$, so iterating $r$ times gives $t(g^{r s} X) = t(X)$. Because $p \ge 5$ is prime and $p \nmid s$, we have $p \nmid r s$, so $g^{r s}$ generates $H_p$ and $t \in \F_q(X)^{\langle S_g \rangle} = \F_q(X^p)$. Since $t$ is nonconstant, this forces $D = \deg(t) \ge p$, contradicting $1 \le D < p$. Thus $C_{s, \pi} \not\equiv 0$ for all $s \in (\Z/p\Z)^*$ and all $\pi \in S_3$.
 
-We now prove (b). Let $S_0, S_1, S_2 \subseteq S$ be the sets of points where $f_0, f_1, f_2$ respectively agree in $\mu$-jet with the received word, so $|S_j| \ge A$. Set $C := S_0 \cap S_1 \cap S_2$ with $s_3 := |C|$, and let
-\[
-  P := (S_1 \cap S_2 \setminus C) \sqcup (S_2 \cap S_0 \setminus C) \sqcup (S_0 \cap S_1 \setminus C), \qquad N_{\mathrm{pair}} := |P|.
-\]
-Each point of $C$ belongs to three of $S_0, S_1, S_2$, each point of $P$ to two, and each remaining point of $S$ to at most one, so double counting gives
-\begin{equation}
-\label{eq:mrs-count}
-  3A \le |S_0| + |S_1| + |S_2| \le N + N_{\mathrm{pair}} + 2 s_3.
-\end{equation}
-Set $G_0 := \gcd(f_1 - f_2, f_2 - f_0)$ and define the coprime nonzero triple
-\[
-  F_0 := \frac{f_1 - f_2}{G_0}, \qquad F_1 := \frac{f_2 - f_0}{G_0}, \qquad F_2 := \frac{f_0 - f_1}{G_0},
-\]
-so $F_0 + F_1 + F_2 = 0$ and $\gcd(F_0, F_1) = 1$. For each $x \in C$, all three pairwise differences vanish to order at least $\mu$, so $(X - x)^\mu \mid G_0$. For each $x \in P$, let $r_x := \ord_x(G_0)$. Since the third codeword does not agree with the agreeing pair in $\mu$-jet at $x$, at least two of the pairwise differences vanish to order strictly less than $\mu$ at $x$, forcing $r_x \in \{0, 1, \dots, \mu - 1\}$. Setting $R := \sum_{x \in P} r_x$, we have $\deg(G_0) \ge \mu s_3 + R$, and hence
-\begin{equation}
-\label{eq:mrs-deg}
-  D := \max_{j \in \{0, 1, 2\}} \deg(F_j) \le k - \mu s_3 - R \le k < q.
-\end{equation}
-If $D = 0$, then no $F_j$ has any root, so $N_{\mathrm{pair}} = 0$ (as each $x \in P$ is a root of the corresponding $F_j$ of order $\ge \mu - r_x \ge 1$). In this case $0 = (\mu - 1) N_{\mathrm{pair}} \le 2D + R$ holds trivially.
+For $\pi \neq \mathrm{id}$, $\deg C_{s, \pi} \le 2D$, giving $m_\pi(s) \le 2D$. For $\pi = \mathrm{id}$, write $F_0(X) = \sum_{a=0}^D u_a X^a$ and $F_1(X) = \sum_{b=0}^D v_b X^b$. In $C_{s, \mathrm{id}}(X) = F_0(X) F_1(g^s X) - F_1(X) F_0(g^s X)$, the constant term is $u_0 v_0 - v_0 u_0 = 0$ and the $X^{2D}$-coefficient is $u_D v_D g^{s D} - v_D u_D g^{s D} = 0$. Therefore $X \mid C_{s, \mathrm{id}}(X)$ and $\deg(C_{s, \mathrm{id}}) \le 2D - 1$, leaving at most $2D - 2$ nonzero roots in $H_p$.
 
-If $D \ge 1$, then at each $x \in P$ the corresponding $F_j$ vanishes to order at least $\mu - r_x \ge 1$, contributing at least $\mu - 1 - r_x$ to $m(F_j)$. By part (a) (applicable because $D < q$),
-\[
-  (\mu - 1) N_{\mathrm{pair}} - R = \sum_{x \in P} (\mu - 1 - r_x) \le m(F_0) + m(F_1) + m(F_2) \le 2D - 1,
-\]
-so $(\mu - 1) N_{\mathrm{pair}} \le 2D + R$. Combining this with \eqref{eq:mrs-count} and \eqref{eq:mrs-deg} yields
-\begin{align*}
-  3(\mu - 1) A
-  &\le (\mu - 1) N + (\mu - 1) N_{\mathrm{pair}} + 2(\mu - 1) s_3 \\
-  &\le (\mu - 1) N + (2D + R) + 2\mu s_3 \\
-  &\le (\mu - 1) N + 2(D + \mu s_3 + R) \le (\mu - 1) N + 2k,
-\end{align*}
-where partial jet agreement $R \ge 0$ strictly strengthens the bound ($R \le 2R$). This proves \eqref{eq:mrs-cap} (the arithmetic chain is also kernel-checked for all $\mu \ge 2$ in \texttt{thm7\_mrs\_mason\_stothers\_capacity}).
+(c) We prove the folded-RS bound first. Let $h_1, \dots, h_m$ be a basis of $\mathrm{span}_{\F_q}\{f_1 - f_0, \dots, f_m - f_0\}$ (dimension $m$ by affine independence), with $\max_j \deg(h_j) \le k < n$. By part~(a), $W_g(h_1, \dots, h_m) \not\equiv 0$ and $\deg W_g \le m k - m(m - 1)$. For each block $B_i$, let $m_i \in \{0, \dots, m + 1\}$ be the number of codewords among $f_0, \dots, f_m$ agreeing with the received word on $B_i$, and set $r_i := \max(0, m_i - 1)$. Double counting gives $(m + 1) A \le \sum_{i=1}^N m_i \le N + \sum_{i=1}^N r_i$.
 
-For $\mu = 3$, trivial pairwise root counting gives $|S_i \cap S_j| \le k/\mu$ for each pair, hence $3A \le N + \sum_{i < j} |S_i \cap S_j| \le N + 3k/\mu = N + k$, which coincides with \eqref{eq:mrs-cap}; for $\mu \ge 4$, $2\mu/(\mu - 1) < 3$, so \eqref{eq:mrs-cap} strictly improves pairwise counting. At half rate $\rho = 1/2$, writing $\mu = t + 10$ ($t \ge 0$), the exact identity
+Fix a block $B_i = \{x_i, g x_i, \dots, g^{\mu - 1} x_i\}$ with $r_i \ge 1$; since $\mu \le n = \ord(g)$, the $\mu$ points of $B_i$ are pairwise distinct and nonzero. The $m_i$ agreeing codewords supply $r_i$ linearly independent linear combinations $\tilde{h}_1, \dots, \tilde{h}_{r_i}$ of $h_1, \dots, h_m$ that vanish on all $\mu$ points of $B_i$. Extending to a basis $\tilde{h}_1, \dots, \tilde{h}_m$ via a matrix $M \in \GL_m(\F_q)$ multiplies $W_g$ by $\det(M) \in \F_q^*$. At every point $y = g^t x_i$ with $0 \le t \le \mu - m$, we have $\{y, g y, \dots, g^{m - 1} y\} \subseteq B_i$, so $(S_g^a \tilde{h}_b)(y) = \tilde{h}_b(g^a y) = 0$ for all $0 \le a < m$ and all $1 \le b \le r_i$. Because $y \neq 0$, each $(D_g^a \tilde{h}_b)(y)$ is a linear combination of $(S_g^0 \tilde{h}_b)(y), \dots, (S_g^a \tilde{h}_b)(y)$, so the first $r_i$ columns of $(D_g^a \tilde{h}_b(X))$ vanish at $X = y$. Factoring $(X - y)$ from each of those $r_i$ columns shows $(X - y)^{r_i} \mid W_g(h_1, \dots, h_m)$. Since the blocks $B_i$ are pairwise disjoint and each contributes $\mu - m + 1$ distinct points $y = g^t x_i$, summing multiplicities gives
 \[
-  2(2\mu - 1)^2 + \big(t^2 + 10t + 7\big) = \big(3(\mu - 1)\big)^2
+  (\mu - m + 1) \sum_{i=1}^N r_i \le \deg W_g(h_1, \dots, h_m) \le m k - m(m - 1).
 \]
-proves $(2\mu - 1)/(3(\mu - 1)) < 1/\sqrt{2}$ for every $\mu \ge 10$.
+Combining this with $(m + 1)A \le N + \sum_i r_i$ (kernel-checked in \texttt{thm17\ub folded\ub and\ub mrs\ub all\ub dim\ub capacity}) yields \eqref{eq:all-dim-cap}.
+
+For the unconditional $m = 2$ bound \eqref{eq:m2-uncond} with $k \ge 1$ and $2 \le \mu \le n$: if $f_0, f_1, f_2$ are affinely independent, \eqref{eq:all-dim-cap} at $m = 2$ is literally \eqref{eq:m2-uncond}. If instead $f_0, f_1, f_2$ are collinear, then $f_2 - f_0 = \lambda(f_1 - f_0)$ for some $\lambda \in \F_q \setminus \{0, 1\}$, so whenever any two of $f_0, f_1, f_2$ agree on a block $B_i$, all three agree on $B_i$. Letting $s$ be the number of such triple-agreement blocks, the nonzero polynomial $f_1 - f_0$ of degree at most $k$ vanishes on $\mu s$ distinct points, so $\mu s \le k$, while counting gives $3A \le N + 2s$. Multiplying by $\mu - 1 \ge 1$ gives $3(\mu - 1)A \le (\mu - 1)N + 2(\mu - 1)s$. If $s \ge 1$, adding $2 \le 2s$ yields $3(\mu - 1)A + 2 \le (\mu - 1)N + 2\mu s \le (\mu - 1)N + 2k$; if $s = 0$, then $3(\mu - 1)A \le (\mu - 1)N$ and $2 \le 2k$ (using $k \ge 1$) again give $3(\mu - 1)A + 2 \le (\mu - 1)N + 2k$ (also kernel-checked in \texttt{thm17}).
+
+For multiplicity-$\mu$ RS over a prime field $q > k$: Theorem~\ref{thm:diff-toolkit}(b) gives $W(h_1, \dots, h_m) \not\equiv 0$, and strict degree echelon $d_1 > \dots > d_m$ gives $\deg W \le m k - m(m - 1)$. At each point $x \in S$ with $r_x = \max(0, m_x - 1) \ge 1$, choose $\tilde{h}_1, \dots, \tilde{h}_{r_x}$ in strict $(X - x)$-adic valuation echelon $\mu \le v_1 < v_2 < \dots < v_{r_x}$ (so $v_b \ge \mu + b - 1$). In any nonzero Leibniz term of $W(\tilde{h}_1, \dots, \tilde{h}_m)$, the first $r_x$ columns pick $r_x$ distinct derivative rows $a_1, \dots, a_{r_x} \in \{0, \dots, m - 1\}$, whose sum satisfies $\sum_{b=1}^{r_x} a_b \le \sum_{j=0}^{r_x - 1} (m - 1 - j) = r_x(m - 1) - \binom{r_x}{2}$. Since $\ord_x(\tilde{h}_b^{(a_b)}) \ge v_b - a_b$, every Leibniz term vanishes at $x$ to order at least
+\[
+  \ord_x(W) \ge \sum_{b=1}^{r_x} v_b - \left(r_x(m - 1) - \binom{r_x}{2}\right) \ge (\mu - m + 1) r_x + r_x(r_x - 1) = (\mu - m + 1) r_x + 2 \binom{r_x}{2}.
+\]
+Summing over $x \in S$ gives $(\mu - m + 1)\sum_x r_x + 2\sum_x \binom{r_x}{2} \le m k - m(m - 1)$, proving \eqref{eq:all-dim-cap} (with $+2\sum_x \binom{r_x}{2}$). At $m = 2$, the collinear case gives $3(\mu - 1)A \le (\mu - 1)N + 2k$ for all $k \ge 0$ (matching the $\mu$-jet Mason-Stothers proof of Theorem~\ref{thm:mrs}, kernel-checked in \texttt{thm7}), and $+2$ on the left whenever $k \ge 1$.
+
+Finally, at half rate $\rho = k/(\mu N) = 1/2$, \eqref{eq:all-dim-cap} yields $A/N \le \frac{2\mu - 1}{3(\mu - 1)}$ ($m = 2$), $\frac{5\mu - 4}{8(\mu - 2)}$ ($m = 3$), and $\frac{3\mu - 3}{5(\mu - 3)}$ ($m = 4$). Writing $\mu = t + 10, t + 12, t + 15$ ($t \ge 0$), exact quadratic polynomial identities (kernel-checked in \texttt{thm17}) certify strict inequality below $1/\sqrt{2}$ for every $t \ge 0$. Compare Guruswami-Wang~\cite{GuruswamiWang2013} and Kopparty~\cite{Kopparty2015} for algorithmic list decoding of folded and multiplicity codes; here the capacity bound itself follows from five lines of univariate Wronskian divisibility with zero multivariate interpolation.
 \end{proof}
 
-\begin{remark}[Sharpness of $q > k$ and separation from characteristic-2 Frobenius lifts]
+\begin{remark}[Sharpness and separations in Theorems~\ref{thm:mrs} and~\ref{thm:quantum-capacity}]
 \label{rem:mrs-sep}
-The prime-field condition $q > k$ in Theorem~\ref{thm:mrs}(b) is genuinely necessary, not an artifact of the proof. Lifting the explicit coprime triple $(F_0, F_1, F_2)$ at $p = 11$, $q = 23$, $D = 4$ (Section~\ref{subsec:witnesses}) by the Frobenius $23$-rd power map $X \mapsto X^{23}$ produces codewords $f_0 = 0$, $f_1 = F_2^{23}$, $f_2 = -F_1^{23}$ of degree $k = 4 \cdot 23 = 92 > q = 23$ with multiplicity $\mu = 23$ on $S = H_{11}$ ($N = 11$). Every $x \in H_{11}$ is a $23$-fold root of one pairwise difference, so $N_{\mathrm{pair}} = 11$, $\sum_{j=0}^2 |S_j| = 22$, and
-\[
-  (\mu - 1)\sum_{j=0}^2 |S_j| = 22 \cdot 22 = 484 > 426 = 22 \cdot 11 + 2 \cdot 92 = (\mu - 1) N + 2k.
-\]
-The same Frobenius mechanism separates prime fields from binary extension fields $\F_{2^m}$ at every power-of-two multiplicity $\mu = 2^e$: any plain ($\mu = 1$) 3-partition over $\F_{2^m}$ lifts via $X \mapsto X^{2^e}$ to multiplicity $\mu = 2^e$ with unchanged normalized degree $D_{\mathrm{lift}}/(\mu N) = D/N$ and unchanged agreement fraction $A/N$. Over composite subgroups $H_{3D} \subset \F_{2^{2m}}^*$, $D/N = 1/3$ already violates Theorem~\ref{thm:mrs}(b) at $\mu = 4$ ($1/3 < 3/8$). Even on prime-order subgroups $H_p \subset \F_{2^m}^*$ (which have no proper subgroups), subfield Frobenius-trace partitions achieving $D/p < 65/172 \approx 0.37791$ and half-rate agreement $A/p > 719/1000$ lift directly to $\mu = 2^e$ and violate Theorem~\ref{thm:mrs}(b) for every $\mu = 2^e \ge 8$, as summarized in Table~\ref{tab:mrs-table}. Compare Kopparty~\cite{Kopparty2015} for algorithmic list decoding of univariate multiplicity codes up to capacity using differential equations over large prime fields.
+Four concrete witnesses verify that every hypothesis in Theorems~\ref{thm:mrs} and~\ref{thm:quantum-capacity} is sharp:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Necessity of $k \ge 1$ for unconditional $m = 2$ with $+2$:} Take $q = 7$, $g = 3$ ($\ord(g) = 6 > k = 0$), $\mu = 2$, $N = 3$ disjoint $2$-blocks $B_1 = \{1, 3\}$, $B_2 = \{2, 6\}$, $B_3 = \{4, 5\}$, the three distinct collinear constant codewords $f_0 = 0, f_1 = 1, f_2 = 2$, and received word $((0, 0), (1, 1), (2, 2))$. Then $A = 1$, yet $3(\mu - 1)A + 2 = 5 > 3 = (\mu - 1)N + 2k$ (kernel-checked in \texttt{cert30}).
+  \item \emph{Necessity of $q > k$ and char-2 Frobenius lift separation:} Lifting the coprime triple $(F_0, F_1, F_2)$ at $p = 11, q = 23, D = 4$ (Section~\ref{subsec:witnesses}) by $X \mapsto X^{23}$ yields degree-$92$ codewords at $\mu = 23, N = 11$ with $(\mu - 1)\sum_j |S_j| = 484 > 426 = (\mu - 1)N + 2k$. Over binary extension fields $\F_{2^m}$, Frobenius powering $X \mapsto X^{2^e}$ lifts any plain ($\mu = 1$) partition to $\mu = 2^e$ with unchanged normalized degree $D/(\mu N)$ and agreement $A/N$, violating prime-field MRS capacity for every $\mu = 2^e \ge 8$ (Table~\ref{tab:mrs-table}).
+  \item \emph{Quantum $W_g$ vs ordinary $W$ in characteristic $2$:} Over $\F_{32} = \F_2[\alpha]/(\alpha^5 + \alpha^2 + 1)$ with prime cycle $H_{31} = \F_{32}^*$ ($g = \alpha$), the pure Frobenius powers $1, X^2, X^4$ have identically zero ordinary Wronskian $W(1, X^2, X^4) \equiv 0$, whereas the quantum $g$-Wronskian satisfies $W_g(1, X^2, X^4) = (\alpha^3 + 1) X^3 \not\equiv 0$ (encoded as $9 X^3$ in \texttt{cert28}).
+  \item \emph{Twisted $S_3$-Casoratian separation of prime $H_p$ from composite $H_{3D}$:} On $H_{15} \subset \F_{241}^*$ ($g = 24$, $\omega = g^5$, $D = 5$), the composite barrier triple $F_0 = X^5 - 1$, $F_1 = \omega(X^5 - \omega)$, $F_2 = \omega^2(X^5 - \omega^2)$ satisfies $F_0(\omega X) = \omega F_1(X)$ and kills the cyclic twisted Casoratian $C_{5, (021)} \equiv 0$ identically ($m_{(021)}(5) = 15 > 10 = 2D$, kernel-checked in \texttt{cert25}), whereas Theorem~\ref{thm:quantum-capacity}(b) forbids $C_{s, \pi} \equiv 0$ for every $s \neq 0$ and every $\pi \in S_3$ on prime cycles $H_p$ ($p \ge 5$).
+\end{enumerate}
 \end{remark}
 
 \begin{table}[ht]
 \centering
-\caption{Prime-field multiplicity-$\mu$ MRS bounds from Theorem~\ref{thm:mrs}(b) at $q > k$ versus binary extension-field Frobenius $2^e$-th power lifts from prime-cycle partitions with $D/p < 65/172 \approx 0.37791$ and half-rate $A/p > 0.719$.}
+\caption{Prime-field multiplicity-$\mu$ and folded RS half-rate bounds from Theorem~\ref{thm:quantum-capacity}(c) versus binary $\F_{2^m}$ Frobenius lifts from prime-cycle partitions ($D/p < 65/172 \approx 0.37791$, $A/p > 0.719$).}
 \label{tab:mrs-table}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rrrcl@{}}
 \toprule
-$\mu$ & Min $D/(\mu N)$ & $\rho = 1/2$ cap & $< 1/\sqrt{2}$? & Binary $\F_{2^m}$ Frobenius lift ($\mu = 2^e$) \\
+$(m, \mu)$ & Min $D/(\mu N)$ ($m=2$) & $\rho = 1/2$ cap & $< 1/\sqrt{2}$? & Regime note / Binary Frobenius lift \\
 \midrule
-2 & $1/4 = 0.25000$ & $1.00000$ & No & Obeys ($0.37791 > 0.25000$) \\
-3 & $1/3 = 0.33333$ & $5/6 = 0.83333$ & No & Ties trivial pairwise degree counting \\
-4 & $3/8 = 0.37500$ & $7/9 = 0.77778$ & No & Prime-cycle lift obeys ($0.37791 > 0.37500$) \\
-8 & $7/16 = 0.43750$ & $5/7 = 0.71429$ & No & Violates both $D/(\mu N)$ and $A/N$ \\
-10 & $9/20 = 0.45000$ & $19/27 = 0.70370$ & Yes & Prime fields beat Johnson ($0.70711$) \\
-16 & $15/32 = 0.46875$ & $31/45 = 0.68889$ & Yes & Separation ($15/32 > 65/172$, $31/45 < 0.719$) \\
-$\to \infty$ & $\to 1/2$ & $\to 2/3$ & Yes & Approaches 3-word capacity at $q > k$ \\
+$(2, 3)$ & $1/3 = 0.33333$ & $5/6 = 0.83333$ & No & Ties trivial pairwise degree counting \\
+$(2, 4)$ & $3/8 = 0.37500$ & $7/9 = 0.77778$ & No & Strictly beats pairwise counting \\
+$(2, 8)$ & $7/16 = 0.43750$ & $5/7 = 0.71429$ & No & Binary $\F_{2^m}$ Frobenius lift violates \\
+$(2, 10)$ & $9/20 = 0.45000$ & $19/27 = 0.70370$ & Yes & First $m = 2$ half-rate Johnson crossing \\
+$(2, 16)$ & $15/32 = 0.46875$ & $31/45 = 0.68889$ & Yes & Prime-field separation ($15/32 > 65/172$) \\
+$(3, 12)$ & & $56/80 = 0.70000$ & Yes & First $m = 3$ half-rate Johnson crossing \\
+$(4, 15)$ & & $42/60 = 0.70000$ & Yes & First $m = 4$ half-rate Johnson crossing \\
+$(m, \to \infty)$ & $\to 1/2$ & $\to \frac{m + 2}{2(m + 1)}$ & Yes & Approaches $(m + 1)$-word capacity \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Cyclic-Arc Stabilizers and Stickelberger-Tate Kummer Rigidity}
+\label{sec:kummer}
+
+We now turn to the arithmetic geometry of the superelliptic Kummer curves $C_{e, d} : y^e = c X^d (X^p - 1)$ over split prime fields $\F_q$ ($q \equiv 1 \pmod p$, $q \nmid e$). Using Stickelberger's theorem on Jacobi sums~\cite{Stickelberger1890,Weil1952} and Honda-Tate theory~\cite{Honda1968,Tate1968}, a four-line combinatorial lemma completely controls the Galois stabilizers of the Stickelberger ideal supports for all $f \le 2$.
+
+\begin{lemma}[Cyclic-Arc Stabilizer Lemma]
+\label{lem:cyclic-arc}
+Let $p \ge 5$ be prime and let $I = A \setminus \{0\} \subset (\Z/p\Z)^*$ where $A$ is a cyclic arc of $\Z/p\Z$ with $1 \le |I| \le p - 2$. Then $\Stab_{(\Z/p\Z)^*}(I) \subseteq \{+1, -1\}$, with $-1 \in \Stab_{(\Z/p\Z)^*}(I)$ if and only if $I$ is symmetric around $p/2$.
+\end{lemma}
+
+\begin{proof}
+Replacing $I$ by its complement $(\Z/p\Z)^* \setminus I$ if $0 \in A$ preserves both the multiplicative stabilizer and symmetry around $p/2$ while keeping $1 \le |I| \le p - 2$. Thus we may assume $I = \{u, u + 1, \dots, v\} \subseteq \{1, \dots, p - 1\}$ is a contiguous interval of length $k := v - u + 1 \in [1, p - 2]$. For $k = 1$, $a u \equiv u \pmod p$ forces $a \equiv 1 \pmod p$. For $2 \le k \le p - 2$, suppose $a \in \Stab_{(\Z/p\Z)^*}(I)$ with $a \not\equiv \pm 1 \pmod p$, and set $r := \min(a \bmod p, (-a) \bmod p) \in [2, (p - 1)/2]$. Since $v + 1 \not\equiv u \pmod p$, the set $\{(x, x + 1) \in I^2\}$ has exact size $k - 1$. Multiplication by $a$ bijects it onto $\{(y, y + a) \in I^2\}$, which via $(y, y + a) \mapsto (y + a, y)$ has the same cardinality as $\{(y, y + r) \in I^2\}$. Inside $[u, v] \subseteq [1, p - 1]$, $y + r \bmod p \in [u, v]$ occurs for $\max(0, k - r)$ non-wrapping elements and $\max(0, k - (p - r))$ wrapping elements. Because $r < p - r$: if $k \le p - r$, the count is $\max(0, k - r) \le k - 2 < k - 1$; if $k > p - r$, it equals $(k - r) + (k - (p - r)) = 2k - p \le k - 2 < k - 1$ (both branches kernel-checked in \texttt{thm16\ub cyclic\ub arc\ub stabilizer\ub pair\ub bound}; exhaustive interval verification for $5 \le p \le 23$ in \texttt{cert26}). Contradiction.
+\end{proof}
+
+\begin{theorem}[Stickelberger-Tate Rigidity for $C_{e, d} : y^e = c X^d (X^p - 1)$]
+\label{thm:stickelberger}
+Let $p \ge 5$ be prime, let $2 \le e < p$ be an integer, let $q \equiv 1 \pmod p$ be a split prime with $q \nmid e$, let $c \in \F_q^*$, and let $d \in \Z$. Set $A_{e, d} := \ker(\Jac(C_{e, d}) \to \Jac(C_{e, d}/\mu_p))$ and choose $d' \in \Z$ with $p d' \equiv d \pmod e$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Split $e$ case, $f = 1$, i.e.\ $e p \mid (q - 1)$.)} Every simple $\overline{\F_q}$-isogeny factor $B$ of $A_{e, d}$ satisfies $\dim(B) \ge \lceil (p - 1)/4 \rceil$ (in particular $\dim(B) \ge 2$ for every $p \ge 7$), and every factor $B$ belonging to a character index $1 \le r \le e - 1$ with $2 r d' + r \not\equiv 0 \pmod e$ satisfies $\dim(B) \ge (p - 1)/2 \ge 2$ for every $p \ge 5$ (in particular for all $e = 2$, all $d \equiv 0 \pmod e$, and all primitive $r$ when $e$ is even).
+  \emph{Sharpness at $p = 5$:} At $p = 5, e = 3, d = 2, q = 31$ ($2 d' + 1 \equiv 0 \pmod 3$), all eight Frobenius eigenvalues $\alpha_{j, r}$ of $A_{3, 2}$ over $\F_{31}$ satisfy $\alpha_{j, r}^3 \in \{-116 \pm 33\sqrt{-15}\}$ (with $232^2 + 15 \cdot 66^2 = 4 \cdot 31^3$, \texttt{thm20}), so $A_{3, 2} \sim_{\F_{31^3}} E^4$ where $E$ is an elliptic curve with CM by $\Q(\sqrt{-15})$.
+  \item \emph{(Inert-quadratic $e$ case, $f = 2$, i.e.\ $q \equiv -1 \pmod e$, completing all split primes for $e \in \{2, 3, 4, 6\}$.)} The curve $C_{e, d}$ is supersingular if and only if $e$ is odd and $2d \equiv -p \pmod e$. Specifically:
+  \begin{itemize}
+    \item \emph{Unique supersingular resonance ($e$ odd, $2 d' + 1 \equiv 0 \pmod e$):} At $e = 3$, this holds iff $q \equiv 2 \pmod 3$ and $d \equiv p \pmod 3$, in which case $C_{3, p \bmod 3}$ is Weil-maximal over $\F_{q^2}$ with $\# C_{3, p \bmod 3}(\F_{q^2}) = q^2 + 1 + 2 p q$ for every $c \in \F_q^*$.
+    \item \emph{Non-resonant primitive rigidity ($2 d' + 1 \not\equiv 0 \pmod e$, including every even $e$ by \texttt{thm19}):} Every simple $\overline{\F_q}$-isogeny factor $B$ of the \emph{primitive part} of $A_{e, d}$ (corresponding to character indices $r$ with $\gcd(r, e) = 1$) satisfies $\dim(B) \ge (p - 1)/2 \ge 2$ for every $p \ge 5$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $q^f \equiv 1 \pmod{ep}$ with $f \in \{1, 2\}$. By Weil's Jacobi-sum formula~\cite{Weil1952}, the Frobenius eigenvalues of $A_{e, d}$ over $\F_{q^f}$ are indexed by $(j, r) \in \{1, \dots, p - 1\} \times \{1, \dots, e - 1\}$:
+\[
+  \alpha_{j, r} = -\psi_e^r(-c) \, J_{\F_{q^f}}\!\big(\psi_p^j \psi_e^{r d'},\, \psi_e^r\big),
+\]
+where $\psi_p$ and $\psi_e$ are multiplicative characters of $\F_{q^f}^*$ of exact orders $p$ and $e$. Because $\gcd(e, p) = 1$ ($2 \le e < p$), all three characters $\psi_p^j \psi_e^{r d'}$, $\psi_e^r$, and their product are nontrivial. Fixing a prime ideal $\mathfrak{Q} \mid q$ in $K := \Q(\zeta_{ep})$, Stickelberger's theorem gives the prime-ideal factorization
+\begin{align*}
+  (\alpha_{j, r}) &= \mathfrak{Q}^{\sum_{t \in (\Z/ep\Z)^*} w_{j, r}(t) \sigma_t^{-1}}, \\
+  w_{j, r}(t) &:= \sum_{i=0}^{f - 1} \left(\left\langle \frac{q^i t j}{p} + \frac{q^i t r d'}{e} \right\rangle + \left\langle \frac{q^i t r}{e} \right\rangle - \left\langle \frac{q^i t j}{p} + \frac{q^i t r (d' + 1)}{e} \right\rangle\right),
+\end{align*}
+where $\langle x \rangle := x - \lfloor x \rfloor \in [0, 1)$ is the fractional part.
+
+(a) Assume $f = 1$ ($e p \mid q - 1$). Restrict $t \in (\Z/ep\Z)^*$ to the coset $t \equiv 1 \pmod e$, parametrized by $x := (t j) \bmod p \in (\Z/p\Z)^*$, and set $\alpha := (r d') \bmod e \in \{0, \dots, e - 1\}$. Then $w_{j, r}(t) \in \{0, 1\}$ equals $1$ if and only if $\langle x/p + \alpha/e \rangle + r/e > 1$, which is equivalent to $x/p$ lying in the open cyclic arc
+\[
+  \mathcal{A} := \left(1 - \frac{\alpha + r}{e},\, 1 - \frac{\alpha}{e}\right) \pmod 1
+\]
+of length $r/e \in [1/e, (e - 1)/e]$. Let $I := \{x \in (\Z/p\Z)^* : x/p \in \mathcal{A}\}$. Because $2 \le e < p$, we have $1/e > 1/p$: if $0$ lies in the interior of $\mathcal{A}$ (or $\mathcal{A}^c$), integrality of endpoints forces $(-1/e, 1/e) \subseteq \mathcal{A}$ (resp.\ $\mathcal{A}^c$), which contains $\pm 1/p$; otherwise $\mathcal{A}$ (resp.\ $\mathcal{A}^c$) is an interval of length $\ge 1/e > 1/p$ inside $(0, 1)$, which must contain at least one multiple of $1/p$. Thus $1 \le |I| \le p - 2$ unconditionally. Moreover, $I$ is symmetric around $p/2$ ($-I = I$) only when the midpoint of $\mathcal{A}$ lies within $1/(2p)$ of $0$ or $1/2 \pmod 1$, i.e.\ only when the distance from $(2\alpha + r)/e$ to $\Z$ is $< 1/p$; since $1/e > 1/p$, this holds if and only if $e \mid (2\alpha + r)$, i.e.\ $2 r d' + r \equiv 0 \pmod e$.
+
+By Lemma~\ref{lem:cyclic-arc}, the stabilizer of $I$ (and hence of the principal ideal $(\alpha_{j, r}^m)$ for every $m \ge 1$) inside $G_p := \Gal(\Q(\zeta_{ep})/\Q(\zeta_e)) \cong (\Z/p\Z)^*$ has order $1$ when $2 r d' + r \not\equiv 0 \pmod e$, and order $2$ ($\{+1, -1\}$) when $2 r d' + r \equiv 0 \pmod e$. Furthermore, $w_{j, r}(t) + w_{j, r}(-t) = 1$ with $w_{j, r}(t) \in \{0, 1\}$ implies that $(\alpha_{j, r}^m)$ and $(\overline{\alpha_{j, r}^m})$ are coprime, so $\Q(\alpha_{j, r}^m)$ is a CM field (never totally real). Passing to a finite extension $\F_{q^m}$ over which $B$ splits as an $\F_{q^m}$-simple factor with Weil number $\pi_B = \alpha_{j, r}^m$, Galois theory gives
+\[
+  [\Q(\pi_B) : \Q] \ge [\Q(\pi_B, \zeta_e) : \Q(\zeta_e)] = [G_p : \Stab_{G_p}(\pi_B)] \ge \frac{p - 1}{|\Stab_{G_p}((\alpha_{j, r}))|}.
+\]
+By Honda-Tate theory~\cite{Honda1968,Tate1968}, $2 \dim(B) = e_B [\Q(\pi_B) : \Q] \ge [\Q(\pi_B) : \Q]$, which gives $\dim(B) \ge (p - 1)/2$ when $2 r d' + r \not\equiv 0 \pmod e$, and $\dim(B) \ge \lceil(p - 1)/4\rceil$ unconditionally (since $\dim(B)$ is an integer). At $p = 5, e = 3, d = 2, q = 31$, direct Jacobi-sum evaluation confirms that all eight cubes $\alpha_{j, r}^3$ collapse to $-116 \pm 33\sqrt{-15}$ (trace $-232$, $232^2 + 15 \cdot 66^2 = 4 \cdot 31^3$), giving $A_{3, 2} \sim_{\F_{31^3}} E^4$.
+
+(b) Now assume $f = 2$ ($q \equiv -1 \pmod e$). On the coset $t \equiv 1 \pmod e$, the two digits $i = 0$ ($q^0 \equiv 1$) and $i = 1$ ($q^1 \equiv -1$) pair the carry indicator of $\mathcal{A}_0(r) = (1 - (\alpha + r)/e, 1 - \alpha/e)$ with the carry indicator of $\mathcal{A}_1(r) = (\alpha/e, (\alpha + r)/e)^c$, where $\alpha = (r d') \bmod e$. Notice that $\mathcal{A}_1(r)^c = -\mathcal{A}_0(r)$ has the same length $r/e$. Therefore, for a fixed $r \in \{1, \dots, e - 1\}$, the weight function $w_{j, r}(t) \in \{0, 1, 2\}$ is identically $1$ (supersingular slope $1/2$) if and only if $\mathcal{A}_0(r) = -\mathcal{A}_0(r)$, which (by the $1/e > 1/p$ separation above) holds iff $2 r d' + r \equiv 0 \pmod e$. Since $q \equiv -1 \pmod e$ acts as complex conjugation on $\Q(\zeta_e)$, the quotient curve $C_{e, d}/\mu_p$ is automatically supersingular; hence $C_{e, d}$ is supersingular iff $2 r d' + r \equiv 0 \pmod e$ for every $1 \le r \le e - 1$, i.e.\ iff $e \mid (2 d' + 1)$, which is equivalent to $e$ odd and $2d \equiv -p \pmod e$.
+
+At $e = 3$, $q \equiv 2 \pmod 3$, and $d \equiv p \pmod 3$, every eigenvalue over $\F_{q^2}$ equals $-q$ up to a $3$rd root of unity; moreover $3 \mid (q + 1) = (q^2 - 1)/(q - 1)$ makes every $c \in \F_q^*$ a cube in $\F_{q^2}^*$, so $\psi_3^r(-c) = 1$, every Frobenius eigenvalue of $C_{3, p \bmod 3}$ over $\F_{q^2}$ equals $-q$, and $\#C_{3, p \bmod 3}(\F_{q^2}) = q^2 + 1 + 2 g(C_{3, p \bmod 3}) q = q^2 + 1 + 2 p q$ (since $p + d \equiv 2p \not\equiv 0 \pmod 3$ gives genus $p$).
+
+Finally, for any primitive character index $\gcd(r, e) = 1$ (all Galois-conjugate over $\Q(\zeta_p)$ to $r = 1$), both $\mathcal{A}_0(1)$ and $-\mathcal{A}_0(1)$ have length $1/e$. When $2 d' + 1 \not\equiv 0 \pmod e$ (automatic for every even $e$ by \texttt{thm19}), $\mathcal{A}_0(1)$ and $-\mathcal{A}_0(1)$ are disjoint open arcs of length $1/e$. Hence the weight-$2$ support $w^{-1}(2)$ is the single non-symmetric cyclic arc $I_0 = \{x \in (\Z/p\Z)^* : x/p \in \mathcal{A}_0(1)\}$ with $1 \le |I_0| \le p - 2$ and $-I_0 \neq I_0$. By Lemma~\ref{lem:cyclic-arc}, $\Stab_{G_p}(w^{-1}(2)) = \{1\}$, and the weights $0$ and $2$ prevent $\Q(\alpha_{j, 1}^m)$ from being totally real (since $(\alpha_{j, 1}^m)$ and $(\overline{\alpha_{j, 1}^m})$ have disjoint maximal-valuation prime ideals). Honda-Tate therefore gives $\dim(B) \ge (p - 1)/2 \ge 2$ for every simple $\overline{\F_q}$-factor $B$ of the primitive part of $A_{e, d}$.
+\end{proof}
+
+\begin{remark}[Imprimitive supersingularity at $e = 6$ and multi-arc tilings at $f \ge 3$]
+\label{rem:imprimitive-e6}
+The restriction to the \emph{primitive part} of $A_{e, d}$ in Theorem~\ref{thm:stickelberger}(b) is essential. At $e = 6$, $q \equiv 5 \pmod 6$, and $d \equiv p \pmod 3$ (for instance $p = 7, q = 29, d = 1$), the primitive part ($r \in \{1, 5\}$) has weight-$2$ arc stabilizer $\{1\}$ and $\dim(B) \ge (p - 1)/2$, whereas the imprimitive subvariety $A_{3, d} \subset A_{6, d}$ (corresponding to $r \in \{2, 4\}$) satisfies $2 r d' + r \equiv 0 \pmod 6$ and has constant Stickelberger weight $w = [1, 1, 1, 1, 1, 1]$ (kernel-checked in \texttt{cert27}), making $A_{3, d}$ supersingular and splitting it into $1$-dimensional elliptic factors over $\overline{\F_q}$. Likewise, Theorem~\ref{thm:stickelberger} is restricted to $f \le 2$ because at $f \ge 3$ (such as $e = 5, f = 4$ or $e = 7, f = 3, 6$), multi-arc tilings can yield constant Stickelberger weights outside $2d \equiv -p \pmod e$ (including constant non-supersingular slope $1/3$ at $e = 7, q \equiv 2 \pmod 7$).
+\end{remark}
+
+\begin{corollary}[Unconditional Even-$m$ Multi-Word Square-Residual Rigidity]
+\label{cor:even-m}
+Let $p \ge 5$ be prime, let $q \equiv 1 \pmod p$ be any split prime (down to $q = 2p + 1$), let $c \in \F_q^*$, let $d \in \{0, 1\}$, and let $m$ be any \emph{even} integer with $4 \le m \le p - 1$. Then for any pairwise distinct $\lambda_1, \dots, \lambda_m \in \overline{\F_q}$ and any degree $D \ge 1$ (no $D < p$ restriction), there is \emph{no} nonconstant rational function $F/G \in \overline{\F_q}(X)$ (with $F, G, J \in \overline{\F_q}[X]$) satisfying
+\begin{equation}
+\label{eq:even-m-sq}
+  \prod_{i=1}^m (F(X) - \lambda_i G(X)) = c X^d (X^p - 1) J(X)^2.
+\end{equation}
+Equivalently, for any \emph{odd} $3 \le m \le p - 2$, there is no nonconstant $F/G \in \overline{\F_q}(X)$ satisfying the homogenized even-degree equation
+\[
+  G(X) \prod_{i=1}^m (F(X) - \lambda_i G(X)) = c X^d (X^p - 1) J(X)^2.
+\]
+In particular, the $4$-word square-residual equation $F G (F - G)(F - \lambda G) = c X^d (X^p - 1) J^2$ ($\lambda \in \overline{\F_q} \setminus \{0, 1\}$) has no nonconstant solution $F/G$ of any degree $D \ge 1$ over any split prime field.
+\end{corollary}
+
+\begin{proof}
+Write $m = 2r$ with $2 \le r \le (p - 1)/2$ (for the homogenized odd case, apply a M\"obius change of coordinates in $\PGL_2(\overline{\F_q})$ moving $\infty$ to a finite point distinct from $\lambda_1, \dots, \lambda_m$, reducing to \eqref{eq:even-m-sq} with even degree $m + 1 \in [4, p - 1]$). Setting $t := F/G \in \overline{\F_q}(X) \setminus \overline{\F_q}$ and dividing \eqref{eq:even-m-sq} by $G^{2r} = (G^r)^2$ cancels any common factor of $F$ and $G$ cleanly and yields
+\[
+  \prod_{i=1}^{2r} (t - \lambda_i) = c X^d (X^p - 1) \left(\frac{J}{G^r}\right)^2.
+\]
+Because $t$ is nonconstant, $(X, y) \mapsto (t(X), y J(X)/G(X)^r)$ defines a nonconstant morphism $\phi \colon C_{2, d} \to E_\lambda$ over $\overline{\F_q}$ onto the smooth projective hyperelliptic curve $E_\lambda : w^2 = \prod_{i=1}^{2r} (t - \lambda_i)$ of genus $g(E_\lambda) = r - 1$. Since $2 \le r \le (p - 1)/2$, we have $1 \le g(E_\lambda) \le (p - 3)/2$. By Albanese functoriality, $\phi_* \colon \Jac(C_{2, d}) \twoheadrightarrow \Jac(E_\lambda)$ is a surjective homomorphism of abelian varieties over $\overline{\F_q}$ (valid whether $\phi$ is separable or inseparable, and even if $t$ factors through $X^p$). However, for $e = 2$ and $d \in \{0, 1\}$, the quotient $C_{2, d}/\mu_p$ has genus $0$, so $\Jac(C_{2, d}) = A_{2, d}$ has dimension $(p - 1)/2$. Because $2 p \mid (q - 1)$ for every odd split prime $q \equiv 1 \pmod p$, Theorem~\ref{thm:stickelberger}(a) (at $e = 2$, where $2 d' + 1 \equiv 1 \not\equiv 0 \pmod 2$) proves that every simple $\overline{\F_q}$-isogeny factor of $\Jac(C_{2, d})$ has dimension at least $(p - 1)/2$, so $\Jac(C_{2, d})$ is absolutely simple of dimension $(p - 1)/2$. It therefore cannot surject onto a nonzero abelian variety of dimension $r - 1 < (p - 1)/2$, a contradiction.
+\end{proof}
+
+\begin{remark}[Sharpness of the even-$m$ parity condition in Corollary~\ref{cor:even-m}]
+\label{rem:odd-m-sharpness}
+Corollary~\ref{cor:even-m} fails for \emph{every} odd $m$, even when $\gcd(F, G) = 1$ and $D < p$. Geometrically, dividing $\prod_{i=1}^m (F - \lambda_i G) = c X^d (X^p - 1) J^2$ by $G^{m + 1}$ leaves an unpaired factor $G(X)$ on the right-hand side, so the pullback of $w^2 = \prod_{i=1}^m (t - \lambda_i)$ along $t = F/G$ is $y^2 = c X^d (X^p - 1) G_{\mathrm{sf}}(X)$ rather than $C_{2, d}$ whenever $G$ is non-square. Three explicit counterexamples in $\F_q[X]$ establish complete sharpness (all verified in \texttt{verify\_split\_prime\_rigidity.py}, and (1)-(2) kernel-checked in \texttt{cert30}):
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Coprime $m = 5$ with $D = 3 < p = 7$ over $\F_{43}[X]$:} Take $p = 7$, $q = 43$, $d = 0$, $c = 1$, $\lambda = (0, 6, 39, 34, 15)$, and
+  \begin{align*}
+    F(X) &= X^3 + 27 X^2 + 16 X + 42 = (X - 1)(X - 4)(X - 11), \\
+    G(X) &= X^2 + 21 X + 31 = (X - 9)(X - 13), \\
+    J(X) &= X^4 + 42 X^3 + 42 X^2 + 42 X + 1 = (X - 3)(X - 17)(X - 29)(X - 38).
+  \end{align*}
+  Then $\gcd(F, G) = 1$, $F - 6G = (X - 16)(X - 3)^2$, $F - 39G = (X - 21)(X - 17)^2$, $F - 34G = (X - 35)(X - 29)^2$, and $F - 15G = (X - 41)(X - 38)^2$. Since $H_7 = \{1, 4, 11, 16, 21, 35, 41\} \subset \F_{43}^*$, multiplying all five factors gives $\prod_{i=1}^5 (F - \lambda_i G) = (X^7 - 1) J^2$ identically in $\F_{43}[X]$; the pullback curve is the genus-$4$ curve $y^2 = (X - 9)(X - 13)(X^7 - 1)$ with no $\mu_7$-symmetry.
+  \item \emph{Universal coprime $m = 3$ family (all $p \ge 5$, all split primes $q \equiv 1 \pmod p$, all $d \in \{0, 1\}$, all $c \in \F_q^*$):} Set $R(X) := c X^d (X^p - 1)$, $B(X) := (3 R(X) + 1)/4$, $C(X) := (1 - 3 R(X))/2$, $F := R$, $G := R - B^2$, and $J := B C$. Then $\gcd(F, G) = \gcd(R, -B^2) = 1$, $F - G = B^2$, and $F - 4G = 4 B^2 - 3 R = C^2$, giving $F(F - G)(F - 4G) = c X^d (X^p - 1) J^2$ identically in $\F_q[X]$ with distinct $\lambda = (0, 1, 4)$ ($q \ge 11$).
+  \item \emph{All odd $3 \le m \le p - 2$ without coprimality:} Setting $P(X) := \prod_{i=1}^m (X - \lambda_i)$, $H := c X^d (X^p - 1) P$, $F := H X$, $G := H$, and $J := H^{(m - 1)/2} P$ gives $F/G = X$ and $\prod_{i=1}^m (F - \lambda_i G) = c X^d (X^p - 1) J^2$ identically.
+\end{enumerate}
+\end{remark}
 
 \section{Proofs of the Differential Toolkit and Sparse Curve Bounds}
 \label{sec:curves}
@@ -370,71 +500,38 @@ $\to \infty$ & $\to 1/2$ & $\to 2/3$ & Yes & Approaches 3-word capacity at $q > 
 \label{subsec:proof-1-1}
 
 \begin{proof}[Proof of Theorem~\ref{thm:diff-toolkit}]
-(a) Suppose for contradiction that $(X - \beta)^K \mid F(X)$ with $\beta \in \F_q^*$. For any polynomial $G \in \F_q[X]$ and any $m \ge 1$, if $G = (X - \beta)^m H$, then
-\[
-  \theta G = X G' = m X (X - \beta)^{m - 1} H + X (X - \beta)^m H'
-\]
-is divisible by $(X - \beta)^{m - 1}$ in every characteristic (even if $q \mid m$). By induction, $(\theta^r F)(\beta) = 0$ for $r = 0, 1, \dots, K - 1$. Since $\theta^r(X^{e_j}) = e_j^r X^{e_j}$, this yields the homogeneous $K \times K$ linear system
-\[
-  \sum_{j=1}^K e_j^r (\mu_j \beta^{e_j}) = 0 \qquad (0 \le r \le K - 1).
-\]
-Its Vandermonde determinant $\prod_{1 \le i < j \le K} (e_j - e_i)$ is nonzero in $\F_q$ because $0 \le e_1 < \dots < e_K < q$ are pairwise distinct modulo $q$. Hence $\mu_j \beta^{e_j} = 0$, and since $\beta \neq 0$, $\mu_j = 0$ for all $j$, contradicting $F \not\equiv 0$.
+(a) Suppose for contradiction that $(X - \beta)^K \mid F(X)$ with $\beta \in \F_q^*$. For any $G = (X - \beta)^m H$ ($m \ge 1$), $\theta G = m X (X - \beta)^{m - 1} H + X (X - \beta)^m H'$ is divisible by $(X - \beta)^{m - 1}$ in every characteristic. By induction, $(\theta^r F)(\beta) = 0$ for $0 \le r \le K - 1$. Since $\theta^r(X^{e_j}) = e_j^r X^{e_j}$, this yields $\sum_{j=1}^K e_j^r (\mu_j \beta^{e_j}) = 0$ ($0 \le r \le K - 1$). Its Vandermonde determinant $\prod_{i < j} (e_j - e_i)$ is nonzero in $\F_q$ because $0 \le e_1 < \dots < e_K < q$. Hence $\mu_j = 0$ for all $j$, contradicting $F \not\equiv 0$.
 
-(b) On the rational function field $\F_q(X)$, the constant subfield of the derivation $\frac{d}{dX}$ is $C = \ker(d/dX) = \F_q(X^q)$. We recall the short characteristic-free verification that $W(f_1, \dots, f_m) = 0$ implies $C$-linear dependence: choose a minimal subset (say $f_1, \dots, f_r$, $1 \le r \le m$) whose Wronskian vanishes. Since $W(f_1, \dots, f_{r-1}) \neq 0$ (the case $r = 1$ forces $f_1 = 0$, trivial), there exist unique rational functions $c_1, \dots, c_{r-1} \in \F_q(X)$ solving $\sum_{j=1}^{r-1} c_j f_j^{(i)} + f_r^{(i)} = 0$ for $0 \le i \le r - 1$. Differentiating the equations for $0 \le i \le r - 2$ via the Leibniz rule (which uses no factorial divisions) and subtracting the equation for $i + 1$ gives $\sum_{j=1}^{r-1} c_j' f_j^{(i)} = 0$ for $0 \le i \le r - 2$. Because the $(r - 1) \times (r - 1)$ Wronskian matrix $(f_j^{(i)})$ is invertible over $\F_q(X)$, we obtain $c_j' = 0$, so $c_j \in \F_q(X^q)$.
+(b) On $\F_q(X)$, the constant subfield of $\frac{d}{dX}$ is $C = \F_q(X^q)$. Choose a minimal subset $f_1, \dots, f_r$ ($1 \le r \le m$) with $W(f_1, \dots, f_r) = 0$. For $r \ge 2$, invertibility of $(f_j^{(i)})_{0 \le i < r - 1,\, 1 \le j < r}$ gives unique $c_1, \dots, c_{r-1} \in \F_q(X)$ solving $\sum_{j=1}^{r-1} c_j f_j^{(i)} + f_r^{(i)} = 0$ ($0 \le i \le r - 1$). Differentiating for $0 \le i \le r - 2$ via the Leibniz rule and subtracting the $(i + 1)$-st equation gives $\sum_{j=1}^{r-1} c_j' f_j^{(i)} = 0$, forcing $c_j' = 0$ and $c_j \in \F_q(X^q)$. Clearing denominators in $\F_q[X^q]$ yields $\sum_{r \ge 0} (\sum_{j=1}^m c_{j, r} f_j(X)) X^{r q} = 0$. Because $\deg(\sum_j c_{j, r} f_j) < q$, distinct $X^{r q}$-blocks occupy disjoint exponent ranges, contradicting $\F_q$-linear independence.
 
-Clearing denominators in $\F_q[X^q]$ yields a nontrivial relation $\sum_{j=1}^m g_j(X^q) f_j(X) = 0$ with $g_j \in \F_q[T]$ not all zero. Expanding $g_j(T) = \sum_r c_{j, r} T^r$ gives
-\[
-  \sum_{r \ge 0} \left( \sum_{j=1}^m c_{j, r} f_j(X) \right) X^{r q} = 0.
-\]
-Since $\deg\big(\sum_{j=1}^m c_{j, r} f_j\big) < q$, distinct indices $r$ occupy disjoint exponent intervals $[rq, (r + 1)q - 1]$, forcing $\sum_{j=1}^m c_{j, r} f_j \equiv 0$ for every $r$. Since some $c_{j, r} \neq 0$, this contradicts $\F_q$-linear independence of $f_1, \dots, f_m$.
-
-(c) Since $\{f_1, \dots, f_K\}$ is a minimal $\F_q$-linearly dependent set, there exist nonzero scalars $c_1, \dots, c_K \in \F_q^*$ such that $\sum_{j=1}^K c_j f_j = 0$, and every $(K - 1)$-element subset is $\F_q$-linearly independent. Replacing $A_j$ by $\widetilde{A}_j := c_j A_j$ and $f_j$ by $\widetilde{f}_j := c_j f_j$ preserves $\widetilde{A}_j \not\equiv 0$, $\deg(\widetilde{A}_j) \le A - 1$, $\alpha_j$, $\gamma_j$, and minimal $\F_q$-linear dependence, while normalizing the relation to $\widetilde{f}_1 + \dots + \widetilde{f}_K = 0$. Because $\max_j \deg(\widetilde{f}_j) \le H_h + A - 1 < q$, part (b) guarantees that
-\[
-  W := W(\widetilde{f}_1, \dots, \widetilde{f}_{K-1}) \in \F_q[X]
-\]
-is nonzero. Because $\widetilde{f}_1 + \dots + \widetilde{f}_K = 0$, column operations yield $W = \pm W(\widetilde{f}_1, \dots, \widehat{\widetilde{f}_i}, \dots, \widetilde{f}_K)$ for each $i \in \{1, \dots, K\}$.
-
-Factor $P(X) = c_P \prod_{r=1}^{s_P} (X - \rho_r)^{e_r}$ over $\overline{\F_q}$ with distinct nonzero roots $\rho_1, \dots, \rho_{s_P}$ ($P(0) \neq 0$), $e_r \ge 1$, $\sum_{r=1}^{s_P} e_r = h$, and $s_P \le h$. For every $z \in \overline{\F_q}$, every $g \in \overline{\F_q}[X]$, and every $m \ge 0$, differentiating $m$ times satisfies $v_z(g^{(m)}) \ge v_z(g) - m$ in every characteristic. Hence every Leibniz term of $W(\widetilde{f}_1, \dots, \widehat{\widetilde{f}_i}, \dots, \widetilde{f}_K)$ has valuation at $z$ at least $\sum_{j \neq i} v_z(\widetilde{f}_j) - \sum_{m=0}^{K-2} m = \sum_{j \neq i} v_z(\widetilde{f}_j) - \binom{K - 1}{2}$.
+(c) Scaling by the nonzero coefficients of the unique minimal linear relation gives $\widetilde{f}_j = \widetilde{A}_j X^{\alpha_j} P^{\gamma_j}$ ($\deg \widetilde{A}_j \le A - 1$) with $\widetilde{f}_1 + \dots + \widetilde{f}_K = 0$ and every $(K - 1)$-subset $\F_q$-linearly independent. Since $\max_j \deg(\widetilde{f}_j) \le H_h + A - 1 < q$, part~(b) gives $W := W(\widetilde{f}_1, \dots, \widetilde{f}_{K-1}) \not\equiv 0$, and $W = \pm W(\widetilde{f}_1, \dots, \widehat{\widetilde{f}_i}, \dots, \widetilde{f}_K)$ for every $i$. Factor $P(X) = c_P \prod_{r=1}^{s_P} (X - \rho_r)^{e_r}$ over $\overline{\F_q}$ with distinct nonzero roots $\rho_r$, $\sum_{r=1}^{s_P} e_r = h$, and $s_P \le h$. Since $v_z(g^{(m)}) \ge v_z(g) - m$ in every characteristic:
 \begin{itemize}
-  \item Choosing $i_0$ with $\alpha_{i_0} = 0$: $v_0(W) \ge \sum_{j=1}^K \alpha_j - \binom{K - 1}{2}$.
-  \item Choosing $i_1$ with $\gamma_{i_1} = 0$: for each $r = 1, \dots, s_P$, $v_{\rho_r}(W) \ge e_r \sum_{j=1}^K \gamma_j - \binom{K - 1}{2}$. Summing over $r = 1, \dots, s_P$ yields
-  \[
-    \sum_{r=1}^{s_P} v_{\rho_r}(W) \ge h \sum_{j=1}^K \gamma_j - s_P \binom{K - 1}{2}.
-  \]
-  \item Choosing $i^*$ with $\alpha_{i^*} + h \gamma_{i^*} = H_h$: in the Leibniz expansion of $W(\widetilde{f}_1, \dots, \widehat{\widetilde{f}_{i^*}}, \dots, \widetilde{f}_K)$, any permutation term having $\deg(\widetilde{f}_j) < m$ vanishes identically, and every nonzero term has degree at most $\sum_{j \neq i^*} \deg(\widetilde{f}_j) - \binom{K - 1}{2}$. Thus
-  \[
-    \deg(W) \le \sum_{j=1}^K (\alpha_j + h \gamma_j) - H_h + (K - 1)(A - 1) - \binom{K - 1}{2}.
-  \]
+  \item Picking $i_0$ with $\alpha_{i_0} = 0$: $v_0(W) \ge \sum_{j=1}^K \alpha_j - \binom{K - 1}{2}$.
+  \item Picking $i_1$ with $\gamma_{i_1} = 0$: $\sum_{r=1}^{s_P} v_{\rho_r}(W) \ge h \sum_{j=1}^K \gamma_j - s_P \binom{K - 1}{2}$.
+  \item Picking $i^*$ with $\alpha_{i^*} + h \gamma_{i^*} = H_h$: $\deg(W) \le \sum_{j=1}^K (\alpha_j + h \gamma_j) - H_h + (K - 1)(A - 1) - \binom{K - 1}{2}$.
 \end{itemize}
-Because $0, \rho_1, \dots, \rho_{s_P}$ are pairwise distinct and $W \not\equiv 0$, we have $v_0(W) + \sum_{r=1}^{s_P} v_{\rho_r}(W) \le \deg(W)$. Canceling $\sum_{j=1}^K (\alpha_j + h \gamma_j)$ and one copy of $-\binom{K - 1}{2}$ yields
-\[
-  H_h \le (K - 1)(A - 1) + s_P \binom{K - 1}{2} \le (K - 1)(A - 1) + h \binom{K - 1}{2}. \qedhere
-\]
+Combining $v_0(W) + \sum_{r=1}^{s_P} v_{\rho_r}(W) \le \deg(W)$ yields $H_h \le (K - 1)(A - 1) + s_P \binom{K - 1}{2} \le (K - 1)(A - 1) + h \binom{K - 1}{2}$.
 \end{proof}
 
 \begin{remark}[Why minimal $\F_q$-linear dependence is essential]
 \label{rem:five-term}
-Over $\F_q[X]$ for any prime $q \ge 5$ (for example $q = 101$), take $P(X) = X + 1$ ($h = 1$), $A = 1$, $K = 5$, and
-\[
-  f_1 = 2, \quad f_2 = 3X, \quad f_3 = X^2, \quad f_4 = -2(X + 1), \quad f_5 = -X(X + 1).
-\]
-All five exponent pairs $(\alpha_j, \gamma_j) \in \{(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)\}$ are distinct, $f_1 + \dots + f_5 = 0$, and none of the $30$ proper nonempty subsums vanishes. Yet $\mathrm{span}_{\F_q}\{f_1, \dots, f_5\} \subseteq \{g \in \F_q[X] : \deg g \le 2\}$ has dimension $3 < 4$ (explicitly $3 f_1 + 2 f_2 + 3 f_4 = 0$), so every four-element subset is $\F_q$-linearly dependent and has identically vanishing Wronskian. Passing to a minimal $\F_q$-linearly dependent subset (here $\{f_1, f_2, f_4\}$ with $K = 3$) restores $W \not\equiv 0$ unconditionally.
+Over $\F_q[X]$ ($q \ge 5$), take $P(X) = X + 1$ ($h = 1$), $A = 1$, $K = 5$, and $f_1 = 2$, $f_2 = 3X$, $f_3 = X^2$, $f_4 = -2(X + 1)$, $f_5 = -X(X + 1)$. All five pairs $(\alpha_j, \gamma_j)$ are distinct, $f_1 + \dots + f_5 = 0$, and none of the $30$ proper nonempty subsums vanishes, yet $\mathrm{span}_{\F_q}\{f_1, \dots, f_5\}$ has dimension $3 < 4$ ($3 f_1 + 2 f_2 + 3 f_4 = 0$), so every four-term Wronskian vanishes identically. Passing to the minimal $\F_q$-linearly dependent subset $\{f_1, f_2, f_4\}$ restores $W \not\equiv 0$.
 \end{remark}
 
 \subsection{Proof of Theorem~\ref{thm:curve-bound} (Two-Character Curves and Trinomials)}
 \label{subsec:proof-1-2}
 
 \begin{proof}[Proof of Theorem~\ref{thm:curve-bound}]
-Since $a \in (\Z/p\Z)^*$, the map $u = x^a$ is a bijection of $H_p$. Setting $r := b a^{-1} \bmod p \in \{1, \dots, p - 1\}$, we have $|Z| = |\{u \in H_p : u^r = P(u)\}|$. Let $S := \lceil (p h^2)^{1/3} \rceil$. If $4S \ge p$ (which includes every $h \ge p/8$), the bound $|Z| \le p \le 4S$ is trivial. Assume henceforth that $4S < p$, and set $X := (p/h)^{1/3}$, so $S \ge (p h^2)^{1/3} = h X$.
+Since $a \in (\Z/p\Z)^*$, setting $u = x^a$ and $r := b a^{-1} \bmod p \in \{1, \dots, p - 1\}$ gives $|Z| = |\{u \in H_p : u^r = P(u)\}|$. Let $S := \lceil (p h^2)^{1/3} \rceil$. If $4S \ge p$ (including every $h \ge p/8$), $|Z| \le p \le 4S$ is trivial. Assume $4S < p$ and set $X := (p/h)^{1/3}$, so $S \ge h X$.
 
 \medskip
 \noindent\textbf{Step 1: Weighted hexagonal norm and Minkowski basis.}
-Define the lattice $L := \{(m, n) \in \Z^2 : m + n r \equiv 0 \pmod p\} \subset \Z^2$ of covolume $\det(L) = p$. For every $v = (m, n) \in L$, the rational function $R_v(X) := X^m P(X)^n$ satisfies $R_v(u) = u^{m + n r} = 1$ for every $u \in Z$. Because $P(0) \neq 0$ and $\deg(P) = h$, the pole orders of $R_v$ at $0$, at the roots of $P$ in $\overline{\F_q}^*$, and at $\infty$ are $\max(0, -m)$, $h \max(0, -n)$, and $\max(0, m + h n)$, respectively. Checking all six sign sectors of $(m, h n)$ (kernel-checked in \texttt{thm1\_hex\_norm\_six\_sectors}) gives the exact pole-degree identity on $\PP^1$:
+Define the lattice $L := \{(m, n) \in \Z^2 : m + n r \equiv 0 \pmod p\}$ of covolume $p$. For $v = (m, n) \in L$, $R_v(X) := X^m P(X)^n$ satisfies $R_v(u) = 1$ for every $u \in Z$. Because $P(0) \neq 0$ and $\deg(P) = h$, checking all six sign sectors of $(m, h n)$ (\texttt{thm1\ub hex\ub norm\ub six\ub sectors}) gives the exact pole-degree identity on $\PP^1$:
 \begin{equation}
 \label{eq:hex-norm}
   \|v\|_h := \max(0, -m) + h \max(0, -n) + \max(0, m + h n) = \max(|m|, |h n|, |m + h n|).
 \end{equation}
-The unit ball $B_h := \{(x, y) \in \R^2 : \max(|x|, |h y|, |x + h y|) \le 1\}$ is the image of the centrally symmetric unit hexagon $B_1$ (vertices $\pm(1, 0), \pm(0, 1), \pm(1, -1)$, area $3$, maximum pairwise determinant $1$) under $(x, y) \mapsto (x, y/h)$, so $\Area(B_h) = 3/h$ and $|\det(w_1, w_2)| \le 1/h$ for all $w_1, w_2 \in B_h$. In $\R^2$, $L$ admits a $\Z$-basis $(v_1, v_2)$ attaining the successive minima $L_1 = \|v_1\|_h \le L_2 = \|v_2\|_h$ (choosing $v_1$ to attain $L_1$ and $v_2 \in L \setminus \Z v_1$ to attain $L_2$ with minimal $|\det(v_1, v_2)|$, which equals $p$ since any proper sub-triangle point would be strictly shorter). Minkowski's Second Theorem and the pairwise determinant bound give
+The unit ball $B_h = \{(x, y) \in \R^2 : \max(|x|, |h y|, |x + h y|) \le 1\}$ has $\Area(B_h) = 3/h$ and $|\det(w_1, w_2)| \le 1/h$ for all $w_1, w_2 \in B_h$. Choosing a $\Z$-basis $(v_1, v_2)$ of $L$ attaining the successive minima $L_1 = \|v_1\|_h \le L_2 = \|v_2\|_h$, Minkowski's Second Theorem and the determinant bound give
 \begin{equation}
 \label{eq:minkowski-L1L2}
   h p \le L_1 L_2 \le \frac{4}{\Area(B_h)} \det(L) = \frac{4}{3} h p.
@@ -442,182 +539,56 @@ The unit ball $B_h := \{(x, y) \in \R^2 : \max(|x|, |h y|, |x + h y|) \le 1\}$ i
 
 \medskip
 \noindent\textbf{Step 2: Case~1 ($p \le 1{,}728 h$ or $L_1 \le 4S$).}
-If $p \le 1{,}728 h$, then $3 L_1^2 \le 3 L_1 L_2 \le 4 h p$ and $p h^2 \le S^3$ imply
-\[
-  27 L_1^6 \le 64 h^3 p^3 = 64 (p h^2)(p^2 h) \le 64 \cdot 1{,}728 (p h^2)^2 = 27 (4S)^6,
-\]
-so $L_1 \le 4S$ (kernel-checked in \texttt{thm2\_curve\_case1\_1728\_threshold}). Whenever $L_1 \le 4S < p$, write $v_1 = (m_1, n_1) \neq (0, 0)$. Since $|m_1| \le L_1 < p$ and $m_1 + n_1 r \equiv 0 \pmod p$, we must have $n_1 \neq 0$. At any root $\rho \in \overline{\F_q}^*$ of $P$, $v_\rho(R_{v_1}) = n_1 v_\rho(P) \neq 0$, so $R_{v_1}$ is a nonconstant rational function of degree $L_1$. Therefore $R_{v_1}(u) = 1$ has at most $L_1 \le 4S$ solutions in $H_p$.
+If $p \le 1{,}728 h$, then $27 L_1^6 \le 64 h^3 p^3 \le 64 \cdot 1{,}728 (p h^2)^2 \le 27 (4S)^6$, so $L_1 \le 4S$ (\texttt{thm2\ub curve\ub case1\ub 1728\ub threshold}). Whenever $L_1 \le 4S < p$, $v_1 = (m_1, n_1) \neq (0, 0)$ satisfies $|m_1| < p$ and $m_1 + n_1 r \equiv 0 \pmod p$, forcing $n_1 \neq 0$. Thus $R_{v_1}$ is nonconstant of degree $L_1$, so $R_{v_1}(u) = 1$ has at most $L_1 \le 4S$ solutions.
 
 \medskip
 \noindent\textbf{Step 3: Case~2 Stepanov auxiliary function ($p > 1{,}728 h$, $4S < p$, $L_1 > 4S$).}
-Now $X = (p/h)^{1/3} > 12$, so
-\[
-  u := \left\lfloor \left(\frac{4 p}{9 h}\right)^{1/3} \right\rfloor = \left\lfloor \left(\frac{4}{9}\right)^{1/3} X \right\rfloor \ge 9.
-\]
-Choose integers
+Now $X > 12$ and $u := \lfloor (4 p / (9 h))^{1/3} \rfloor \ge 9$. Set
 \[
   C := \left\lfloor \sqrt{\frac{u L_1}{L_2}} \right\rfloor, \qquad B := \left\lfloor \frac{u}{C} \right\rfloor, \qquad U := B C \le u, \qquad A := h U, \qquad M := \left\lfloor \frac{732 U}{1000} \right\rfloor.
 \]
-(We verify $C \ge 2$ and $U \ge 3$ in Step~5.) Consider the auxiliary rational function
-\[
-  \Psi(X) := \sum_{b=0}^{B-1} \sum_{c=0}^{C-1} A_{b, c}(X) \, R_{v_1}(X)^b R_{v_2}(X)^c, \qquad A_{b, c}(X) = \sum_{a=0}^{A-1} \lambda_{a, b, c} X^a \in \F_q[X],
-\]
-with $A U$ scalar unknowns $\lambda_{a, b, c} \in \F_q$. Apply Stepanov's derivation~\cite{Stepanov1969} $D := X P(X) \frac{d}{dX}$. For any $v = (m, n) \in L$, $(D R_v)/R_v = m P(X) + n X P'(X)$ is a polynomial of degree at most $h$. By induction on $k \ge 0$,
-\[
-  D^k\big(X^a R_{v_1}^b R_{v_2}^c\big) = Q_{a, b, c}^{(k)}(X) \cdot X^a R_{v_1}^b R_{v_2}^c, \qquad \deg\big(Q_{a, b, c}^{(k)}\big) \le h k.
-\]
-At every $x \in Z$, $R_{v_1}(x) = R_{v_2}(x) = 1$, so $(D^k \Psi)(x) = F_k(x)$ where $F_k \in \F_q[X]$ has degree at most $A - 1 + h k$ and coefficients linear in $(\lambda_{a, b, c})$. Requiring $F_0 \equiv F_1 \equiv \dots \equiv F_{M-1} \equiv 0$ imposes
-\[
-  E = \sum_{k=0}^{M-1} (A + h k) = M A + \frac{h M(M - 1)}{2}
-\]
-homogeneous linear equations in $A U$ unknowns. Since $1000 M \le 732 U$ and $A = h U$, we have
-\[
-  2 M A + h M(M - 1) \le h U^2 \left(\frac{2 \cdot 732}{1000} + \frac{732^2}{1000^2}\right) = \frac{1{,}999{,}824}{1{,}000{,}000} h U^2 < 2 A U
-\]
-for every $U \ge 1, h \ge 1$ (kernel-checked in \texttt{thm4\_stepanov\_M732\_existence}). Hence there exists a nonzero tuple $(\lambda_{a, b, c}) \in \F_q^{A U}$ with $F_0 \equiv \dots \equiv F_{M-1} \equiv 0$.
+Consider $\Psi(X) := \sum_{b=0}^{B-1} \sum_{c=0}^{C-1} A_{b, c}(X) R_{v_1}(X)^b R_{v_2}(X)^c$ ($\deg A_{b, c} \le A - 1$, $A U$ unknowns) and Stepanov's operator~\cite{Stepanov1969} $D := X P(X) \frac{d}{dX}$. Since $(D R_v)/R_v = m P + n X P'$ has degree $\le h$, at every $x \in Z$ we have $(D^k \Psi)(x) = F_k(x)$ for a polynomial $F_k \in \F_q[X]$ of degree $\le A - 1 + h k$ linear in the unknowns. Forcing $F_0 \equiv \dots \equiv F_{M-1} \equiv 0$ imposes $M A + h M(M - 1)/2$ linear equations. By \texttt{thm4\ub stepanov\ub M732\ub existence}, $2 M A + h M(M - 1) < 2 A U$ for all $U, h \ge 1$ with $1000 M \le 732 U$, yielding a nonzero tuple of coefficients.
 
 \medskip
-\noindent\textbf{Step 4: Nonvanishing of $\Psi$ via minimal $\F_q$-linear dependence, Pick's Theorem, and Theorem~\ref{thm:diff-toolkit}(c).}
-Suppose for contradiction that $\Psi \equiv 0$. Let $S_0 := \{(b, c) \in [0, B) \times [0, C) : A_{b, c} \not\equiv 0\} \neq \emptyset$. Then the nonzero rational functions $\{A_{b, c} R_{v_1}^b R_{v_2}^c : (b, c) \in S_0\}$ are $\F_q$-linearly dependent. Choose a \emph{minimal $\F_q$-linearly dependent subset} $S_{\min} \subseteq S_0$ of cardinality $K := |S_{\min}|$. Because each term is nonzero, $2 \le K \le U$, and there exist nonzero scalars $c_j \in \F_q^*$ ($j \in S_{\min}$) with $\sum_{j \in S_{\min}} c_j A_j R_{v_1}^{b_j} R_{v_2}^{c_j} = 0$ such that no proper nonempty subset is $\F_q$-linearly dependent. Setting $\widetilde{A}_j := c_j A_j$ preserves $\widetilde{A}_j \not\equiv 0$ and $\deg(\widetilde{A}_j) \le A - 1$.
-
-Write $(m_j, n_j) := b_j v_1 + c_j v_2 \in L$ for $j \in S_{\min}$; because $(v_1, v_2)$ is a basis of $L$, these $K$ lattice points are pairwise distinct. Multiplying the relation by $X^{-\min_j m_j} P(X)^{-\min_j n_j}$ yields a minimal $\F_q$-linearly dependent set $\{f_j : j \in S_{\min}\} \subset \F_q[X]$ of the form $f_j(X) = \widetilde{A}_j(X) X^{\alpha_j} P(X)^{\gamma_j}$ with $\alpha_j = m_j - \min_i m_i \ge 0$, $\gamma_j = n_j - \min_i n_i \ge 0$, $\min_j \alpha_j = 0$, and $\min_j \gamma_j = 0$. Setting $H_h := \max_{j \in S_{\min}} (\alpha_j + h \gamma_j)$, maximizing over the full box $[0, B) \times [0, C)$ and applying \eqref{eq:hex-norm} to $v_1$ and $v_2$ gives
-\begin{align}
-  H_h
-  &= \max_{j \in S_{\min}}(m_j + h n_j) - \min_{j \in S_{\min}} m_j - h \min_{j \in S_{\min}} n_j \nonumber \\
-  &\le (B - 1) \|v_1\|_h + (C - 1) \|v_2\|_h = (B - 1) L_1 + (C - 1) L_2. \label{eq:Hh-box}
-\end{align}
-Let $D_{\mathrm{box}} := (A - 1) + (B - 1) L_1 + (C - 1) L_2$. Step~5 verifies $D_{\mathrm{box}} < 2p < 2p + 1 \le q$, so $H_h + A - 1 \le D_{\mathrm{box}} < q$. Theorem~\ref{thm:diff-toolkit}(c) therefore applies unconditionally and gives
-\begin{equation}
-\label{eq:Hh-wronskian}
-  H_h \le (K - 1)(A - 1) + h \binom{K - 1}{2}.
-\end{equation}
-We rule out both geometric configurations of the $K$ distinct lattice points $\{(m_j, n_j) : j \in S_{\min}\} \subset L$:
+\noindent\textbf{Step 4: Nonvanishing of $\Psi$ via minimal $\F_q$-linear dependence and Pick's Theorem.}
+If $\Psi \equiv 0$, choose a minimal $\F_q$-linearly dependent subset $S_{\min}$ of nonzero summands ($2 \le K := |S_{\min}| \le U$). Scaling by its relation scalars and clearing denominators produces a minimal $\F_q$-linearly dependent set $f_j = \widetilde{A}_j X^{\alpha_j} P^{\gamma_j} \in \F_q[X]$ with $\min_j \alpha_j = \min_j \gamma_j = 0$ and
+\[
+  H_h := \max_{j \in S_{\min}} (\alpha_j + h \gamma_j) \le (B - 1) L_1 + (C - 1) L_2.
+\]
+Let $D_{\mathrm{box}} := (A - 1) + (B - 1) L_1 + (C - 1) L_2$. Step~5 certifies $D_{\mathrm{box}} < 2p < q$, so Theorem~\ref{thm:diff-toolkit}(c) gives $H_h \le (K - 1)(A - 1) + h \binom{K - 1}{2}$.
 \begin{itemize}
-  \item \emph{Collinear $S_{\min}$ ($K \ge 2$).} All $K$ points lie on a line $v_0 + \Z w$ for a primitive lattice vector $w \in L \setminus \{0\}$, with parameters $t_1 < t_2 < \dots < t_K$ in $\Z$. Then $H_h = (t_K - t_1) \|w\|_h \ge (K - 1)\|w\|_h$. Dividing \eqref{eq:Hh-wronskian} by $K - 1 \ge 1$ yields $2\|w\|_h \le 2(A - 1) + h(K - 2)$. If $w = \pm v_1$, then $K \le B$ and $2 L_1 \le 2(A - 1) + h(B - 2)$ (Case~Ia). Otherwise $w \notin \Z v_1$, so $\|w\|_h \ge L_2$, $K \le U$, and $2 L_2 \le 2(A - 1) + h(U - 2)$ (Case~Ib). Both inequalities are ruled out in Step~5.
-  \item \emph{Non-collinear $S_{\min}$ ($K \ge 3$).} Map $L$ to the rescaled lattice $L^{(h)} := \{(m, h n) : (m, n) \in L\}$ of covolume $h p$. The $K$ shifted points $(\alpha_j, h \gamma_j)$ are distinct non-collinear points of a translate of $L^{(h)}$ lying inside the right triangle $\{(x', y') \in \R^2 : x' \ge 0,\ y' \ge 0,\ x' + y' \le H_h\}$ of area $\frac{1}{2} H_h^2$. By Pick's Theorem applied to the convex hull of these $K$ lattice points in $L^{(h)}$ (with $I$ interior and $B_\partial$ boundary lattice points, $I + B_\partial \ge K$),
-  \[
-    \frac{1}{2} H_h^2 \ge \Area(\conv) = (h p)\left(I + \frac{B_\partial}{2} - 1\right) \ge \frac{h p (K - 2)}{2} \quad \Longrightarrow \quad H_h^2 \ge (K - 2) h p.
-  \]
-  Combining with \eqref{eq:Hh-wronskian} gives $\big((K - 1)(A - 1) + h\binom{K - 1}{2}\big)^2 \ge (K - 2) h p$. For $K \ge 3$, both $(K - 1)/\sqrt{K - 2}$ (whose derivative is $(K - 3)/(2(K - 2)^{3/2}) \ge 0$) and $(K - 1)(K - 2)/(2\sqrt{K - 2}) = \frac{1}{2}(K - 1)\sqrt{K - 2}$ are nondecreasing in $K$, so the left-hand side divided by $K - 2$ is maximized at $K = U$. Since $A - 1 < h U$, we get
-  \[
-    \left(h(U - 1) U + \frac{h(U - 1)(U - 2)}{2}\right)^2 = \frac{h^2 (U - 1)^2 (3U - 2)^2}{4} > (U - 2) h p.
-  \]
-  However, $U \le u \le (4p/(9h))^{1/3}$ gives $9 h U^3 \le 4 p$, and writing $U = k + 3$ ($k \ge 0$), the exact identity
-  \[
-    \big((k + 2)(3k + 7)\big)^2 + \big(12 k^3 + 71 k^2 + 122 k + 47\big) = 9(k + 1)(k + 3)^3
-  \]
-  (kernel-checked in \texttt{thm3\_curve\_case2\_pick\_wronskian\_identity}) forces $h^2 (U - 1)^2 (3U - 2)^2 < 4(U - 2) h p$, a contradiction.
+  \item \emph{Collinear $S_{\min}$ ($K \ge 2$):} All $K$ lattice points lie on $v_0 + \Z w$ ($w \in L \setminus \{0\}$ primitive), so $H_h \ge (K - 1)\|w\|_h$ and $2\|w\|_h \le 2(A - 1) + h(K - 2)$. Either $w = \pm v_1$ ($2 L_1 \le 2(A - 1) + h(B - 2)$, Case~Ia) or $w \notin \Z v_1$ ($2 L_2 \le 2(A - 1) + h(U - 2)$, Case~Ib); Step~5 refutes both.
+  \item \emph{Non-collinear $S_{\min}$ ($K \ge 3$):} In $L^{(h)} := \{(m, h n) : (m, n) \in L\}$ (covolume $h p$), Pick's Theorem on the convex hull inside $\{(x', y') : x', y' \ge 0,\, x' + y' \le H_h\}$ gives $\frac{1}{2} H_h^2 \ge (h p)(I + B_\partial/2 - 1) \ge \frac{1}{2} h p (K - 2)$. Dividing by $K - 2$ and maximizing at $K = U$ (since $(K - 1)/\sqrt{K - 2}$ and $(K - 1)\sqrt{K - 2}$ are nondecreasing for $K \ge 3$) gives $h^2 (U - 1)^2 (3 U - 2)^2 > 4(U - 2) h p$, contradicting $9 h U^3 \le 4 p$ via \texttt{thm3\ub curve\ub case2\ub pick\ub wronskian\ub identity}.
 \end{itemize}
 Hence $\Psi \not\equiv 0$.
 
 \medskip
 \noindent\textbf{Step 5: Multiplicity count and zero-float certification for all $u \ge 9$.}
-Clearing denominators of $\Psi$ over the full box $[0, B) \times [0, C)$ produces a nonzero polynomial $\widetilde{\Psi} \in \F_q[X]$ of degree at most $D_{\mathrm{box}} = (A - 1) + (B - 1) L_1 + (C - 1) L_2$. At every $x \in Z$, we have $x P(x) = x^{r + 1} \neq 0$, and $M < D_{\mathrm{box}} < 2p < q$ guarantees $k! \not\equiv 0 \pmod q$ for all $0 \le k < M$. Because $(D^k \Psi)(x) = F_k(x) = 0$ for all $0 \le k < M$, it follows by induction on $k$ that $(X - x)^M \mid \widetilde{\Psi}(X)$ for every $x \in Z$. Thus
-\[
-  |Z| \le \frac{\deg(\widetilde{\Psi})}{M} \le \frac{D_{\mathrm{box}}}{M}.
-\]
-It remains to verify $D_{\mathrm{box}} \le 4 M h X$ (which gives $|Z| \le 4 h X \le 4 S$), the failure of Cases~Ia and~Ib, and $D_{\mathrm{box}} < 2p$ for every $u \ge 9$.
-
-Set $t := L_1 / (h X)$. From $L_1 > 4S \ge 4 h X$ and \eqref{eq:minkowski-L1L2} ($X^3 \le L_1 L_2 / h^2 \le \frac{4}{3} X^3$ and $L_1 \le L_2$), we obtain $4 < t \le \sqrt{4X/3}$ and $X/t \le L_2/(h X) \le 4X/(3t)$. Consequently,
-\[
-  \frac{3 u}{4 X} t^2 \le \frac{u L_1}{L_2} \le \frac{u}{X} t^2.
-\]
-Since $C^2 \le u L_1 / L_2 < (C + 1)^2$, we obtain $C_{\min} := \lfloor \sqrt{12 u / X} \rfloor \le C \le \lfloor \sqrt{u} \rfloor$ and
-\[
-  t \in [t_{\mathrm{lo}}, t_{\mathrm{hi}}], \qquad t_{\mathrm{lo}} := \max\left(4,\, C\sqrt{\frac{X}{u}}\right), \qquad t_{\mathrm{hi}} := \min\left(\sqrt{\frac{4 X}{3}},\, (C + 1)\sqrt{\frac{4 X}{3 u}}\right),
-\]
-while $(9/4) u^3 \le X^3 < (9/4)(u + 1)^3$. Note that
-\[
-  \frac{D_{\mathrm{box}}}{M h X} < \frac{U/X + (B - 1) t + (C - 1) \cdot 4X/(3t)}{M}.
-\]
-For fixed $(u, C)$, the function $t \mapsto (B - 1) t + \frac{4(C - 1) X}{3 t}$ is convex on $(0, \infty)$, so its maximum over any containing rational bracket $[a_{\mathrm{lo}}, b_{\mathrm{hi}}] \supseteq [t_{\mathrm{lo}}, t_{\mathrm{hi}}]$ is attained at an endpoint $a_{\mathrm{lo}}$ or $b_{\mathrm{hi}}$.
+Clearing denominators gives a nonzero $\widetilde{\Psi} \in \F_q[X]$ of degree $\le D_{\mathrm{box}}$. Because $x P(x) \neq 0$ on $Z$ and $M < 2p < q$, $(X - x)^M \mid \widetilde{\Psi}$ for every $x \in Z$, giving $|Z| \le D_{\mathrm{box}}/M$. Setting $t := L_1/(h X) \in [t_{\mathrm{lo}}, t_{\mathrm{hi}}]$ with $t_{\mathrm{lo}} = \max(4, C\sqrt{X/u})$ and $t_{\mathrm{hi}} = \min(\sqrt{4X/3}, (C + 1)\sqrt{4X/(3u)})$, convexity of $t \mapsto (B - 1)t + \frac{4(C - 1)X}{3t}$ reduces the bound $D_{\mathrm{box}} \le 4 M h X$, Cases~Ia/Ib, and $D_{\mathrm{box}} < 2p$ to endpoint checks:
 \begin{itemize}
-  \item \emph{Finite range $9 \le u \le 399$.} Replacing $X$ by certified rational brackets $X_{\mathrm{dn}} \le X \le X_{\mathrm{up}}$ (at denominator $100$) and $[t_{\mathrm{lo}}, t_{\mathrm{hi}}]$ by enclosing rational brackets $[a_{\mathrm{lo}}, b_{\mathrm{hi}}]$, every feasible integer pair $(u, C)$ across all $391$ values of $u$ is checked by pure integer arithmetic in Lean~4 (\texttt{cert10a..d\ub thm12\ub u9\ub to\ub u399}): $C_{\min} \ge 2$, endpoint ratios $\le 4$ (worst exact ratio $3.5675$ at $u = 322, C = 17$), Case~Ia $2U + B - 2 \le 2 a_{\mathrm{lo}} X_{\mathrm{dn}}$ (contradicting $2(hU - 1) + h(B - 2) \ge 2 L_1$), Case~Ib $3U - 2 \le 2 X_{\mathrm{dn}}^2 / b_{\mathrm{hi}}$ (contradicting $2(hU - 1) + h(U - 2) \ge 2 L_2$), and $2 M < X_{\mathrm{dn}}^2$ (giving $D_{\mathrm{box}} / p \le 4 M / X_{\mathrm{dn}}^2 < 2$).
-  \item \emph{Universal tail $u \ge 400$.} All ten rational inequalities below are certified in \texttt{thm5\ub curve\ub tail\ub u400\ub exact\ub cert}. First, $131/100 < (9/4)^{1/3} \le X/u < (9/4)^{1/3}(401/400) < 1314/1000$, and $12 u / X > 9$ for all $u \ge 65$, so $C \ge 3$ and $c_* := \sqrt{u L_1 / L_2} < C + 1$ gives $r := C / c_* \in [3/4, 1]$. Thus $B L_1 + C L_2 \le (r^{-1} + r)\sqrt{u L_1 L_2} \le \frac{25}{12}\sqrt{\frac{4}{3} u h p}$, and since $\sqrt{4 \cdot 1314 / 3000} < 1324/1000$,
-  \[
-    \frac{D_{\mathrm{box}}}{h X} < \frac{u}{X} + \frac{25}{12} \cdot \frac{1324}{1000} u < \left(\frac{100}{131 \cdot 400} + \frac{25 \cdot 1324}{12{,}000}\right) u < \frac{2761}{1000} u.
-  \]
-  Meanwhile, $U = B C \ge u - C + 1 \ge u - \sqrt{u} + 1 > \frac{19}{20} u$ (since $\sqrt{u} \ge 20$), so $U \ge 381$ and $M = \lfloor 732 U / 1000 \rfloor > (\frac{732}{1000} - \frac{1}{381})\frac{19}{20} u > \frac{692}{1000} u$. Hence $D_{\mathrm{box}}/(M h X) < 2761/692 \approx 3.9899 < 4$. Finally, Case~Ia fails because $2U + B - 2 < \frac{7}{3} u < 8 \cdot \frac{131}{100} u < 2 L_1 / h$; Case~Ib fails because $3U - 2 < 3u < 2 \cdot \frac{131}{100} \cdot 20 u < 2 X^{3/2} \le 2 L_2 / h$; and $D_{\mathrm{box}} / p < 4 M / X^2 < 4 u / ((131/100)^2 u^2) \le 4/(1.7161 \cdot 400) < 2$. \qedhere
+  \item \emph{Finite range $9 \le u \le 399$:} Pure integer rational-bracket verification across all $391$ values of $u$ is kernel-checked in \texttt{cert10a..d\ub thm12\ub u9\ub to\ub u399} (worst exact ratio $3.5675$ at $u = 322, C = 17$).
+  \item \emph{Universal tail $u \ge 400$:} Ten exact integer inequalities in \texttt{thm5\ub curve\ub tail\ub u400\ub exact\ub cert} yield $D_{\mathrm{box}}/(M h X) < 2761/692 \approx 3.9899 < 4$, refute Cases~Ia and~Ib, and confirm $D_{\mathrm{box}} < 2p$. \qedhere
 \end{itemize}
 \end{proof}
-
-\begin{remark}[Rational two-character curves]
-Replacing $P$ by a coprime rational function $P/Q$ with $P(0) Q(0) \neq 0$ and $s := \deg(P) + \deg(Q)$ replaces the derivation $D$ by $X P(X) Q(X) \frac{d}{dX}$ and the right triangle in Step~4 by a trapezoid of area at most $H^2/(2s)$, preserving the same $O((p s^2)^{1/3})$ exponent.
-\end{remark}
 
 \subsection{Proof of Theorem~\ref{thm:tnomial} (Minkowski Simplex-Difference Bound)}
 \label{subsec:proof-1-3}
 
 \begin{proof}[Proof of Theorem~\ref{thm:tnomial}]
-(a) Dividing $f(X)$ by $X^{a_1}$ modulo $X^p - 1$, set $d := t - 1 \ge 2$ and $b_j := (a_{j+1} - a_1) \bmod p \in \{1, \dots, p - 1\}$ ($1 \le j \le d$), which are pairwise distinct and nonzero modulo $p$. Consider the lattice
-\[
-  \Lambda := \{(k b_1, \dots, k b_d) + p w : k \in \Z,\ w \in \Z^d\} \subset \Z^d.
-\]
-Since $p$ is prime and $b_1 \not\equiv 0 \pmod p$, $\Lambda / p\Z^d$ has order $p$, so $[\Z^d : \Lambda] = p^{d - 1}$ and $\det(\Lambda) = p^{d - 1} = p^{t - 2}$. For $R > 0$, define the centrally symmetric convex body
-\[
-  K_R := \left\{y \in \R^d : \max(0, y_1, \dots, y_d) - \min(0, y_1, \dots, y_d) \le R\right\}.
-\]
-We claim $\Vol(K_R) = (d + 1) R^d = t R^{t - 1}$. By scaling it suffices to check $R = 1$. Partition $K_1$ (up to measure-zero hyperplanes) into $d + 1$ pieces $P_0, P_1, \dots, P_d$ according to which coordinate of $(0, y_1, \dots, y_d)$ attains the minimum:
-\begin{itemize}
-  \item On $P_0$ (minimum at $0$), $0 \le y_j \le 1$ for all $j$, which is the unit cube $[0, 1]^d$ of volume $1$.
-  \item On $P_i$ ($1 \le i \le d$, minimum at $y_i$), we have $-1 \le y_i \le 0$ and $0 \le y_j - y_i \le 1$ for all $j \neq i$. The unimodular change of variables $z_i = -y_i$, $z_j = y_j - y_i$ ($j \neq i$) maps $P_i$ bijectively onto $[0, 1]^d$, so $\Vol(P_i) = 1$.
-\end{itemize}
-Thus $\Vol(K_1) = d + 1 = t$ and $\Vol(K_R) = t R^{t - 1}$.
+(a) Set $d := t - 1 \ge 2$ and $b_j := (a_{j+1} - a_1) \bmod p \in \{1, \dots, p - 1\}$ ($1 \le j \le d$). The lattice $\Lambda := \{(k b_1, \dots, k b_d) + p w : k \in \Z,\, w \in \Z^d\} \subset \Z^d$ has $\det(\Lambda) = p^{d - 1} = p^{t - 2}$. Partitioning $K_1 := \{y \in \R^d : \max(0, y_1, \dots, y_d) - \min(0, y_1, \dots, y_d) \le 1\}$ according to which coordinate of $(0, y_1, \dots, y_d)$ attains the minimum decomposes $K_1$ into $d + 1$ unimodular copies of $[0, 1]^d$, so $\Vol(K_R) = t R^{t - 1}$. Setting $R := 2 (p^{t - 2}/t)^{1/(t - 1)}$ (assuming $R < p$), Minkowski's Convex Body Theorem produces a nonzero $e = (e_1, \dots, e_d) \in \Lambda \cap K_R$ with $e \notin p \Z^d$, hence $e_j \equiv k b_j \pmod p$ ($p \nmid k$). Under $u = x^{k^{-1} \bmod p}$, $f(x) = 0$ becomes $\sum_{j=0}^d c_{j+1} u^{e_j - \min(0, e)} = 0$ ($e_0 := 0$), a nonzero polynomial of degree $\le \lfloor R \rfloor$.
 
-Set $R := 2 (p^{t - 2} / t)^{1/(t - 1)}$. If $R \ge p$, then $|Z(f) \cap H_p| \le p \le \lfloor R \rfloor$ is trivial. Assume $R < p$. Then for every $\varepsilon > 0$,
-\[
-  \Vol(K_{R + \varepsilon}) = t (R + \varepsilon)^{t - 1} > t R^{t - 1} = 2^{t - 1} p^{t - 2} = 2^d \det(\Lambda).
-\]
-By Minkowski's Convex Body Theorem and discreteness of $\Lambda$, there exists a nonzero vector $e = (e_1, \dots, e_d) \in \Lambda \cap K_R$. Because $\max_j |e_j| \le \max(0, e) - \min(0, e) \le R < p$, we have $e \notin p \Z^d$, so $e_j \equiv k b_j \pmod p$ for some $k \in (\Z/p\Z)^*$. Since $0, b_1, \dots, b_d$ are pairwise distinct modulo $p$ and $p \nmid k$, the integers $e_0 := 0, e_1, \dots, e_d$ are pairwise distinct. Under the bijection $u = x^{k^{-1} \bmod p}$ of $H_p$, $f(x) = 0$ is equivalent to
-\[
-  g(u) := \sum_{j=0}^d c_{j+1} u^{e_j - \min(0, e)} = 0.
-\]
-Here $g \in \F_q[u]$ is a nonzero polynomial (its $t$ exponents are pairwise distinct and every $c_{j+1} \neq 0$) of degree $\max(0, e) - \min(0, e) \le \lfloor R \rfloor$. Hence $|Z(f) \cap H_p| \le \lfloor R \rfloor$.
-
-(b) Let $S_i := \{x \in H_p : f_i(x) = w(x)\}$ ($1 \le i \le L$), so $|S_i| \ge A$, and let $B$ be a uniform upper bound on $|S_i \cap S_j|$ for all $i \neq j$. Since $k < p$, each difference $f_i - f_j$ is nonzero modulo $X^p - 1$. Setting $U_m := |\bigcup_{i=1}^m S_i|$ ($0 \le m \le L$), we have $U_0 = 0$, $U_L \le p$, and for each $0 \le i < L$,
-\[
-  U_{i+1} = U_i + |S_{i+1}| - \left|S_{i+1} \cap \bigcup_{r=1}^i S_r\right| \ge U_i + A - i B.
-\]
-Summing over $i = 0, \dots, L - 1$ (kernel-checked in \texttt{thm8\ub sparse\ub rs\ub inclusion\ub exclusion}) yields
-\[
-  2 L A \le 2 p + L(L - 1) B \qquad \Longleftrightarrow \qquad \frac{A}{p} \le \frac{1}{L} + \frac{L - 1}{2 p} B.
-\]
-Substituting $B = 4 \lceil p^{1/3} \rceil$ from Theorem~\ref{thm:curve-bound} for trinomial differences, or $B = \lfloor 2 t^{-1/(t-1)} p^{1 - 1/(t-1)} \rfloor$ from part~(a) for $t$-sparse differences, completes the proof.
+(b) Letting $S_i := \{x \in H_p : f_i(x) = w(x)\}$ and $U_m := |\bigcup_{i=1}^m S_i|$ with uniform pairwise cap $B$, we have $U_{i+1} \ge U_i + A - i B$. Summing over $0 \le i < L$ (\texttt{thm8\ub sparse\ub rs\ub inclusion\ub exclusion}) gives $2 L A \le 2 p + L(L - 1) B$; substituting $B$ from Theorem~\ref{thm:curve-bound} or part~(a) completes the proof.
 \end{proof}
 
 \section{Proof of the Non-Asymptotic Subgroup Energy Bound}
 \label{sec:hbk}
 
 \begin{proof}[Proof of Theorem~\ref{thm:hbk}]
-Because $N \ge 3$ is odd, $-1 \notin H$, so $0 \notin H + H$. Partition $\F_q^*$ into $d := (q - 1)/N$ multiplicative cosets $c_1 H, \dots, c_d H$. Because $N$ is odd and $q \ge N^{3/2}$ is prime, $q$ cannot equal $N^{3/2}$ (if $N = m^2$, then $N^{3/2} = m^3$ is composite), so $q - 1 \ge N^{3/2}$ and therefore $d \ge \lceil \sqrt{N} \rceil$.
-
-For each coset $c_i H$, let $N_i := r_{H + H}(c_i) = |\{y \in H : 1 + y \in c_i H\}|$ (by multiplicative invariance, $r_{H + H}(z) = N_i$ for all $z \in c_i H$). Sort the cosets so that $N_1 \ge N_2 \ge \dots \ge N_d \ge 0$. Then
-\[
-  \sum_{i=1}^d N_i = N, \qquad E_+(H) = N \sum_{i=1}^d N_i^2.
-\]
+Since $N \ge 3$ is odd, $-1 \notin H$, so $0 \notin H + H$. Partition $\F_q^*$ into $d := (q - 1)/N$ cosets $c_1 H, \dots, c_d H$; because $q$ is prime and $N$ is odd, $q \neq N^{3/2}$, so $q - 1 \ge N^{3/2}$ and $d \ge \lceil \sqrt{N} \rceil$. Sort the cosets so that $N_i := r_{H + H}(c_i)$ satisfies $N_1 \ge \dots \ge N_d \ge 0$, giving $\sum_{i=1}^d N_i = N$ and $E_+(H) = N \sum_{i=1}^d N_i^2$.
 
 \medskip
 \noindent\textbf{Step 1: Multi-coset Stepanov polynomial.}
-Fix $K \in \{1, \dots, d\}$ and let $\gamma_i := c_i^{-N} \in \F_q^*$ ($1 \le i \le K$), which are pairwise distinct because the cosets $c_i H$ are distinct. For each $i$, the map $y = x / c_i$ maps $\{x \in H : c_i - x \in H\}$ bijectively onto $T_i := \{y \in \F_q \setminus \{0, 1\} : y^N = (1 - y)^N = \gamma_i\}$, and the sets $T_1, \dots, T_K$ are pairwise disjoint of sizes $|T_i| = N_i$.
-
-For positive integers $A, B, C, M$ satisfying $A B \le N$, $(B - 1) N + (A - 1) < q$, $M \le q$, and
-\begin{equation}
-\label{eq:hbk-exist}
-  A B C > K \left(M A + \frac{M(M - 1)}{2}\right),
-\end{equation}
-consider the auxiliary polynomial
-\[
-  \Psi(Y) := \sum_{a=0}^{A-1} \sum_{b=0}^{B-1} \sum_{c=0}^{C-1} \lambda_{a, b, c} \, Y^{a + b N} (1 - Y)^{c N} \in \F_q[Y].
-\]
-Apply the derivation $D := Y(1 - Y) \frac{d}{dY}$. Because $D(Y^N) = N(1 - Y) Y^N$ and $D((1 - Y)^N) = -N Y (1 - Y)^N$, induction on $m \ge 0$ shows that on each $T_i$ (where $y^N = (1 - y)^N = \gamma_i$), $(D^m \Psi)(y) = F_{i, m}(y)$ for a polynomial $F_{i, m} \in \F_q[Y]$ of degree at most $A - 1 + m$ whose coefficients are linear in $(\lambda_{a, b, c})$. Forcing $F_{i, m} \equiv 0$ for all $1 \le i \le K$ and $0 \le m < M$ imposes $K \sum_{m=0}^{M-1} (A + m) = K(M A + M(M - 1)/2)$ homogeneous linear equations in $A B C$ unknowns. By \eqref{eq:hbk-exist}, there exists a nonzero tuple $(\lambda_{a, b, c})$.
-
-To prove $\Psi \not\equiv 0$, let $c_0$ be the smallest index $c \in [0, C)$ such that not all $\lambda_{a, b, c_0}$ vanish. Then $\Psi(Y) = (1 - Y)^{c_0 N} \big(F(Y) + (1 - Y)^N G(Y)\big)$, where
-\[
-  F(Y) := \sum_{a=0}^{A-1} \sum_{b=0}^{B-1} \lambda_{a, b, c_0} Y^{a + b N}.
-\]
-Because $A \le A B \le N$, the exponents $a + b N$ are pairwise distinct, and the maximum exponent is $(B - 1)N + (A - 1) < q$. Since $F \not\equiv 0$ has at most $A B$ nonzero terms, Theorem~\ref{thm:diff-toolkit}(a) at $\beta = 1$ gives $\ord_1(F) \le A B - 1 < N$, so $(1 - Y)^N \nmid F(Y)$ and hence $\Psi \not\equiv 0$.
-
-On $\bigsqcup_{i=1}^K T_i$, every point $y$ satisfies $y(1 - y) \neq 0$, and $M \le q$ ensures $(D^m \Psi)(y) = 0$ ($0 \le m < M$) implies $(Y - y)^M \mid \Psi(Y)$. Comparing root count with degree yields
+For $1 \le K \le d$, the elements $\gamma_i := c_i^{-N} \in \F_q^*$ are pairwise distinct, and $y = x/c_i$ bijects $\{x \in H : c_i - x \in H\}$ onto $T_i := \{y \in \F_q \setminus \{0, 1\} : y^N = (1 - y)^N = \gamma_i\}$ ($|T_i| = N_i$, pairwise disjoint). For positive integers $A, B, C, M$ with $A B \le N$, $(B - 1)N + (A - 1) < q$, $M \le q$, and $A B C > K(M A + M(M - 1)/2)$, the auxiliary polynomial $\Psi(Y) = \sum_{a, b, c} \lambda_{a, b, c} Y^{a + b N}(1 - Y)^{c N}$ under $D := Y(1 - Y) \frac{d}{dY}$ admits a nonzero choice of $(\lambda_{a, b, c})$ making $(D^m \Psi)(y) = 0$ on $\bigsqcup_{i=1}^K T_i$ for all $0 \le m < M$. Factoring out the minimal $(1 - Y)^{c_0 N}$ leaves an $(A B)$-nomial of degree $< q$, which by Theorem~\ref{thm:diff-toolkit}(a) at $\beta = 1$ has $\ord_1 \le A B - 1 < N$, so $\Psi \not\equiv 0$. Comparing root multiplicity $M$ with degree yields
 \begin{equation}
 \label{eq:hbk-step}
   \sum_{i=1}^K N_i \le \left\lfloor \frac{(A - 1) + (B + C - 2) N}{M} \right\rfloor.
@@ -625,153 +596,154 @@ On $\bigsqcup_{i=1}^K T_i$, every point $y$ satisfies $y(1 - y) \neq 0$, and $M 
 
 \medskip
 \noindent\textbf{Step 2: Exact $M = 2A$ choice and Karamata-Cauchy-Schwarz majorization.}
-Choosing $M = 2A$ yields $M A + M(M - 1)/2 = A(4A - 1)$ (kernel-checked in \texttt{thm6\ub hbk\ub stepanov\ub M2A\ub and\ub tail\ub 256}), so $C := \lfloor K(4A - 1)/B \rfloor + 1$ satisfies \eqref{eq:hbk-exist} identically.
-
-Suppose we have a nondecreasing concave upper bound $f \colon [0, K_0] \to [0, N]$ with $f(0) = 0$, $f(K_0) = N$, and $\sum_{i=1}^K N_i \le f(K)$ for all integers $1 \le K \le \lfloor K_0 \rfloor$ (with $K_0 \le d$). Writing $m := \lfloor K_0 \rfloor$, define the concave-envelope increments $\Delta_i := f(i) - f(i - 1)$ for $1 \le i \le m$, and (if $K_0 > m$) $\Delta_{m+1} := f(K_0) - f(m)$. By concavity of $f$, $\Delta_1 \ge \Delta_2 \ge \dots \ge \Delta_m \ge \Delta_{m+1} \ge 0$ (since for $K_0 > m$, $(f(K_0) - f(m))/(K_0 - m) \le f(m) - f(m - 1)$ and $K_0 - m < 1$), and $(\Delta_1, \dots, \Delta_{m+1}, 0, \dots)$ weakly majorizes $(N_1, \dots, N_d)$ with equal total sum $N$. By Karamata's inequality for the convex function $x \mapsto x^2$,
-\[
-  \sum_{i=1}^d N_i^2 \le \sum_{i=1}^m \big(f(i) - f(i - 1)\big)^2 + \big(f(K_0) - f(m)\big)^2.
-\]
-If $f$ is piecewise linear on an upper concave hull with vertices $(x_0, y_0), \dots, (x_r, y_r)$ ($x_0 = 0, y_0 = 0, y_r = N$), the right-hand side equals $\sum_{j=0}^{r-1} (y_{j+1} - y_j)^2 / (x_{j+1} - x_j)$. If $f(x) = C_s N^{2/3} x^{2/3}$ with $K_0 = (N^{1/3}/C_s)^{3/2}$, then Cauchy-Schwarz on each unit interval $[i - 1, i]$ and on the final interval $[m, K_0]$ (of length $K_0 - m \le 1$) gives
-\[
-  \sum_{i=1}^d N_i^2 \le \int_0^{K_0} f'(x)^2 \, dx = \frac{4}{9} C_s^2 N^{4/3} \int_0^{K_0} x^{-2/3} \, dx = \frac{4}{3} C_s^{3/2} N^{3/2}.
-\]
-With $C_s = (27/2)^{1/3}$ (the asymptotic constant from $B \sim (2 K N)^{1/3}$), $\frac{4}{3} C_s^{3/2} = 2\sqrt{6} \approx 4.8990$. With $C_s = 27/10$, we have $(\frac{4}{3} C_s^{3/2})^2 = \frac{16 \cdot 27^3}{9 \cdot 10^3} = \frac{34{,}992}{1{,}000} < 36$ (kernel-checked in \texttt{thm6\ub hbk\ub stepanov\ub M2A\ub and\ub tail\ub 256}), giving $E_+(H) < 6 N^{5/2}$.
+Taking $M = 2A$ gives $M A + M(M - 1)/2 = A(4A - 1)$ (\texttt{thm6\ub hbk\ub stepanov\ub M2A\ub and\ub tail\ub 256}), so $C := \lfloor K(4A - 1)/B \rfloor + 1$ guarantees existence. For any nondecreasing concave envelope $f \colon [0, K_0] \to [0, N]$ with $f(0) = 0, f(K_0) = N$, and $\sum_{i=1}^K N_i \le f(K)$, Karamata's inequality for $x \mapsto x^2$ gives $\sum_{i=1}^d N_i^2 \le \sum_{j=0}^{r-1} (y_{j+1} - y_j)^2/(x_{j+1} - x_j)$ on a piecewise-linear concave hull, and $\sum_{i=1}^d N_i^2 \le \int_0^{K_0} f'(x)^2 \, dx = \frac{4}{3} C_s^{3/2} N^{3/2}$ when $f(x) = C_s N^{2/3} x^{2/3}$ ($K_0 = (N^{1/3}/C_s)^{3/2}$). With $C_s = (27/2)^{1/3}$ this gives $2\sqrt{6} \approx 4.8990$; with $C_s = 27/10$, $(\frac{4}{3} C_s^{3/2})^2 = 34{,}992/1{,}000 < 36$ (\texttt{thm6}), giving $E_+(H) < 6 N^{5/2}$.
 
 \medskip
 \noindent\textbf{Step 3: Complete all-$N$ closure.}
 \begin{itemize}
-  \item \emph{$3 \le N \le 36$.} Trivially $E_+(H) \le N^3 \le 6 N^{5/2}$ since $N^6 \le 36 N^5$ (\texttt{thm6}).
-  \item \emph{All $110$ odd $N \in [37, 255]$.} Set $q_0 := \lceil N^{3/2} \rceil \le q$. Because \eqref{eq:hbk-step} is monotone nonincreasing in $q$ (larger $q$ only relaxes $(B - 1)N + (A - 1) < q$ and $M \le q$), evaluating \eqref{eq:hbk-step} at $q_0$ with $M = 2A$ and taking the upper concave hull gives a valid bound for every prime $q \ge N^{3/2}$ with $N \mid q - 1$. In \texttt{cert11\ub thm14\ub hbk\ub odd\ub N37\ub to\ub N255}, Lean~4 kernel-checks every odd $N \in [37, 255]$: the hull reaches $y \ge N$ at $K_{\mathrm{last}} \le \lceil \sqrt{N} \rceil \le d$, and $E_+(H)^2 \le 36 N^5$ holds identically (worst ratio $\sqrt{E_+^2/N^5} \approx 3.8311 < 6$ at $N = 197$).
-  \item \emph{Universal tail $N \ge 256$.} Take $C_s = 27/10$, so $K_0 = (10/27)^{3/2}\sqrt{N}$. All rational inequalities below are certified in \texttt{thm6\ub hbk\ub stepanov\ub M2A\ub and\ub tail\ub 256}: $(10/27)^3 < 1/19$ and $1/\sqrt{19} < 23/100$, so for $\sqrt{N} \ge 16$, every $1 \le K \le \lceil K_0 \rceil$ satisfies $K \le (\frac{23}{100} + \frac{1}{16})\sqrt{N} < \frac{1}{2}\sqrt{N} < d$. Set $B := \lfloor (2 K N)^{1/3} \rfloor$, $A := \lfloor N/B \rfloor$, $M := 2A$, $C := \lfloor K(4A - 1)/B \rfloor + 1$, and $Y := (K N)^{1/3} \ge 256^{1/3} > 6$. Then $2 K N < N^{3/2}$ implies $B < \sqrt{N}$, so $B N < N^{3/2} \le q$ and $M \le 2 N/8 < q$. Also $2 K N \ge 512 = 8^3$ gives $B \ge 8$, hence $B > \frac{8}{9} \cdot 2^{1/3} Y$ and $A > (1 - B/N)(N/B) > \frac{15}{16} (N/B)$. Substituting $C - 2 \le 4 K A / B - 1$ into \eqref{eq:hbk-step} and using $1259/1000 < 2^{1/3} < 1260/1000$ yields
-  \begin{align*}
-    \sum_{i=1}^K N_i
-    &< \frac{1}{2} + \frac{(B - 1) N}{2 A} + \frac{2 K N}{B} < \frac{1}{2} + \frac{8}{15} B^2 + \frac{2 Y^3}{B} \\
-    &< \left(\frac{1}{72} + \frac{8}{15} \left(\frac{1260}{1000}\right)^2 + \frac{9}{4} \cdot \frac{1000}{1259}\right) Y^2 = \frac{750{,}038{,}983}{283{,}275{,}000} Y^2 < \frac{27}{10} Y^2.
-  \end{align*}
-  Step~2 therefore gives $E_+(H) < 6 N^{5/2}$ for all $N \ge 256$.
+  \item \emph{$3 \le N \le 36$:} $E_+(H) \le N^3 \le 6 N^{5/2}$ (\texttt{thm6}).
+  \item \emph{All $110$ odd $N \in [37, 255]$:} Evaluating \eqref{eq:hbk-step} at $q_0 := \lceil N^{3/2} \rceil \le q$ with $M = 2A$ and computing the upper concave hull is kernel-checked for every odd $N \in [37, 255]$ in \texttt{cert11\ub thm14\ub hbk\ub odd\ub N37\ub to\ub N255} (including head check $y \ge N$ and $K_{\mathrm{last}} \le \lceil \sqrt{N} \rceil \le d$; worst ratio $3.8311 < 6$ at $N = 197$).
+  \item \emph{Universal tail $N \ge 256$:} Taking $C_s = 27/10$, $B = \lfloor (2 K N)^{1/3} \rfloor$, $A = \lfloor N/B \rfloor$, $M = 2A$, and $Y = (K N)^{1/3} > 6$, the exact rational inequalities in \texttt{thm6} certify $K \le \lceil K_0 \rceil < \frac{1}{2}\sqrt{N} < d$, $B N < N^{3/2} \le q$, $M < q$, and $\sum_{i=1}^K N_i < \frac{750{,}038{,}983}{283{,}275{,}000} Y^2 < \frac{27}{10} Y^2$, giving $E_+(H) < 6 N^{5/2}$ for all $N \ge 256$.
 \end{itemize}
-
-Finally, Cauchy-Schwarz gives $|H + H| \ge N^4 / E_+(H) \ge N^{3/2}/6$. For the exponential sum, set $S(a) := \sum_{x \in H} e^{2\pi i a x / q}$. Since $|S(a)|$ is constant on each multiplicative coset $a H$ ($a \in \F_q^*$), Parseval's identity gives
-\[
-  N |S(a)|^4 = \sum_{b \in a H} |S(b)|^4 \le \sum_{b \in \F_q} |S(b)|^4 = q E_+(H) \le 6 q N^{5/2},
-\]
-whence $|S(a)| \le 6^{1/4} q^{1/4} N^{3/8}$.
+Cauchy-Schwarz yields $|H + H| \ge N^4 / E_+(H) \ge N^{3/2}/6$, and Parseval over multiplicative cosets gives $N |S(a)|^4 \le q E_+(H) \le 6 q N^{5/2}$, whence $|S(a)| \le 6^{1/4} q^{1/4} N^{3/8}$.
 \end{proof}
 
-\section{Structural Barriers and Exact Split-Prime Census}
+\section{Structural Barriers, Dihedral Codimension-Halving, Phase Diagram, and No-Go Walls}
 \label{sec:barriers}
 
-\subsection{Proof of Theorem~\ref{thm:barriers}(a) and (b)}
+\subsection{Composite Subgroups and the \texorpdfstring{$\PGL_2$}{PGL2}-Inverted Subfield Dichotomy}
 \label{subsec:proof-barriers-ab}
 
 \begin{proof}[Proof of Theorem~\ref{thm:barriers}(a) and (b)]
-(a) Let $D \ge 5$ be odd and $q > (3D)^2$ be prime with $N := 3D \mid q - 1$. Since $N$ is odd and $q > N^2 > N^{3/2}$, $H_N \subset \F_q^*$ satisfies Theorem~\ref{thm:hbk} (as well as Shkredov's $O(N^{32/13} \log^{O(1)} N)$ bound~\cite{Shkredov2013,Shkredov2014}). Let $g \in \F_q^*$ have exact order $N$ and set $\omega := g^D$, so $\omega^2 + \omega + 1 = 0$ in $\F_q$. Define
-\[
-  F_0(X) := X^D - 1, \qquad F_1(X) := \omega(X^D - \omega), \qquad F_2(X) := \omega^2(X^D - \omega^2).
-\]
-Then $F_0 + F_1 + F_2 = (1 + \omega + \omega^2) X^D - (1 + \omega^2 + \omega) = 0$, $F_0 F_1 F_2 = X^{3D} - 1$, $F_0, F_1, F_2$ are pairwise coprime, and $W(F_0, F_1) = D \omega(1 - \omega) X^{D - 1} \not\equiv 0$ since $D < q$. Taking codewords $f_0 = 0$, $f_1 = F_2$, $f_2 = -F_1$ of degree $D$ and the received word agreeing with the two matching codewords on each of the three size-$D$ cosets yields 3-word agreement $A = 2D$, with
-\[
-  A^2 = 4 D^2 > 3 D(D + 1) = (D + 1) N
-\]
-for every $D \ge 4$. The instances $(D, q, g) = (5, 241, 24)$ ($N = 15, E_+ = 555, A^2 = 100 > 90$) and $(7, 463, 450)$ ($N = 21, E_+ = 1{,}197, A^2 = 196 > 168$) are kernel-checked in \texttt{cert13\ub barrier\ub H3D\ub energy\ub and\ub johnson}.
+(a) For odd $D \ge 5$ and prime $q > (3D)^2$ with $N = 3D \mid q - 1$, $H_N$ satisfies Theorem~\ref{thm:hbk} (and Shkredov's $O(N^{32/13} \log^{O(1)} N)$ bound~\cite{Shkredov2013,Shkredov2014}). With $\omega = g^D$ of order $3$, $F_0 = X^D - 1$, $F_1 = \omega(X^D - \omega)$, $F_2 = \omega^2(X^D - \omega^2)$ are pairwise coprime with $F_0 + F_1 + F_2 = 0$, $F_0 F_1 F_2 = X^{3D} - 1$, $W(F_0, F_1) = D \omega(1 - \omega) X^{D - 1} \not\equiv 0$, and codewords $0, F_2, -F_1$ achieving $A = 2D$ with $A^2 = 4D^2 > (D + 1)(3D)$ for all $D \ge 4$. Instances $H_{15} \subset \F_{241}^*$ and $H_{21} \subset \F_{463}^*$ are kernel-checked in \texttt{cert13}.
 
-(b) Let $t$ be any prime power, let $\alpha \in \F_{t^2} \setminus \F_t$, and let $S' := \{(x - \alpha)^{-1} : x \in \F_t\} \subset \F_{t^2}^*$. Because $\PGL_2(\F_{t^2})$ acts on Reed-Solomon codes of degree $k$ by $(f(X) \mapsto (c X + d)^k f((a X + b)/(c X + d)))$, evaluating on $S'$ produces a generalized Reed-Solomon code monomially equivalent to evaluation on the subfield $\F_t$, preserving all list-decoding failures and 3-partition degree thresholds identically.
-
-We now compute $E_+(S')$ exactly by analyzing the equation
-\[
-  s = \frac{1}{x_1 - \alpha} + \frac{1}{x_2 - \alpha} \qquad (x_1, x_2 \in \F_t),
-\]
-writing $a := x_1 + x_2 \in \F_t$ and $b := x_1 x_2 \in \F_t$.
-
-\emph{Case 1: $t$ is an odd prime power.} Completing the square in the minimal polynomial of $\alpha$ over $\F_t$ and translating $x$ by an element of $\F_t$ (which preserves $S'$ identically), we may assume $\alpha^2 = d \in \F_t^*$ where $d$ is a nonsquare in $\F_t$. Then
-\[
-  s = \frac{a - 2\alpha}{(b + d) - a\alpha}.
-\]
-Because $2 \neq 0$ in $\F_t$ and $\{1, \alpha\}$ is an $\F_t$-basis of $\F_{t^2}$, $a - 2\alpha \neq 0$, so $s \neq 0$ for every pair $(x_1, x_2)$. Writing $s^{-1} = u' + v'\alpha$ ($u', v' \in \F_t$) and multiplying by $a - 2\alpha$ yields
-\[
-  (a u' - 2 d v') + (a v' - 2 u')\alpha = (b + d) - a\alpha.
-\]
-Comparing coefficients of $\alpha$ and $1$ in $\F_t$ gives the exact system
-\begin{equation}
-\label{eq:pgl2-odd}
-  a(v' + 1) = 2 u', \qquad b + d = a u' - 2 d v'.
-\end{equation}
+(b) Because $\PGL_2(\F_{t^2})$ acts monomially on RS codes, $S' = \{(x - \alpha)^{-1} : x \in \F_t\}$ preserves all list-decoding failures of $\F_t$. Set $a = x_1 + x_2, b = x_1 x_2 \in \F_t$ and $s = (x_1 - \alpha)^{-1} + (x_2 - \alpha)^{-1}$.
 \begin{itemize}
-  \item If $v' = -1$, then \eqref{eq:pgl2-odd} forces $u' = 0$ (so $s = -\alpha^{-1}$) and $b = x_1 x_2 = d$. Since $d \in \F_t^*$ is a nonsquare, there are exactly $t - 1$ ordered pairs $(x_1, d/x_1)$ ($x_1 \in \F_t^*$), all off-diagonal, with sum $s = -\alpha^{-1}$. This single sum contributes $(t - 1)^2$ to $E_+(S')$.
-  \item If $v' \neq -1$, then \eqref{eq:pgl2-odd} uniquely determines $a = 2 u'/(v' + 1)$ and $b = a u' - 2 d v' - d$, hence uniquely determines the unordered pair $\{x_1, x_2\}$ as the multiset of roots of $T^2 - a T + b = 0$. Every diagonal pair $(x, x)$ has $x^2 \neq d$, so its sum has multiplicity $1$ (giving $t$ sums contributing $t \cdot 1^2 = t$). The remaining $(t^2 - t) - (t - 1) = (t - 1)^2$ off-diagonal ordered pairs form $(t - 1)^2/2$ unordered pairs with distinct sums of multiplicity $2$ (contributing $\frac{1}{2}(t - 1)^2 \cdot 2^2 = 2(t - 1)^2$).
+  \item \emph{Odd prime power $t$:} Translating $x \in \F_t$, assume $\alpha^2 = d \in \F_t^*$ is a nonsquare. Then $s = (a - 2\alpha)/((b + d) - a\alpha) \neq 0$. Writing $s^{-1} = u' + v'\alpha$ yields $a(v' + 1) = 2 u'$ and $b + d = a u' - 2 d v'$. At $v' = -1$, $u' = 0$ and $x_1 x_2 = d$ gives $t - 1$ off-diagonal ordered pairs summing to $-\alpha^{-1}$ (contributing $(t - 1)^2$). At $v' \neq -1$, $(u', v')$ uniquely determines $\{x_1, x_2\}$: the $t$ diagonal pairs have multiplicity $1$ (contributing $t$), and the remaining $(t - 1)^2/2$ off-diagonal unordered pairs have multiplicity $2$ (contributing $2(t - 1)^2$). Total: $E_+(S') = t + 3(t - 1)^2 = 3 t^2 - 5 t + 3 \le 3 t^2$ (\texttt{thm9}, \texttt{cert14}).
+  \item \emph{Characteristic $2$ ($t = 2^m$):} With irreducible $T^2 + c_1 T + c_0 \in \F_t[T]$ ($c_1 \neq 0$), $s = a/((b + c_0) + (a + c_1)\alpha)$. All $t$ diagonal pairs satisfy $a = 0 \iff s = 0$ (contributing $t^2$). For $s \neq 0$, $s^{-1} = u' + v'\alpha$ has $v' = 1 + c_1/a \neq 1$, uniquely determining $a$ and $b$; the $\binom{t}{2}$ off-diagonal unordered pairs contribute $2 t(t - 1)$. Total: $E_+(S') = t^2 + 2 t(t - 1) = 3 t^2 - 2 t \le 3 t^2$ (\texttt{thm9}, \texttt{cert14}).
 \end{itemize}
-Summing all three contributions gives
-\[
-  E_+(S') = t + (t - 1)^2 + 2(t - 1)^2 = 3 t^2 - 5 t + 3 \le 3 t^2.
-\]
-
-\emph{Case 2: $t = 2^m$ (characteristic $2$).} Let $T^2 + c_1 T + c_0 \in \F_t[T]$ be the minimal polynomial of $\alpha$ over $\F_t$. Because $\F_t$ is perfect of characteristic $2$, $T^2 + c_0 = (T + \sqrt{c_0})^2$ is reducible, so $c_1 \in \F_t^*$. With $-1 = +1$ and $\alpha^2 = c_1 \alpha + c_0$,
-\[
-  s = \frac{x_1 + x_2}{(x_1 + \alpha)(x_2 + \alpha)} = \frac{a}{(b + c_0) + (a + c_1)\alpha}.
-\]
-\begin{itemize}
-  \item Since the denominator is nonzero, $s = 0$ occurs if and only if $a = x_1 + x_2 = 0$, i.e.\ $x_1 = x_2$. All $t$ diagonal pairs collide at $s = 0$, contributing $t^2$ to $E_+(S')$.
-  \item For $s \neq 0$ (so $x_1 \neq x_2$ and $a \in \F_t^*$), write $s^{-1} = u' + v'\alpha$ ($u', v' \in \F_t$). Then
-  \[
-    u' + v'\alpha = \frac{b + c_0}{a} + \left(1 + \frac{c_1}{a}\right)\alpha,
-  \]
-  so $v' = 1 + c_1/a \neq 1$ uniquely determines $a = c_1/(v' + 1)$, and $u' = (b + c_0)/a$ then uniquely determines $b = a u' + c_0$. Hence every unordered off-diagonal pair $\{x_1, x_2\}$ yields a distinct nonzero sum of multiplicity $2$. There are $\binom{t}{2} = t(t - 1)/2$ such pairs, contributing $\frac{1}{2} t(t - 1) \cdot 2^2 = 2 t(t - 1)$.
-\end{itemize}
-Summing both contributions gives
-\[
-  E_+(S') = t^2 + 2 t(t - 1) = 3 t^2 - 2 t \le 3 t^2.
-\]
-
-Finally, for any nontrivial additive character $\psi$ of $\F_{t^2}$ and any $c \in \F_{t^2}^*$, writing $\psi = \psi_0 \circ \Tr_{\F_{t^2}/\F_t}$ for a nontrivial additive character $\psi_0$ of $\F_t$, we have
-\[
-  \Tr_{\F_{t^2}/\F_t}\left(\frac{c}{x - \alpha}\right) = \frac{c}{x - \alpha} + \frac{c^t}{x - \alpha^t} = \frac{(c + c^t) x - (c \alpha^t + c^t \alpha)}{(x - \alpha)(x - \alpha^t)} =: f_c(x) \in \F_t(x).
-\]
-Since $c \neq 0$ and $\alpha^t \neq \alpha$, the numerator is nonzero of degree at most $1$, while the denominator is the irreducible quadratic minimal polynomial of $\alpha$ over $\F_t$. Thus $f_c$ is a nonconstant rational function on $\PP^1$ regular at $\infty$ (with $f_c(\infty) = 0$) having exactly two simple poles (at $\alpha$ and $\alpha^t$). By the Bombieri-Weil bound~\cite{Bombieri1966} on $\PP^1(\F_t) = \F_t \cup \{\infty\}$,
-\[
-  \left|1 + \sum_{x \in \F_t} \psi_0(f_c(x))\right| = \left|\sum_{x \in \PP^1(\F_t)} \psi_0(f_c(x))\right| \le \big(-2 + (1 + 1) + (1 + 1)\big)\sqrt{t} = 2\sqrt{t},
-\]
-and the triangle inequality gives $\left|\sum_{s \in S'} \psi(c s)\right| \le 2\sqrt{t} + 1$. (The $+1$ from $x = \infty$ is genuinely needed: for instance, at $t = 13$ and $t = 17$, direct computation gives $\max_{c \neq 0} |\sum_{s \in S'} \psi(c s)| \approx 7.2962 > 2\sqrt{13} \approx 7.2111$ and $8.2900 > 2\sqrt{17} \approx 8.2462$, while $|1 + \sum| \le 2\sqrt{t}$ holds identically.)
+For any nontrivial $\psi = \psi_0 \circ \Tr_{\F_{t^2}/\F_t}$ and $c \in \F_{t^2}^*$, $f_c(x) := \Tr_{\F_{t^2}/\F_t}(c/(x - \alpha)) \in \F_t(x)$ is nonconstant, vanishes at $\infty$, and has two simple poles at $\alpha, \alpha^t$. The Bombieri-Weil bound~\cite{Bombieri1966} on $\PP^1(\F_t)$ gives $\left|1 + \sum_{x \in \F_t} \psi_0(f_c(x))\right| \le 2\sqrt{t}$, hence $\left|\sum_{s \in S'} \psi(c s)\right| \le 2\sqrt{t} + 1$ (and the $+1$ from $\infty$ is genuinely needed at $t = 13, 17$).
 \end{proof}
 
-\subsection{Split-Prime 3-Partition Witnesses, Exact Census, and the Sidon-Floor Diagnosis}
+\subsection{Dihedral Codimension-Halving and Sharpness of M\"obius Folding}
+\label{subsec:dihedral}
+
+\begin{theorem}[Dihedral Codimension-Halving and Sharpness of M\"obius Folding]
+\label{thm:dihedral}
+Let $p \ge 5$ be an odd prime, let $q \equiv 1 \pmod p$ be a split prime, and let $H_p = \langle g \rangle \subset \F_q^*$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Exact $L = 3$ gap reduction.)} If three distinct polynomials $f_0, f_1, f_2 \in \F_q[X]_{\le k}$ each agree with a received word on at least $A$ points of $H_p$, then factoring out $G_0 = \gcd(f_1 - f_2, f_2 - f_0)$ (vanishing on the $s_3$ triple-agreement sites) leaves a coprime triple $(F_0, F_1, F_2)$ of degree $D \le k - s_3$ covering $N$ pairwise-agreement sites with gap
+  \[
+    G := N - 2D \ge 3A - (p + 2k),
+  \]
+  and the general $(D + 1) \times (3D - N + 3)$ Sylvester matrix has rank-drop codimension $c_{\mathrm{gen}} = N - 2D - 1 = G - 1$ (counting skeleton in \texttt{thm18}).
+  \item \emph{(Swap-involution codimension-$1$ locus at $G = 3$, full cycle $s_3 = 0$.)} Set $D = (p - 3)/2$ and $M = (p - 1)/2 = D + 1$. Restricting to triples satisfying
+  \[
+    F_1(X) = -X^D F_0(X^{-1}), \qquad F_2(X) = -(F_0(X) + F_1(X))
+  \]
+  forces $F_0 + F_1 + F_2 = 0$, $F_2(1) = -(F_0(1) - F_0(1)) = 0$ identically, and $X^D F_2(X^{-1}) = -F_2(X)$. Consequently, the $M$ inverse pairs $\{g^j, g^{-j}\}$ ($1 \le j \le M$) decompose into $a$ swap pairs ($F_0(g^j) = 0 \iff F_1(g^{-j}) = 0$) and $b = M - a$ color-$2$ pairs ($F_2(g^j) = 0 \iff F_2(g^{-j}) = 0$), collapsing the codimension-$2$ Sylvester system ($c_{\mathrm{gen}} = 2$) into a square $(D + 1) \times (D + 1)$ homogeneous linear system over $\Z[\zeta_p]$ of codimension $c_{\mathrm{swap}} = 1$. Every split prime $q$ dividing $\det M_{\mathrm{swap}}$ with non-degenerate kernel gives a full-cycle ($N = p, s_3 = 0, G = 3$) witness.
+  \item \emph{(Palindromic folding codimension-$1$ locus at $G = 4$.)} Folding $H_p \setminus \{1\}$ via $y = x + x^{-1}$ to the $M$-point set $Y_p \subset \F_q$ and setting $F_j(X) = X^d P_j(X + X^{-1})$ ($\deg P_j \le d$, $D = 2d$) on any $N' = 2d + 2 \le M$ points of $Y_p$ (leaving $s_3 = 1 + 2(M - N')$ triple-agreement sites and $N = 2 N' = 2D + 4$) collapses the codimension-$3$ Sylvester system ($c_{\mathrm{gen}} = 3$) into a square $(d + 1) \times (d + 1)$ determinant over $\Z[\zeta_p^+]$ of codimension $c_{\mathrm{pal}} = 1$.
+  \item \emph{(Sharpness of factor-$2$ M\"obius folding.)} For every odd prime $p \ge 5$ and every split prime $q \equiv 1 \pmod p$, the full projective stabilizer of $H_p$ satisfies $\Stab_{\PGL_2(\overline{\F_q})}(H_p) = D_{2p} = \langle x \mapsto g x,\, x \mapsto x^{-1} \rangle$. Every nontrivial element of $\langle x \mapsto g x \rangle$ has prime order $p$ and collapses $H_p$ to one point; the only proper non-collapsing subgroups are the $p$ reflections $\langle x \mapsto g^s x^{-1} \rangle$ of order $2$. Hence M\"obius folding can at most halve gap and codimension, leaving every linear gap $G = \varepsilon p$ with codimension $c \ge \varepsilon p / 2 - 1$ ($c_{\mathrm{pal}} = G/2 - 1$, $c_{\mathrm{swap}} = (G - 1)/2$) and constant heuristic counting threshold $q_{\mathrm{crit}} = (3^{p/2})^{1/(\varepsilon p/2)} = 3^{1/\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(a), (b), and~(c) follow directly from double counting and substituting the involution symmetries into the linear conditions $F_j(g^i) = 0$ (whose dimension counts are kernel-checked in \texttt{thm18}). Note in~(b) that $F_1(1) = -F_0(1)$ forces $F_2(1) = -(F_0(1) + F_1(1)) = 0$ and $X^D F_2(X^{-1}) = -(X^D F_0(X^{-1}) + X^D F_1(X^{-1})) = -(-F_1(X) - F_0(X)) = -F_2(X)$; requiring $F_0(g^j) = 0$ on $a$ chosen $j$ and $F_2(g^j) = 0$ on the remaining $M - a$ indices imposes $M = D + 1$ homogeneous linear equations on the $D + 1$ coefficients of $F_0$.
+
+For~(d), set $\Gamma := \Stab_{\PGL_2(\overline{\F_q})}(H_p)$. Since $|H_p| = p \ge 5 > 3$ and a M\"obius transformation fixing three points is the identity, $\Gamma$ acts faithfully on $H_p$, so $|\Gamma| \mid p!$. Because $q \equiv 1 \pmod p$ is prime, $q \ge 2p + 1 > p$, hence $q \nmid p!$ and $q \nmid |\Gamma|$. By Dickson's classification of finite subgroups of $\PGL_2(\overline{\F_q})$ of order prime to $\mathrm{char}(\F_q)$~\cite{Dickson1901}, $\Gamma$ is cyclic, dihedral $D_{2n}$, or isomorphic to $A_4, S_4$, or $A_5$. Since $D_{2p} \le \Gamma$ is non-abelian of order $2p$:
+\begin{itemize}
+  \item For $p \ge 7$, $p \nmid 60$, forcing $\Gamma = D_{2n}$ with $p \mid n$. Every orbit of $D_{2n}$ on $\PP^1(\overline{\F_q})$ has size in $\{2, n, 2n\}$. If $n \ge 2p$, no union of orbits of size $2$ can have odd cardinality $p$, forcing $n = p$.
+  \item For $p = 5$, the only alternative to $D_{10}$ is $\Gamma \cong A_5$. Because $q \nmid 60$, every point stabilizer in $\Gamma \le \PGL_2(\overline{\F_q})$ is diagonalizable and therefore cyclic; in $A_5$, every cyclic subgroup has order at most $5$, so every orbit of $A_5$ on $\PP^1(\overline{\F_q})$ has size at least $60/5 = 12 > 5$. Thus $H_5$ cannot be stabilized by $A_5$, forcing $\Gamma = D_{10}$.
+\end{itemize}
+Therefore $\Stab_{\PGL_2(\overline{\F_q})}(H_p) = D_{2p}$ for all odd primes $p \ge 5$ and all split primes $q \equiv 1 \pmod p$. The subgroup structure of $D_{2p}$ immediately implies the factor-$2$ sharpness of M\"obius folding.
+\end{proof}
+
+\subsection{Certified Split-Prime Witnesses, Exact Phase-Boundary Census, and Sidon-Floor Diagnosis}
 \label{subsec:witnesses}
 
-We now document the explicit split-prime witnesses proving Theorem~\ref{thm:barriers}(c) and the exact additive-energy census across nineteen split-prime pairs.
+Table~\ref{tab:witnesses} collects all seven kernel-certified split-prime witnesses on $H_p \subset \F_q^*$, spanning $q < p^2$, $q > p^2$, $q > 15 p^4$, and $q > p^{11}$.
 
-\paragraph{Explicit $q > p^2$ split-prime 3-partition witnesses.}
-In addition to the minimal-field drops $(p, q, g, D) = (11, 23, 4, 4)$ (hitting the literal floor $\lceil p/3 \rceil = 4$) and $(13, 53, 16, 5)$, exact search locates explicit coprime 3-partition triples on $H_p \subset \F_q^*$ with $q > p^2$ and $D < (p - 1)/2$. Writing polynomials as coefficient lists $[a_0, a_1, \dots, a_D]$ for $\sum_{j=0}^D a_j X^j$:
+\begin{table}[ht]
+\centering
+\caption{Complete catalog of Lean~4.37.1 kernel-certified split-prime witnesses on $H_p \subset \F_q^*$ (all with deterministic primality, $\gcd(F_0, F_1) = 1$, $W(F_0, F_1) \neq 0$, and $S_3$-Casoratian checks).}
+\label{tab:witnesses}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrllrrrc@{}}
+\toprule
+Witness / Regime & $p$ & $q$ & Scale vs $p^c$ & $(s_3, N)$ & $D$ & $(k, A, G)$ & Sidon? & Lean \\
+\midrule
+Minimal floor & 11 & 23 & $0.19 \, p^2$ & $(0, 11)$ & 4 & $(4, 7, 3)$ & No & \texttt{cert12a} \\
+Small split & 13 & 53 & $0.31 \, p^2$ & $(0, 13)$ & 5 & $(5, 8, 3)$ & No & \texttt{cert12b} \\
+Above $p^2$ & 17 & 307 & $1.06 \, p^2$ & $(0, 17)$ & 7 & $(7, 11, 3)$ & No & \texttt{cert12c} \\
+Above $p^2$ & 19 & 419 & $1.16 \, p^2$ & $(0, 19)$ & 8 & $(8, 12, 3)$ & No & \texttt{cert12d} \\
+Swap full-cycle & 13 & 1{,}301 & $7.70 \, p^2$ & $(0, 13)$ & 5 & $(5, 8, 3)$ & Yes & \texttt{cert24} \\
+Swap full-cycle & 19 & 1{,}988{,}579 & $> 15 \, p^4$ & $(0, 19)$ & 8 & $(8, 12, 3)$ & Yes & \texttt{cert23} \\
+Palindromic ($A^2 > kp$) & 29 & 16{,}218{,}980{,}830{,}230{,}877 & $> p^{11}$ & $(5, 24)$ & 10 & $(15, 21, 4)$ & Yes & \texttt{cert22} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit split-prime witnesses.}
+Writing polynomials as coefficient lists $[a_0, a_1, \dots, a_D]$ for $\sum_{j=0}^D a_j X^j$:
 \begin{itemize}
-  \item \emph{$p = 17$, $q = 307 > 17^2 = 289$, $g = 273$, $D = 7 < 8$ (\texttt{cert12c}):}
+  \item \emph{General $q > p^2$ witnesses (\texttt{cert12c}, \texttt{cert12d}):} At $(p, q, g, D) = (17, 307, 273, 7)$,
   \begin{align*}
-    F_0 &= [301, 161, 96, 38, 2, 83, 10, 230], \\
-    F_1 &= [305, 270, 157, 145, 280, 303, 222, 76], \\
-    F_2 &= [8, 183, 54, 124, 25, 228, 75, 1], \qquad Q = [211, 139, 86, 47, 288].
+    F_0 &= [301, 161, 96, 38, 2, 83, 10, 230], & F_1 &= [305, 270, 157, 145, 280, 303, 222, 76], \\
+    F_2 &= [8, 183, 54, 124, 25, 228, 75, 1], & Q &= [211, 139, 86, 47, 288].
   \end{align*}
-  \item \emph{$p = 19$, $q = 419 > 19^2 = 361$, $g = 114$, $D = 8 < 9$ (\texttt{cert12d}):}
+  At $(p, q, g, D) = (19, 419, 114, 8)$,
   \begin{align*}
     F_0 &= [337, 60, 34, 247, 0, 23, 302, 171, 83], \\
     F_1 &= [312, 211, 93, 298, 249, 392, 55, 338, 335], \\
     F_2 &= [189, 148, 292, 293, 170, 4, 62, 329, 1], \qquad Q = [116, 87, 358, 27, 100, 151].
   \end{align*}
+  \item \emph{Swap-involution full-cycle witnesses at exact Sidon floors (\texttt{cert24}, \texttt{cert23}):} Both satisfy $F_1(X) = -X^D F_0(X^{-1})$, $F_2(X) = -(F_0(X) + F_1(X))$, $F_2(1) = 0$, squarefree $Q$, both $\theta$-congruences \eqref{eq:theta-cong-1}-\eqref{eq:theta-cong-2}, and all six $S_3$-Casoratians across all $p - 1$ shifts.
+  At $(p, q, g, D) = (13, 1{,}301, 394, 5)$ ($E_+(H_{13}) = 325$):
+  \begin{align*}
+    F_0 &= [665, 746, 638, 1078, 105, 1], & F_1 &= [1300, 1196, 223, 663, 555, 636], \\
+    F_2 &= [637, 660, 440, 861, 641, 664], & Q &= [780, 737, 780]
+  \end{align*}
+  (agreements $(9, 9, 8)$, sum $26 = 13 + 10 + 3$).
+  At $(p, q, g, D) = (19, 1{,}988{,}579, 811{,}273, 8)$ ($q - 1 = 2 \cdot 19 \cdot 43 \cdot 1217$, $q > 15 \cdot 19^4$, $E_+(H_{19}) = 703$):
+  \begin{align*}
+    F_0 &= [435941, 85763, 1797542, 485256, 994554, 1939782, 923108, 1106903, 1], \\
+    F_1 &= [1988578, 881676, 1065471, 48797, 994025, 1503323, 191037, 1902816, 1552638], \\
+    F_2 &= [1552639, 1021140, 1114145, 1454526, 0, 534053, 874434, 967439, 435940], \\
+    Q &= [398332, 399275, 1828159, 1828159, 399275, 398332]
+  \end{align*}
+  (agreements $(13, 13, 12)$, sum $38 = 19 + 16 + 3$).
+  \item \emph{Palindromic perfect-Sidon witness past $p^{11}$ with $A^2 - kp = +6$ (\texttt{cert22}):} Take $p = 29$, $q = 16{,}218{,}980{,}830{,}230{,}877 > 29^{11}$ ($q - 1 = 2^2 \cdot 3^2 \cdot 29 \cdot 5741 \cdot 8389 \cdot 322571$, Lucas-certified prime), and $g = 15{,}649{,}007{,}103{,}019{,}256$ ($E_+(H_{29}) = 1{,}653 = 2 \cdot 29^2 - 29$). The palindromic degree-$10$ triple ($a_{10 - j} = a_j$) is determined by its first six coefficients $[a_0, \dots, a_5]$:
+  \begin{align*}
+    F_0[0..5] &= [979177346487992,\ 11118433267583413,\ 90140986312827, \\
+              &\quad\ 10691279187160871,\ 9300635867931270,\ 7435565032459577], \\
+    F_1[0..5] &= [15239803483742884,\ 10025322602916891,\ 1658268843302175, \\
+              &\quad\ 11762276226435496,\ 4661039054362917,\ 5129411788194598], \\
+    F_2[0..5] &= [1,\ 11294205789961450,\ 14470571000615875, \\
+              &\quad\ 9984406246865387,\ 2257305907936690,\ 3654004009576702],
+  \end{align*}
+  and the degree-$5$ triple-agreement factor is
+  \begin{align*}
+    G_0 &= [16218980830230876,\ 11376552910530042,\ 6478051767174097, \\
+        &\quad\ 9740929063056780,\ 4842427919700835,\ 1].
+  \end{align*}
+  The pairwise distinct degree-$\le 15$ codewords $f_0 = 0, f_1 = G_0 F_2, f_2 = -G_0 F_1$ achieve exact agreements $(21, 21, 21)$ on $H_{29}$ ($5$ triple sites, $24$ pairwise sites), satisfying $3A = 63 = 29 + 2(15) + 4$ ($G = 4$) and $A^2 - kp = 441 - 435 = +6 > 0$. This refutes exception-free $A^2 \le kp$ and $3A \le p + 2k$ eight orders of magnitude in the exponent beyond $q > p^3$.
 \end{itemize}
-All four witnesses (\texttt{cert12a..d}) are kernel-checked in Lean~4.37.1 for deterministic primality of $p$ and $q$, exact order $p$ of $g$, exact degree $D$ of $F_0, F_1, F_2$, coprimality $\gcd(F_0, F_1) = 1$, $F_0 + F_1 + F_2 = 0$, $F_0 F_1 F_2 = (X^p - 1) Q$, $W(F_0, F_1) \not\equiv 0$, and both polynomial $\theta$-Wronskian congruences \eqref{eq:theta-cong-1} and \eqref{eq:theta-cong-2} in $\F_q[X]/(X^p - 1)$.
 
-\paragraph{Exact Sidon-floor and codimension-4 diagnosis at $(p = 47, q = 104{,}059 > 47^3)$.}
-At $p = 47$ and $q = 104{,}059 > 47^3 = 103{,}823$, the subgroup $H_{47} \subset \F_{104{,}059}^*$ generated by $g = 80{,}772$ has all $24$ coset keys $\{(1 + g^j)^{47} \bmod q : 0 \le j \le 23\}$ pairwise distinct (kernel-checked in \texttt{cert15\ub p47\ub q104059\ub sidon\ub floor\ub and\ub codim4}). Because $(1 + g^{p - j})^p \equiv (1 + g^j)^p \pmod q$, this implies that $H_{47}$ attains the absolute Sidon floor
-\[
-  E_+(H_{47}) = 2 \cdot 47^2 - 47 = 4{,}371, \qquad |H_{47} + H_{47}| = \frac{47 \cdot 48}{2} = 1{,}128,
-\]
-with zero nontrivial additive quadruples $x_1 + x_2 = x_3 + x_4$. Consider the 3-word Reed-Solomon parameter tuple $(k = 23, A = 33, L = 3)$ on $H_{47}$: it exceeds 3-word capacity by six coordinates ($3A = 99 > 47 + 2 \cdot 23 = 93$) and exceeds $\sqrt{kp}$ ($33^2 = 1{,}089 > 1{,}081 = 23 \cdot 47$, while $1{,}089 < 1{,}128 = (k + 1)p$). By double counting, $3A = 99$ forces at least $s_3 \ge 99 - 2 \cdot 47 = 5$ triple-agreement sites, reducing the coprime 3-partition degree to $D \le 23 - 5 = 18$ on $N \le 42$ remaining sites. The Sylvester matrix for $D = 18$ on $N = 42$ has codimension only $r = (D + 1) - (3D - N + 3) = 4$, giving the counting ratios
-\[
-  \frac{3^{47}}{104{,}059^4} \approx 226.77 > 1, \qquad \frac{\binom{47}{5} 3^{42}}{6 \cdot 104{,}059^4} \approx 2.39 \times 10^5 \gg 1.
-\]
-Because the gap between $\sqrt{23 \cdot 47} \approx 32.879$ and $(47 + 46)/3 = 31$ is only $1.879 < 2$ sites at $p = 47$, a codimension-4 rank drop at a single bad prime dividing a characteristic-zero resultant already crosses $\sqrt{k p}$, even when $H_{47}$ is a perfect Sidon set.
+\paragraph{Exact exhaustive and sampled C99 phase-boundary census.}
+Both our strict C99 engine (\texttt{scripts/phase\ub boundary\ub c99.c}) and exact Python verifier (\texttt{anc/verify\ub split\ub prime\ub rigidity.py}) exhaustively classify all canonical $C_p$-orbits of $3$-partitions at $p = 11$ ($D = 4, G = 3$, $525$ orbits $= 5{,}775$ canonical colorings) and $p = 13$ ($D = 5, G = 3$, $6{,}237$ orbits $= 81{,}081$ canonical colorings), verifying exact coprimality $\gcd(F_0, F_1) = 1$, swap-symmetry vs asymmetry, and squarefreeness $\gcd(Q, Q') = 1$ on every hit orbit:
+\begin{itemize}
+  \item \emph{Exhaustive $p = 11$ ($D = 4$):} At $q = 23$, exactly $2$ orbits ($22$ colorings: $1$ swap-symmetric, $1$ asymmetric; $2/2$ coprime, $2/2$ squarefree $Q$). Zero hits across all $q \in \{67, 89, 199, 331, 353, 419, 617, 1321, 1453\}$.
+  \item \emph{Exhaustive $p = 13$ ($D = 5$):} At $q = 53$, $10$ orbits ($130$ colorings: $6$ swap, $4$ asymmetric; $10/10$ coprime, $9/10$ squarefree $Q$); at $q = 79$, $5$ orbits ($65$ colorings: $5/5$ swap, $5/5$ squarefree $Q$); at $q = 131$, $2$ orbits ($26$ colorings: $2/2$ swap, $2/2$ squarefree $Q$); at $q = 157$, $1$ orbit ($13$ colorings: $1/1$ swap, $1/1$ squarefree $Q$); at $q = 1{,}301$, $1$ orbit ($13$ colorings: $1/1$ swap, $1/1$ squarefree $Q$, \texttt{cert24}); and zero hits at $q \in \{313, 521, 2237\}$. Thus $100\%$ of all full-cycle $D = 5$ hit orbits at $p = 13$ across $q \in \{79, 131, 157, 1301\}$ lie on the Dihedral Swap-Involution locus.
+  \item \emph{Sampled phase boundary ($p = 17$ to $89$, \texttt{phase\ub boundary\ub c99.c}):} On the codimension-$1$ palindromic locus ($G = 4$), empirical hit rates match random $q^{-1}$ scaling at $(29, 929, D = 12)$ ($47$ hits / $50\text{k}$, expected $53.8$), $(37, 1481, D = 16)$ ($48$ / $50\text{k}$, expected $33.8$), $(61, 4027, D = 28)$ ($6$ / $30\text{k}$, expected $7.45$), and $(89, 8011, D = 42)$ ($1$ / $10\text{k}$, expected $1.25$). At $(17, 307, D = 6)$ ($n' = 8$, $d = 3$), the palindromic sampler records $0$ hits in $50\text{k}$ trials (expected $163$ under independent draws) because $Y_{17}$ has only $\binom{8}{3, 3, 2}/6 = 93.\overline{3}$ distinct balanced $S_3$-classes and none divides $q = 307$. Conversely, in the linear-gap regime $D \le 0.38 p$ (codimension $4$ to $20$), zero hits occur across all $10^4$ to $2 \cdot 10^5$ trials per point at $(17, 307, 6)$, $(19, 419, 7)$, $(23, 599, 9)$, $(29, 929, 11)$, $(37, 1481, 14)$, $(47, 2351, 18)$, $(47, 104059, 18)$, $(61, 4027, 23)$, and $(89, 8011, 34)$.
+\end{itemize}
 
-This clarifies the asymptotic distinction: for any fixed $\varepsilon > 0$, crossing $A \ge (\frac{1 + 2\rho}{3} + \varepsilon) p$ requires linear codimension $r = \Theta(\varepsilon p)$, whose heuristic counting threshold $3^{p/r} = 3^{O(1/\varepsilon)}$ is constant as $p \to \infty$ (far below $q = p^C$), whereas exception-free exact rank preservation ($r = 2$) fails for small primes even above $p^2$ and $p^3$. Proving asymptotic dense-word plain ($\mu = 1$) capacity on $H_p \subset \F_q^*$ at polynomial prime field size $q = p^C$ therefore remains an open problem requiring a mechanism that uses the primality of $p$, survives reduction modulo $q$, and goes beyond additive energy and plain Mason-Stothers.
+\paragraph{Exact Sidon-floor and codimension-$4$ diagnosis at $(p = 47, q = 104{,}059 > 47^3)$.}
+At $p = 47$, $q = 104{,}059 > 47^3$, and $g = 80{,}772$, all $24$ coset keys $\{(1 + g^j)^{47} \bmod q : 0 \le j \le 23\}$ are distinct (\texttt{cert15}), proving that $H_{47}$ attains the absolute Sidon floor $E_+(H_{47}) = 2 \cdot 47^2 - 47 = 4{,}371$ ($|H_{47} + H_{47}| = 1{,}128$). Yet $(k = 23, A = 33, L = 3)$ satisfies $3A = 99 > 47 + 46 = 93$ and $33^2 = 1{,}089 > 23 \cdot 47 = 1{,}081$ while sitting in codimension $r = 4$ ($s_3 = 5, D = 18, N = 42$) with counting ratio $3^{47}/104{,}059^4 \approx 226.77 > 1$. Table~\ref{tab:census} records our nineteen-row exact additive-energy census on $H_p \subset \F_q^*$.
 
 \begin{table}[ht]
 \centering
-\caption{Exact additive-energy census on $H_p \subset \F_q^*$ across nineteen split-prime pairs (all rows independently recomputed in \texttt{anc/verify\_split\_prime\_rigidity.py}). Theorem~\ref{thm:hbk} applies whenever $q / p^{3/2} \ge 1$.}
+\caption{Exact additive-energy census on $H_p \subset \F_q^*$ across nineteen split-prime pairs (recomputed in \texttt{anc/verify\_split\_prime\_rigidity.py}). Theorem~\ref{thm:hbk} applies whenever $q / p^{3/2} \ge 1$.}
 \label{tab:census}
 \small
 \begin{tabular}{@{}rrrrrrrrr@{}}
@@ -801,33 +773,62 @@ $p$ & $q$ & $q / p^{3/2}$ & $|H_p + H_p|$ & $\max N_i$ & $E_+(H_p)$ & $E_+/p^{5/
 \end{tabular}
 \end{table}
 
+\subsection{Linear Multi-Shift Stepanov Injectivity No-Go and the Open Frontier}
+\label{subsec:nogo}
+
+We close the barrier analysis by ruling out direct linear multi-shift Stepanov auxiliary polynomials without multiplicity and identifying the exact remaining open frontier.
+
+\begin{theorem}[Linear Multi-Shift Stepanov Injectivity No-Go]
+\label{thm:stepanov-nogo}
+Let $p \ge 3$ be prime, let $q \equiv 1 \pmod p$ be a split prime, and let $P_1, \dots, P_K \in \F_q[X]$ be any basis polynomials with $\max_j \deg(P_j) \le \Delta_0$. For any integer $A \ge 1$, define the linear map $\Phi \colon (\F_q[X]_{< A})^K \to \F_q[X]_{< A + \Delta_0}$ by $\Phi(A_1, \dots, A_K) := \sum_{j=1}^K A_j(X) P_j(X)$, and let $\ev_{H_p} \colon \F_q[X] \to \F_q^{H_p}$ denote evaluation on $H_p$. Whenever $A + \Delta_0 \le p$,
+\[
+  \ker(\ev_{H_p} \circ \Phi) = \ker(\Phi)
+\]
+identically: every tuple $(A_1, \dots, A_K)$ whose combination $\Psi = \Phi(A_1, \dots, A_K)$ vanishes on $H_p$ is already an identical polynomial syzygy $\Psi \equiv 0$.
+\end{theorem}
+
+\begin{proof}
+Because $A + \Delta_0 \le p$, the image of $\Phi$ lies inside $\F_q[X]_{< p}$. A polynomial of degree strictly less than $p$ vanishing on all $p$ distinct elements of $H_p$ is identically zero, so $\ev_{H_p}$ is injective on $\F_q[X]_{< p}$. Hence $\ev_{H_p}(\Phi(v)) = 0$ if and only if $\Phi(v) = 0$. (The corresponding dimension monotonicity $K A - p \le K A - (A + \Delta_0)$ is in \texttt{thm21}, and exact equality $\mathrm{rank}(\Phi) = \mathrm{rank}(\ev_{H_{13}} \circ \Phi) = 4A$ for $r = 2$ shifts, $P \in \{F_a F_b^1\}$, $\Delta_0 = 2D = 10$, and $A \in \{1, 2, 3\}$ at $p = 13, q = 1{,}301$ is kernel-checked in \texttt{cert29}.)
+\end{proof}
+
+\begin{remark}[Multihomogeneous ideal floor, discrete-log obstruction, and the open wall]
+\label{rem:open-wall}
+Two related obstructions sharpen Theorem~\ref{thm:stepanov-nogo}:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Multihomogeneous ideal floor $3D$:} For $r$ shifts $g^{s_1}, \dots, g^{s_r}$, any multihomogeneous polynomial in $(u_1, v_1; \dots; u_r, v_r)$ vanishing on all $3^r$ color tuples $\{[0 : 1], [1 : 0], [1 : -1]\}^r \subset (\PP^1)^r$ lies in the ideal $\langle u_i v_i (u_i + v_i) : 1 \le i \le r \rangle$, whose minimum substituted degree in $(F_0(g^{s_i} X), F_1(g^{s_i} X))$ is $3D$, which cannot beat $D \ge p/3$.
+  \item \emph{Obstruction to transferring characteristic-zero $(1 - \zeta_p)$-adic collapse:} Although $\ker(D_g) = \F_q[X^p]$ mirrors $\ker(d/dx) = \F_p[x^p]$, characteristic-zero cyclotomic proofs rely on the ramified prime $\mathfrak{p} = (1 - \zeta_p)$ collapsing all $p$ points of $H_p$ to $x = 1 \in \F_p$ so that colorings become $(x - 1)$-adic Taylor approximations to $\log(x)^r$. In $\F_q$ ($q \equiv 1 \pmod p$), $H_p$ consists of $p$ separated points with no collapsing valuation, and the discrete-logarithm interpolation polynomial on $H_p$, $L_g(X) = \frac{p - 1}{2} + \sum_{k=1}^{p-1} (g^{-k} - 1)^{-1} X^k$, has maximal degree $p - 1$.
+\end{enumerate}
+Consequently, proving an unconditional linear-gap lower bound $D/p \ge 1/3 + \varepsilon_0$ (or asymptotic capacity $D/p \ge 1/2 - o(1)$) for arbitrary dense plain ($\mu = 1$) triples $F_0 F_1 F_2 = (X^p - 1) Q(X)$ with generic squarefree residuals $Q(X)$ of degree $3D - p = \Theta(p)$ over split prime fields of polynomial size $q = p^C$ remains open. Every linear-gap violation must kill $\Theta(\varepsilon p)$ independent minors of the Sylvester matrix modulo $q$, and both counting heuristics ($q_{\mathrm{crit}} = 3^{1/\varepsilon}$) and our C99 phase-boundary census show zero violations at $D \le 0.38 p$ for $q \ge p^2$.
+\end{remark}
+
 \section{Formalization Scope and Verification Receipts}
 \label{sec:verification}
 
-To keep the boundary between machine-checked kernel proofs and manuscript proofs completely transparent, Table~\ref{tab:scope} separates what is kernel-certified in Lean~4.37.1, what is proved in the text of Sections~\ref{sec:mrs} through~\ref{sec:barriers}, and what is cross-checked in exact Python.
+To keep the boundary between machine-checked kernel proofs and manuscript proofs explicit, Table~\ref{tab:scope} maps all $36$ zero-axiom (\texttt{[]}) Lean~4.37.1 declarations in \texttt{\small anc/\allowbreak PrimeCycle\allowbreak SplitPrime\allowbreak Rigidity.lean}, separating the $15$ universal symbolic \texttt{Nat}/\texttt{Bool} arithmetic skeletons from the $21$ self-certifying finite parameter tables and finite-field certificates, and distinguishing both from the manuscript algebraic-geometry, Stickelberger-Tate, Wronskian, and analytic proofs.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
-\caption{Formalization and verification scope separating zero-axiom Lean~4.37.1 kernel checks from manuscript proofs and standalone Python checks.}
+\caption{Complete formalization scope for all $36$ zero-axiom (\texttt{[]}) Lean~4.37.1 theorems, explicitly distinguishing arithmetic skeletons and finite kernel certificates from manuscript proofs and Python/C99 verification.}
 \label{tab:scope}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
 \toprule
-Result & Kernel-checked in Lean~4.37.1 (axioms \texttt{[]}) & Proved in manuscript / Python \\
+Result & Kernel-checked in Lean~4.37.1 (36 theorems, axioms \texttt{[]}) & Manuscript / Python / C99 \\
 \midrule
-Theorem~\ref{thm:diff-toolkit} (Toolkit) & None (all three proofs are 4 to 15 lines of elementary algebra) & Proved in Section~\ref{subsec:proof-1-1}; 5-term minimality example checked in Python \\
-Theorem~\ref{thm:curve-bound} (Curves, $C = 4$) & 6-sector norm (\texttt{thm1}), Case~1 $1728 h$ (\texttt{thm2}), Pick-Wronskian identity (\texttt{thm3}), Stepanov existence (\texttt{thm4}), all $391$ finite $u \in [9, 399]$ (\texttt{cert10a..d}), tail $u \ge 400$ (\texttt{thm5}) & Minkowski's Second Theorem, Pick's Theorem on $L^{(h)}$, monotonicity for $K \ge 3$, char-$q$ root multiplicity (Section~\ref{subsec:proof-1-2}); cross-checked in Python \\
-Theorem~\ref{thm:tnomial} ($t$-nomials, RS) & Inclusion-exclusion $2 L A \le 2p + L(L - 1) B$ (\texttt{thm8}) & Volume $\Vol(K_R) = t R^{t-1}$ and Minkowski Convex Body Theorem (Section~\ref{subsec:proof-1-3}); Ehrhart check for $2 \le t \le 6$ in Python \\
-Theorem~\ref{thm:hbk} (HBK energy) & $M = 2A$ identity, $N \le 36$, Karamata $34992/1000 < 36$, tail $N \ge 256$ (\texttt{thm6}); all $110$ odd $N \in [37, 255]$ with head check $y \ge N$ and coset bound (\texttt{cert11}) & Multi-coset Stepanov polynomial, Karamata-Cauchy-Schwarz majorization, Parseval Fourier bound (Section~\ref{sec:hbk}); 19-row census in Python \\
-Theorem~\ref{thm:mrs} (Mason-Stothers, MRS) & MRS algebra $3(\mu - 1)A \le (\mu - 1)N + 2k$, $\mu \ge 10$ Johnson crossing, $\mu = 16$ separation (\texttt{thm7}); witnesses at $p \in \{11, 13, 17, 19\}$ with primality, degrees, $\gcd(F_0, F_1) = 1$, $W \neq 0$, and both $\theta$-congruences mod $X^p - 1$ (\texttt{cert12a..d}) & Polynomial-ring Mason-Stothers in $\F_q[X]$ ($q > k$) and $\theta$-Wronskian congruences (Section~\ref{sec:mrs}); Frobenius $q \le k$ sharpness in Python \\
-Theorem~\ref{thm:barriers} (Barriers) & Odd/even energy decompositions $\le 3 t^2$ (\texttt{thm9}); $H_{15} \subset \F_{241}^*$, $H_{21} \subset \F_{463}^*$ with primality (\texttt{cert13}); $\PGL_2$ subfield energy for $t \in \{3, 5, 7, 11\}$ (with non-square check) and $t \in \{2, 4, 8\}$ (char~2 irreducibility check) (\texttt{cert14}); $(47, 104059)$ primality, Sidon floor $4371$, codim-4 checks (\texttt{cert15}) & General-$t$ $\PGL_2$ subfield dichotomy proof and Bombieri-Weil $|1 + \sum| \le 2\sqrt{t}$ bound (Section~\ref{subsec:proof-barriers-ab}); verified for $t \in \{2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17\}$ in Python \\
+Thm.~\ref{thm:diff-toolkit} (Toolkit) & None (elementary 4-15 line algebra) & Proved in Sec.~\ref{subsec:proof-1-1}; 5-term example in Python \\
+Thm.~\ref{thm:curve-bound} (Curves, $C = 4$) & Arithmetic skeletons: 6-sector norm (\texttt{thm1}), $1728 h$ (\texttt{thm2}), Pick-Wronskian identity (\texttt{thm3}), Stepanov $M_{732}$ (\texttt{thm4}), tail $u \ge 400$ (\texttt{thm5}). Finite tables: all $391$ values $u \in [9, 399]$ (\texttt{cert10a..d}) & Minkowski's Second Thm., Pick's Thm., char-$q$ multiplicity (Sec.~\ref{subsec:proof-1-2}); Python cross-check \\
+Thm.~\ref{thm:tnomial} ($t$-nomials, RS) & Arithmetic skeleton: inclusion-exclusion $2LA \le 2p + L(L-1)B$ (\texttt{thm8}) & $\Vol(K_R) = t R^{t-1}$ and Minkowski (Sec.~\ref{subsec:proof-1-3}); Ehrhart check $2 \le t \le 6$ in Python \\
+Thm.~\ref{thm:hbk} (HBK energy) & Arithmetic skeleton: $M = 2A$, $N \le 36$, Karamata, tail $N \ge 256$ (\texttt{thm6}). Finite table: all $110$ odd $N \in [37, 255]$ with head check $y \ge N$ (\texttt{cert11}) & Multi-coset Stepanov, Karamata-Cauchy-Schwarz, Parseval (Sec.~\ref{sec:hbk}); 19-row census in Python \\
+Thms.~\ref{thm:mrs}-\ref{thm:quantum-capacity} (Mason-Stothers, $W_g$, $S_3$-Casoratians, Folded/MRS) & Arithmetic skeletons: $m = 2$ MRS algebra (\texttt{thm7}), all-dim combination, $k \ge 1$ collinear bound, and $m = 2, 3, 4$ Johnson crossings (\texttt{thm17}). Certificates: $p \in \{11, 13, 17, 19\}$ witnesses with primality, coprimality, $W \neq 0$, both $\theta$-congs (\texttt{cert12a..d}); $H_{15}$ $C_{5,(021)} = 0$ collapse (\texttt{cert25}); char-2 $\F_{32}$ $W_g = 9 X^3$ (\texttt{cert28}); $k = 0$ sharpness (\texttt{cert30}) & Mason-Stothers, Artin-lemma $W_g$ nonvanishing, twisted $S_3$-Casoratians, corank divisibility (Sec.~\ref{sec:mrs}); Frobenius lift and $S_3$-Casoratians in Python \\
+Lem.~\ref{lem:cyclic-arc}, Thm.~\ref{thm:stickelberger}, Cor.~\ref{cor:even-m} (Kummer) & Arithmetic skeletons: 2-branch pair inequality (\texttt{thm16}), even-$e$/mod-$3$ parity (\texttt{thm19}), CM($-15$) norm $232^2 + 15 \cdot 66^2 = 4 \cdot 31^3$ (\texttt{thm20}). Certificates: exhaustive interval checks with exact counts 9 to 252 for $5 \le p \le 23$ (\texttt{cert26}); integer Stickelberger $f \le 2$ and $e = 6$ imprimitive check (\texttt{cert27}); odd-$m$ sharpness ($m = 5$ at $(7, 43)$ and $m = 3$, \texttt{cert30}) & Cyclic-arc bijection, Stickelberger ideal and Honda-Tate theory, Albanese even-$m$ rigidity (Sec.~\ref{sec:kummer}); Jacobi sums and $\F_{q^2}$ counts in Python \\
+Thms.~\ref{thm:barriers}, \ref{thm:dihedral}, \ref{thm:stepanov-nogo} (Barriers, Dihedral, No-Go) & Arithmetic skeletons: $\PGL_2$ energy bounds (\texttt{thm9}), $L = 3$ gap and swap/palindromic dimensions (\texttt{thm18}), Stepanov subtraction monotonicity (\texttt{thm21}). Certificates: $H_{15}, H_{21}$ (\texttt{cert13}); odd and char-2 $\PGL_2$ energies (\texttt{cert14}); $(47, 104059)$ Sidon floor (\texttt{cert15}); $p = 29, q > 29^{11}$ witness (\texttt{cert22}); $p = 19, 13$ swap witnesses with $\theta$-congs and $S_3$-Casoratians (\texttt{cert23}, \texttt{cert24}); $p = 13$ Stepanov ranks (\texttt{cert29}) & General-$t$ $\PGL_2$ proof, Bombieri-Weil, Dickson $\Stab = D_{2p}$ proof, $\ev_{H_p}$ injectivity (Sec.~\ref{sec:barriers}); exhaustive $p = 11, 13$ swap/squarefree-$Q$ orbits and $p = 17$ to $89$ sampling in C99 and Python \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection*{Reproducibility Receipts}
-The standalone Lean~4.37.1 module \texttt{\small anc/PrimeCycleSplitPrimeRigidity.lean} has zero imports (core \texttt{Init} only), zero \texttt{set\_option} directives, zero \texttt{sorry}, zero \texttt{native\_decide}, and $21 / 21$ exported theorems whose \texttt{\#print axioms} footprint is empty (\texttt{[]}). It compiles cleanly with zero warnings via
+The standalone Lean~4.37.1 module \texttt{\small anc/PrimeCycleSplitPrimeRigidity.lean} has zero imports (core \texttt{Init} only), zero \texttt{set\_option} directives, zero \texttt{sorry}, zero \texttt{native\_decide}, and $36 / 36$ exported theorems whose \texttt{\#print axioms} footprint is empty (\texttt{[]}). It compiles cleanly with zero warnings via
 \begin{center}
 \texttt{\footnotesize lean -o PrimeCycleSplitPrimeRigidity.olean PrimeCycleSplitPrimeRigidity.lean}
 \end{center}
@@ -835,9 +836,10 @@ and passes the independent external kernel verifier via
 \begin{center}
 \texttt{\footnotesize LEAN\_PATH=. leanchecker PrimeCycleSplitPrimeRigidity}
 \end{center}
-with exit status~$0$. The zero-dependency Python~3 script \texttt{\small anc/verify\ub split\ub prime\ub rigidity.py} passes under \texttt{\small python3 -W error} with exit status~$0$.
+with exit status~$0$. The zero-dependency Python~3 script \texttt{\small anc/verify\ub split\ub prime\ub rigidity.py} passes under \texttt{\small python3 -W error} with exit status~$0$, and the companion strict C99 phase-boundary engine \texttt{\small scripts/phase\ub boundary\ub c99.c} in the public repository compiles cleanly under \texttt{\small clang -O3 -Wall -Wextra -Werror -std=c99} and reproduces all exhaustive $p = 11, 13$ orbit/swap/squarefree-$Q$ counts and $p = 17$ to $89$ sampled tables.
 
-\begin{thebibliography}{11}
+\clearpage
+\begin{thebibliography}{17}
 
 \bibitem{Bombieri1966}
 E.~Bombieri,
@@ -849,15 +851,30 @@ J.~Bourgain, A.~A.~Glibichuk, and S.~V.~Konyagin,
 \emph{Estimates for the number of sums and products and for exponential sums in fields of prime order},
 Journal of the London Mathematical Society \textbf{73} (2006), no.~2, 380-398.
 
+\bibitem{Dickson1901}
+L.~E.~Dickson,
+\emph{Linear Groups with an Exposition of the Galois Field Theory},
+B.~G.~Teubner, Leipzig, 1901.
+
 \bibitem{GuruswamiSudan1999}
 V.~Guruswami and M.~Sudan,
 \emph{Improved decoding of Reed-Solomon and algebraic-geometry codes},
 IEEE Transactions on Information Theory \textbf{45} (1999), no.~6, 1757-1767.
 
+\bibitem{GuruswamiWang2013}
+V.~Guruswami and C.~Wang,
+\emph{Linear-algebraic list decoding for variants of Reed-Solomon codes},
+IEEE Transactions on Information Theory \textbf{59} (2013), no.~6, 3257-3268.
+
 \bibitem{HeathBrownKonyagin2000}
 D.~R.~Heath-Brown and S.~V.~Konyagin,
 \emph{New bounds for Gauss sums derived from $k$-th powers, and for Heilbronn's exponential sum},
 The Quarterly Journal of Mathematics \textbf{51} (2000), no.~2, 221-235.
+
+\bibitem{Honda1968}
+T.~Honda,
+\emph{Isogeny classes of abelian varieties over finite fields},
+Journal of the Mathematical Society of Japan \textbf{20} (1968), 83-95.
 
 \bibitem{Kopparty2015}
 S.~Kopparty,
@@ -889,10 +906,25 @@ S.~A.~Stepanov,
 \emph{On the number of points of a hyperelliptic curve over a finite prime field},
 Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya \textbf{33} (1969), 1171-1181.
 
+\bibitem{Stickelberger1890}
+L.~Stickelberger,
+\emph{Ueber eine Verallgemeinerung der Kreistheilung},
+Mathematische Annalen \textbf{37} (1890), 321-367.
+
 \bibitem{Stothers1981}
 W.~W.~Stothers,
 \emph{Polynomial identities and Hauptmoduln},
 The Quarterly Journal of Mathematics \textbf{32} (1981), no.~3, 349-370.
+
+\bibitem{Tate1968}
+J.~Tate,
+\emph{Classes d'isog\'enie des vari\'et\'es ab\'eliennes sur un corps fini (d'apr\`es T.~Honda)},
+S\'eminaire Bourbaki, Exp.~352, 1968/69, Lecture Notes in Mathematics, vol.~179, Springer, 1971, 95-110.
+
+\bibitem{Weil1952}
+A.~Weil,
+\emph{Jacobi sums as ``Gr\"ossencharaktere''},
+Transactions of the American Mathematical Society \textbf{73} (1952), 487-495.
 
 \end{thebibliography}
 

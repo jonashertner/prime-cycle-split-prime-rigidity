@@ -1,23 +1,38 @@
 /-
   PrimeCycleSplitPrimeRigidity.lean
-  Standalone ZERO-IMPORT, ZERO-`set_option`, STRICTLY ZERO-AXIOM (`[]`),
+  Standalone ZERO-IMPORT (core `Init` only), ZERO-`set_option`, STRICTLY ZERO-AXIOM (`[]`),
   ZERO-`sorry`, ZERO-`native_decide` Lean 4.37.1 formalization and external-`leanchecker`
-  certification for:
+  certification for v2.0.0 of:
   "Intrinsic Positive-Characteristic Rigidity and Structural Boundaries on Split Prime Cycles"
 
-  Scope honesty:
-  - Part 1 (9 universal symbolic theorems over Nat/Bool) certifies the algebraic and
-    arithmetic inequality backbones of Theorems 1.2, 1.3, 1.4, 1.5, and 2.1.
-  - Part 2 (12 self-certifying computational theorems) certifies the finite rational
-    parameter tables (u in [9, 399] for Theorem 1.2; all 110 odd N in [37, 255] with
-    explicit termination head check y >= N for Theorem 1.4) and all concrete finite-field
-    witnesses with deterministic primality, coprimality, exact degrees, both theta-Wronskian
-    congruences mod (X^p - 1), explicit quadratic non-residue / irreducibility checks,
-    both odd- and even-characteristic PGL_2-inverted subfield energies, and the exact
-    Sidon-floor / codimension-4 audit of (p = 47, q = 104059).
-  - Analytic, geometric, and polynomial-ring steps (Minkowski's theorems, Pick's theorem,
-    prime-field Wronskian nonvanishing, Mason-Stothers, and Karamata-Cauchy-Schwarz)
-    are proved in full in the accompanying manuscript `main.tex`.
+  Scope honesty (36 exported theorems, all with empty axiom footprint `[]`):
+  - Part 1 (9 universal symbolic Nat/Bool arithmetic backbones, `thm1`..`thm9`):
+    certifies the algebraic and arithmetic inequality backbones of Theorems 1.2, 1.3, 1.4,
+    1.5, and 2.1.
+  - Part 2 (12 self-certifying computational certificates, `cert10a`..`cert15`):
+    certifies finite rational parameter tables (u in [9, 399] for Theorem 1.2; all 110 odd
+    N in [37, 255] with termination head check y >= N for Theorem 1.4) and finite-field
+    witnesses (primality, coprimality, exact degrees, both theta-Wronskian congruences mod
+    X^p - 1, odd and char-2 PGL_2-inverted subfield energies, and (47, 104059) Sidon floor).
+  - Part 3 (6 universal symbolic Nat arithmetic skeletons, `thm16`..`thm21`):
+    honestly labeled elementary Nat arithmetic skeletons supporting Lemma 3.1 (Cyclic-Arc
+    Stabilizer pair-count inequality), Theorem 2.2 (all-dimension Folded/MRS combination,
+    collinear k >= 1 bound, and m = 2, 3, 4 half-rate Johnson crossings), Theorem 6.1
+    (L = 3 gap and swap/palindromic dimension subtraction), Theorem 3.2 (even-e parity
+    non-resonance and p = 5, e = 3, d = 2, q = 31 CM(-15) norm identity), and Theorem 6.2
+    (linear Stepanov dimension monotonicity). These declarations formalize the arithmetic
+    skeletons only; the algebraic-geometry, Stickelberger-Tate, Wronskian, and stabilizer
+    proofs reside in `paper/main.tex`.
+  - Part 4 (9 self-certifying finite-field and algebraic kernel certificates, `cert22`..`cert30`):
+    certifies the p = 29, q > 29^11 palindromic Sidon-floor witness (`cert22`), the full-cycle
+    swap-involution witnesses at p = 19, q > 15*19^4 (`cert23`) and p = 13, q > 7*13^2
+    (`cert24`), composite H_15 twisted Casoratian collapse (`cert25`), exhaustive Cyclic-Arc
+    Stabilizer verification with exact interval counts 9..252 across 5 <= p <= 23 (`cert26`),
+    exact integer Stickelberger f <= 2 classification plus e = 6 imprimitive supersingularity
+    check (`cert27`), char-2 F_32 / H_31 quantum-g Wronskian separation (`cert28`), exact
+    p = 13, q = 1301 linear Stepanov rank equality (`cert29`), and explicit sharpness
+    counterexamples for odd-m square residuals (coprime m = 5 at p = 7, q = 43 and coprime
+    m = 3) and m = 2 folded RS at k = 0 (`cert30`).
 -/
 
 namespace PrimeCycleSplitPrimeRigidity
@@ -1268,6 +1283,1126 @@ theorem cert15_p47_q104059_sidon_floor_and_codim4 :
     3 ^ 47 > 104059 ^ 4 := by
   decide
 
+
+/-! ### Part 3: Six Universal Symbolic Nat Arithmetic Skeletons (`[]`) -/
+
+private theorem z_add_left_comm (a b c : Nat) : a + (b + c) = b + (a + c) := by
+  rw [← Nat.add_assoc, Nat.add_comm a b, Nat.add_assoc]
+
+private theorem z_add_sub_cancel (a b : Nat) : (a + b) - b = a := by
+  induction b with
+  | zero => rfl
+  | succ k ih =>
+    change (a + k + 1) - (k + 1) = a
+    rw [z_succ_sub_succ]
+    exact ih
+
+private theorem z_add_sub_cancel_right {y x : Nat} (h : y ≤ x) : (x - y) + y = x := by
+  rw [Nat.add_comm, z_add_sub_cancel_left h]
+
+private theorem z_zero_sub (b : Nat) : 0 - b = 0 := by
+  induction b with
+  | zero => rfl
+  | succ k ih => change Nat.pred (0 - k) = 0; rw [ih]; rfl
+
+private theorem z_sub_eq_zero_of_le {a b : Nat} (h : a ≤ b) : a - b = 0 := by
+  induction a generalizing b with
+  | zero => exact z_zero_sub b
+  | succ a' ih =>
+    cases b with
+    | zero => exact False.elim (Nat.not_lt_zero a' h)
+    | succ b' => rw [z_succ_sub_succ]; exact ih (Nat.le_of_succ_le_succ h)
+
+private theorem z_sub_le_sub_left {a b c : Nat} (h : a ≤ b) : c - b ≤ c - a := by
+  induction c with
+  | zero => rw [z_zero_sub, z_zero_sub]; exact Nat.le_refl 0
+  | succ n ih =>
+    cases Nat.lt_or_ge n b with
+    | inl hnb =>
+      have hzero : (n + 1) - b = 0 := z_sub_eq_zero_of_le hnb
+      rw [hzero]
+      exact Nat.zero_le _
+    | inr hbn =>
+      have han : a ≤ n := Nat.le_trans h hbn
+      have h1 : (n + 1) - b = (n - b) + 1 := by
+        have hb : b + (n - b) = n := z_add_sub_cancel_left hbn
+        have hsum : b + ((n - b) + 1) = n + 1 := by rw [← Nat.add_assoc, hb]
+        rw [← hsum, Nat.add_comm b ((n - b) + 1), z_add_sub_cancel]
+      have h2 : (n + 1) - a = (n - a) + 1 := by
+        have ha : a + (n - a) = n := z_add_sub_cancel_left han
+        have hsum : a + ((n - a) + 1) = n + 1 := by rw [← Nat.add_assoc, ha]
+        rw [← hsum, Nat.add_comm a ((n - a) + 1), z_add_sub_cancel]
+      rw [h1, h2]
+      exact Nat.succ_le_succ ih
+
+private theorem z_le_of_add_le_add_right {a b c : Nat} (h : a + c ≤ b + c) : a ≤ b := by
+  induction c with
+  | zero => exact h
+  | succ k ih => exact ih (Nat.le_of_succ_le_succ h)
+
+private theorem z_two_mul (x : Nat) : 2 * x = x + x := by
+  rw [Nat.succ_mul, Nat.one_mul]
+
+private theorem z_sq (x : Nat) : x ^ 2 = x * x := by
+  rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+
+private theorem z_quad_expand (a b t : Nat) :
+    (a * t + b) * (a * t + b) = (a * a) * (t * t) + (2 * a * b) * t + b * b := by
+  rw [z_add_mul, Nat.mul_add, Nat.mul_add]
+  have h1 : a * t * (a * t) = (a * a) * (t * t) := by
+    rw [z_mul_assoc, z_mul_left_comm t a t, ← z_mul_assoc]
+  have h2 : a * t * b = a * b * t := z_mul_right_comm a t b
+  have h3 : b * (a * t) = a * b * t := by rw [z_mul_left_comm, ← z_mul_assoc]
+  have h4 : a * b * t + a * b * t = (2 * a * b) * t := by
+    rw [← z_two_mul (a * b * t), ← z_mul_assoc, ← z_mul_assoc]
+  rw [h1, h2, h3, Nat.add_assoc, ← Nat.add_assoc (a * b * t) (a * b * t) (b * b), h4, ← Nat.add_assoc]
+
+private theorem z_lin_quad_combine (c1 c2 c3 d1 d2 d3 t : Nat) :
+    (c1 * (t * t) + c2 * t + c3) + (d1 * (t * t) + d2 * t + d3) =
+    (c1 + d1) * (t * t) + (c2 + d2) * t + (c3 + d3) := by
+  rw [z_add_mul, z_add_mul]
+  have s1 : (c1 * (t * t) + c2 * t + c3) + (d1 * (t * t) + d2 * t + d3) =
+            (c1 * (t * t) + d1 * (t * t)) + ((c2 * t + d2 * t) + (c3 + d3)) := by
+    rw [Nat.add_assoc (c1 * (t * t)) (c2 * t) c3]
+    rw [Nat.add_assoc (d1 * (t * t)) (d2 * t) d3]
+    rw [Nat.add_assoc (c1 * (t * t)) (c2 * t + c3) (d1 * (t * t) + (d2 * t + d3))]
+    rw [z_add_left_comm (c2 * t + c3) (d1 * (t * t)) (d2 * t + d3)]
+    rw [← Nat.add_assoc (c1 * (t * t)) (d1 * (t * t)) ((c2 * t + c3) + (d2 * t + d3))]
+    rw [Nat.add_assoc (c2 * t) c3 (d2 * t + d3)]
+    rw [z_add_left_comm c3 (d2 * t) d3]
+    rw [← Nat.add_assoc (c2 * t) (d2 * t) (c3 + d3)]
+  rw [s1, ← Nat.add_assoc]
+
+private theorem z_mul_quad (k c1 c2 c3 t : Nat) :
+    k * (c1 * (t * t) + c2 * t + c3) = (k * c1) * (t * t) + (k * c2) * t + (k * c3) := by
+  rw [Nat.mul_add, Nat.mul_add, z_mul_assoc, z_mul_assoc]
+
+private theorem z_lt_of_add_pos {a b d : Nat} (h : a + (d + 1) = b) : a < b := by
+  rw [← h, ← Nat.add_assoc]
+  exact Nat.succ_le_succ (Nat.le_add_right a d)
+
+/-- Theorem 16 (Arithmetic skeleton of Lemma 3.1, Cyclic-Arc Stabilizer Lemma):
+    Proves the two-branch Nat pair-count inequality for p >= 5, 2 <= k <= p - 2,
+    and 2 <= r with 2*r + 1 <= p. Does not formalize (Z/pZ)^*, intervals, or bijections
+    (the full proof is in Section 3 of `main.tex`, and exhaustive checks for 5 <= p <= 23
+    are kernel-certified in `cert26`). -/
+theorem thm16_cyclic_arc_stabilizer_pair_bound (p k r : Nat)
+    (hk2 : 2 ≤ k) (hkp : k + 2 ≤ p) (hr2 : 2 ≤ r) (hrp : 2 * r + 1 ≤ p) :
+    (k ≤ p - r → k - r < k - 1) ∧
+    (p - r < k → (k - r) + (k - (p - r)) < k - 1) := by
+  have hr_le_p : r ≤ p := by
+    have h1 : r ≤ 2 * r := by rw [z_two_mul]; exact Nat.le_add_right r r
+    exact Nat.le_trans h1 (Nat.le_trans (Nat.le_succ _) hrp)
+  have h1_le_k : 1 ≤ k := Nat.le_trans (Nat.le_succ 1) hk2
+  constructor
+  · intro _
+    cases Nat.lt_or_ge k r with
+    | inl hkr =>
+      have hz : k - r = 0 := z_sub_eq_zero_of_le (Nat.le_of_lt hkr)
+      rw [hz]
+      have hsum : 1 + 1 ≤ (k - 1) + 1 := by rw [z_add_sub_cancel_right h1_le_k]; exact hk2
+      exact Nat.le_of_succ_le_succ hsum
+    | inr hrk =>
+      have hkr : (k - r) + r = k := z_add_sub_cancel_right hrk
+      have hk1 : (k - 1) + 1 = k := z_add_sub_cancel_right h1_le_k
+      have hstep : (k - r) + 2 ≤ (k - 1) + 1 := by
+        calc (k - r) + 2
+            ≤ (k - r) + r := Nat.add_le_add_left hr2 (k - r)
+          _ = k := hkr
+          _ = (k - 1) + 1 := hk1.symm
+      have hstep' : ((k - r) + 1) + 1 ≤ (k - 1) + 1 := by
+        rw [Nat.add_assoc]; exact hstep
+      exact Nat.le_of_succ_le_succ hstep'
+  · intro hwrap
+    have hr_lt_pr : r < p - r := by
+      have h1 : r + r + 1 ≤ p := by rw [← z_two_mul]; exact hrp
+      have h2 : (r + 1) + r ≤ (p - r) + r := by
+        rw [z_add_sub_cancel_right hr_le_p, z_add_right_comm]
+        exact h1
+      exact z_le_of_add_le_add_right h2
+    have hrk : r ≤ k := Nat.le_of_lt (Nat.lt_trans hr_lt_pr hwrap)
+    have hprk : p - r ≤ k := Nat.le_of_lt hwrap
+    have hsum : ((k - r) + (k - (p - r))) + p = k + k := by
+      have hp_split : r + (p - r) = p := z_add_sub_cancel_left hr_le_p
+      have h2 : (k - r) + (k - (p - r)) + (r + (p - r)) =
+                ((k - r) + r) + ((k - (p - r)) + (p - r)) := by
+        rw [Nat.add_assoc, ← Nat.add_assoc (k - (p - r)) r (p - r),
+            Nat.add_comm (k - (p - r)) r, Nat.add_assoc r (k - (p - r)) (p - r), ← Nat.add_assoc]
+      calc ((k - r) + (k - (p - r))) + p
+          = (k - r) + (k - (p - r)) + (r + (p - r)) := by rw [hp_split]
+        _ = ((k - r) + r) + ((k - (p - r)) + (p - r)) := h2
+        _ = k + k := by rw [z_add_sub_cancel_right hrk, z_add_sub_cancel_right hprk]
+    have hkk2 : k + k + 2 ≤ k + p := by
+      rw [Nat.add_assoc]
+      exact Nat.add_le_add_left hkp k
+    have hlhs2 : ((k - r) + (k - (p - r)) + 2) + p ≤ k + p := by
+      rw [z_add_right_comm, hsum]
+      exact hkk2
+    have hfinal : (k - r) + (k - (p - r)) + 2 ≤ k := z_le_of_add_le_add_right hlhs2
+    have hk1 : (k - 1) + 1 = k := z_add_sub_cancel_right h1_le_k
+    have hfinal' : ((k - r) + (k - (p - r)) + 1) + 1 ≤ (k - 1) + 1 := by
+      rw [Nat.add_assoc, hk1]; exact hfinal
+    exact Nat.le_of_succ_le_succ hfinal'
+
+/-- Theorem 17 (Arithmetic skeleton of Theorem 2.2(c), All-Dimension Folded & MRS Capacity):
+    (a) General m-dimensional Nat combination (with explicit m <= mu precondition so mu + 1 - m >= 1).
+    (b) Collinear m = 2 arithmetic bound for all k >= 1 and mu >= 2 (showing why k >= 1 closes
+        the collinear case whereas k = 0 fails as certified in `cert30`).
+    (c) Universal exact half-rate Johnson crossings for m = 2 (mu >= 10), m = 3 (mu >= 12),
+        and m = 4 (mu >= 15).
+    Does not formalize W_g, polynomial corank divisibility, or affine independence (proved in Section 2). -/
+theorem thm17_folded_and_mrs_all_dim_capacity (m mu N k A S t : Nat)
+    (_hm_le_mu : m ≤ mu)
+    (hcount : (m + 1) * A ≤ N + S)
+    (hwronsk : (mu + 1 - m) * S + m * (m - 1) ≤ m * k) :
+    ((m + 1) * (mu + 1 - m) * A + m * (m - 1) ≤ (mu + 1 - m) * N + m * k) ∧
+    (∀ N2 k2 A2 s2 mu2 : Nat,
+      2 ≤ mu2 → 1 ≤ k2 → 3 * A2 ≤ N2 + 2 * s2 → mu2 * s2 ≤ k2 →
+      3 * (mu2 - 1) * A2 + 2 ≤ (mu2 - 1) * N2 + 2 * k2) ∧
+    (2 * (2 * (t + 10) - 1) ^ 2 < (3 * (t + 10 - 1)) ^ 2) ∧
+    (2 * (5 * (t + 12) - 4) ^ 2 < (8 * (t + 12 - 2)) ^ 2) ∧
+    (2 * (3 * (t + 15) - 3) ^ 2 < (5 * (t + 15 - 3)) ^ 2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h1 : (mu + 1 - m) * ((m + 1) * A) ≤ (mu + 1 - m) * (N + S) :=
+      Nat.mul_le_mul_left (mu + 1 - m) hcount
+    have h2 : (m + 1) * (mu + 1 - m) * A ≤ (mu + 1 - m) * N + (mu + 1 - m) * S := by
+      rw [Nat.mul_add] at h1
+      have hcomm : (m + 1) * (mu + 1 - m) * A = (mu + 1 - m) * ((m + 1) * A) := by
+        rw [Nat.mul_comm (m + 1) (mu + 1 - m), z_mul_assoc]
+      rw [hcomm]
+      exact h1
+    have h3 : (m + 1) * (mu + 1 - m) * A + m * (m - 1) ≤
+              (mu + 1 - m) * N + ((mu + 1 - m) * S + m * (m - 1)) := by
+      rw [← Nat.add_assoc]
+      exact Nat.add_le_add_right h2 (m * (m - 1))
+    exact Nat.le_trans h3 (Nat.add_le_add_left hwronsk ((mu + 1 - m) * N))
+  · intro N2 k2 A2 s2 mu2 hmu2 hk2 h3A hms
+    have h1_le_mu2 : 1 ≤ mu2 := Nat.le_trans (by decide : 1 ≤ 2) hmu2
+    have hmul : 3 * (mu2 - 1) * A2 ≤ (mu2 - 1) * N2 + 2 * ((mu2 - 1) * s2) := by
+      have hm := Nat.mul_le_mul_left (mu2 - 1) h3A
+      rw [Nat.mul_add, z_mul_left_comm (mu2 - 1) 2 s2] at hm
+      have hL : 3 * (mu2 - 1) * A2 = (mu2 - 1) * (3 * A2) := by
+        rw [Nat.mul_comm 3 (mu2 - 1), z_mul_assoc]
+      rw [hL]
+      exact hm
+    cases s2 with
+    | zero =>
+      rw [Nat.mul_zero, Nat.mul_zero, Nat.add_zero] at hmul
+      have h2k : 2 ≤ 2 * k2 := by
+        have hm := Nat.mul_le_mul_left 2 hk2
+        rw [Nat.mul_one] at hm
+        exact hm
+      exact Nat.add_le_add hmul h2k
+    | succ s' =>
+      have h2le : 2 ≤ 2 * (s' + 1) := by
+        have hm := Nat.mul_le_mul_left 2 (Nat.succ_pos s')
+        rw [Nat.mul_one] at hm
+        exact hm
+      have hstep : 3 * (mu2 - 1) * A2 + 2 ≤
+          (mu2 - 1) * N2 + (2 * ((mu2 - 1) * (s' + 1)) + 2 * (s' + 1)) := by
+        rw [← Nat.add_assoc]
+        exact Nat.add_le_add hmul h2le
+      have hcomb : 2 * ((mu2 - 1) * (s' + 1)) + 2 * (s' + 1) = 2 * (mu2 * (s' + 1)) := by
+        rw [← Nat.mul_add, ← z_succ_mul (mu2 - 1) (s' + 1), z_add_sub_cancel_right h1_le_mu2]
+      rw [hcomb] at hstep
+      exact Nat.le_trans hstep (Nat.add_le_add_left (Nat.mul_le_mul_left 2 hms) _)
+  · have ha : 2 * (t + 10) - 1 = 2 * t + 19 := by
+      rw [Nat.mul_add]; exact z_add_sub_cancel (2 * t + 19) 1
+    have hb : 3 * (t + 10 - 1) = 3 * t + 27 := by
+      have hs : t + 10 - 1 = t + 9 := z_add_sub_cancel (t + 9) 1
+      rw [hs, Nat.mul_add]
+    rw [ha, hb, z_sq, z_sq, z_quad_expand 2 19 t, z_quad_expand 3 27 t, z_mul_quad]
+    have hid : (2 * (2 * 2) * (t * t) + 2 * (2 * 2 * 19) * t + 2 * (19 * 19)) +
+               (1 * (t * t) + 10 * t + 6 + 1) =
+               3 * 3 * (t * t) + 2 * 3 * 27 * t + 27 * 27 := by
+      rw [Nat.add_assoc (1 * (t * t) + 10 * t) 6 1]
+      exact z_lin_quad_combine (2 * (2 * 2)) (2 * (2 * 2 * 19)) (2 * (19 * 19)) 1 10 7 t
+    exact z_lt_of_add_pos hid
+  · have ha : 5 * (t + 12) - 4 = 5 * t + 56 := by
+      rw [Nat.mul_add]; exact z_add_sub_cancel (5 * t + 56) 4
+    have hb : 8 * (t + 12 - 2) = 8 * t + 80 := by
+      have hs : t + 12 - 2 = t + 10 := z_add_sub_cancel (t + 10) 2
+      rw [hs, Nat.mul_add]
+    rw [ha, hb, z_sq, z_sq, z_quad_expand 5 56 t, z_quad_expand 8 80 t, z_mul_quad]
+    have hid : (2 * (5 * 5) * (t * t) + 2 * (2 * 5 * 56) * t + 2 * (56 * 56)) +
+               (14 * (t * t) + 160 * t + 127 + 1) =
+               8 * 8 * (t * t) + 2 * 8 * 80 * t + 80 * 80 := by
+      rw [Nat.add_assoc (14 * (t * t) + 160 * t) 127 1]
+      exact z_lin_quad_combine (2 * (5 * 5)) (2 * (2 * 5 * 56)) (2 * (56 * 56)) 14 160 128 t
+    exact z_lt_of_add_pos hid
+  · have ha : 3 * (t + 15) - 3 = 3 * t + 42 := by
+      rw [Nat.mul_add]; exact z_add_sub_cancel (3 * t + 42) 3
+    have hb : 5 * (t + 15 - 3) = 5 * t + 60 := by
+      have hs : t + 15 - 3 = t + 12 := z_add_sub_cancel (t + 12) 3
+      rw [hs, Nat.mul_add]
+    rw [ha, hb, z_sq, z_sq, z_quad_expand 3 42 t, z_quad_expand 5 60 t, z_mul_quad]
+    have hid : (2 * (3 * 3) * (t * t) + 2 * (2 * 3 * 42) * t + 2 * (42 * 42)) +
+               (7 * (t * t) + 96 * t + 71 + 1) =
+               5 * 5 * (t * t) + 2 * 5 * 60 * t + 60 * 60 := by
+      rw [Nat.add_assoc (7 * (t * t) + 96 * t) 71 1]
+      exact z_lin_quad_combine (2 * (3 * 3)) (2 * (2 * 3 * 42)) (2 * (42 * 42)) 7 96 72 t
+    exact z_lt_of_add_pos hid
+
+/-- Theorem 18 (Counting and dimension-subtraction skeleton of Theorem 6.1, Dihedral Codimension-Halving):
+    Proves the L = 3 gap inequality 3*A + 2*D <= p + 2*k + N and the swap/palindromic column-count
+    subtraction identities. Does not formalize Sylvester matrices, D_{2p}, or PGL_2 stabilizers
+    (proved in Section 6 of `main.tex`). -/
+theorem thm18_dihedral_codim_halving_and_L3_gap (p k A n0 n1 N s3 D d' : Nat)
+    (hpart : n0 + n1 + N + s3 = p)
+    (hagree : 3 * A ≤ n1 + 2 * N + 3 * s3)
+    (hdeg : D + s3 ≤ k) :
+    (3 * A + 2 * D ≤ p + 2 * k + N) ∧
+    ((3 * D + 3) - (2 * D + 3) = D ∧ 2 * (D + 1) = (2 * D + 3) - 1 ∧ (2 * D + 3) - 2 * D = 3) ∧
+    (let d := d' + 1; let Np := 2 * d + 2; let Dp := 2 * d; let Nf := 2 * Np;
+      (3 * d + 3) - Np = d + 1 ∧ Nf - 2 * Dp = 4 ∧ (3 * Dp + 3) - Nf + 2 = Dp + 1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have hsum1 : n1 + 2 * N + 3 * s3 ≤ (n0 + n1 + N + s3) + N + 2 * s3 := by
+      have heq : (n0 + n1 + N + s3) + N + 2 * s3 = n0 + (n1 + 2 * N + 3 * s3) := by
+        rw [z_two_mul N, Nat.succ_mul 2 s3, z_two_mul s3]
+        rw [Nat.add_assoc n0 n1 N, Nat.add_assoc n0 (n1 + N) s3]
+        rw [Nat.add_assoc n0 (n1 + N + s3) N, Nat.add_assoc n0 (n1 + N + s3 + N) (s3 + s3)]
+        have hinner : n1 + N + s3 + N + (s3 + s3) = n1 + (N + N) + (s3 + s3 + s3) := by
+          rw [z_add_right_comm (n1 + N) s3 N]
+          rw [Nat.add_assoc n1 N N]
+          rw [Nat.add_assoc (n1 + (N + N)) s3 (s3 + s3)]
+          rw [Nat.add_assoc s3 s3 s3]
+        rw [hinner]
+      rw [heq]
+      exact Nat.le_add_left _ n0
+    rw [hpart] at hsum1
+    have hstep1 : 3 * A ≤ p + N + 2 * s3 := Nat.le_trans hagree hsum1
+    have hstep2 : 3 * A + 2 * D ≤ (p + N + 2 * s3) + 2 * D := Nat.add_le_add_right hstep1 (2 * D)
+    have hstep3 : (p + N + 2 * s3) + 2 * D = p + 2 * (D + s3) + N := by
+      rw [Nat.mul_add, Nat.add_comm (2 * D) (2 * s3)]
+      rw [Nat.add_assoc p N (2 * s3), Nat.add_assoc p (N + 2 * s3) (2 * D)]
+      rw [Nat.add_assoc N (2 * s3) (2 * D), Nat.add_comm N (2 * s3 + 2 * D), ← Nat.add_assoc]
+    rw [hstep3] at hstep2
+    have hdeg2 : 2 * (D + s3) ≤ 2 * k := Nat.mul_le_mul_left 2 hdeg
+    exact Nat.le_trans hstep2 (Nat.add_le_add_right (Nat.add_le_add_left hdeg2 p) N)
+  · refine ⟨?_, ?_, ?_⟩
+    · have h1 : 3 * D + 3 = D + (2 * D + 3) := by
+        rw [Nat.succ_mul 2 D, Nat.add_comm (2 * D) D, Nat.add_assoc]
+      rw [h1, z_add_sub_cancel]
+    · rw [Nat.mul_add, Nat.mul_one]
+      exact (z_add_sub_cancel (2 * D + 2) 1).symm
+    · rw [Nat.add_comm (2 * D) 3, z_add_sub_cancel]
+  · refine ⟨?_, ?_, ?_⟩
+    · have h1 : 3 * (d' + 1) + 3 = (d' + 1 + 1) + (2 * (d' + 1) + 2) := by
+        rw [Nat.succ_mul 2 (d' + 1), Nat.add_comm (2 * (d' + 1)) (d' + 1)]
+        rw [Nat.add_assoc (d' + 1) (2 * (d' + 1)) 3]
+        rw [Nat.add_assoc (d' + 1) 1 (2 * (d' + 1) + 2)]
+        rw [z_add_left_comm 1 (2 * (d' + 1)) 2]
+      rw [h1, z_add_sub_cancel]
+    · have h2 : 2 * (2 * (d' + 1) + 2) = 4 + 2 * (2 * (d' + 1)) := by
+        rw [Nat.mul_add, Nat.add_comm]
+      rw [h2, z_add_sub_cancel]
+    · have h3 : 3 * (2 * (d' + 1)) + 3 = (2 * d' + 1) + 2 * (2 * (d' + 1) + 2) := by
+        have hd : 2 * (d' + 1) = 2 * d' + 2 := by rw [Nat.mul_add, Nat.mul_one]
+        rw [hd]
+        rw [Nat.mul_add 3 (2 * d') 2, Nat.mul_add 2 (2 * d' + 2) 2, Nat.mul_add 2 (2 * d') 2]
+        rw [Nat.succ_mul 2 (2 * d'), z_two_mul (2 * d')]
+        have hL : 2 * d' + 2 * d' + 2 * d' + 3 * 2 + 3 = 2 * d' + 2 * d' + 2 * d' + 9 := by
+          rw [Nat.add_assoc]
+        have hR : 2 * d' + 1 + (2 * d' + 2 * d' + 2 * 2 + 2 * 2) =
+                  2 * d' + 2 * d' + 2 * d' + 9 := by
+          rw [Nat.add_assoc (2 * d' + 2 * d') (2 * 2) (2 * 2)]
+          rw [Nat.add_assoc (2 * d') 1 (2 * d' + 2 * d' + (2 * 2 + 2 * 2))]
+          rw [z_add_left_comm 1 (2 * d' + 2 * d') (2 * 2 + 2 * 2)]
+          rw [← Nat.add_assoc (2 * d') (2 * d' + 2 * d') (1 + (2 * 2 + 2 * 2))]
+          rw [← Nat.add_assoc (2 * d') (2 * d') (2 * d')]
+        rw [hL, hR]
+      rw [h3, z_add_sub_cancel]
+      rw [Nat.mul_add, Nat.mul_one, Nat.add_assoc]
+
+/-- Theorem 19 (Elementary parity and mod-3 arithmetic skeleton of Theorem 3.2(b)):
+    Proves 2*d' + 1 != (2*m)*q (ruling out supersingular resonance for primitive characters of
+    every even e) and 3 | (2*(3*q + r) + 1) <-> r = 1. Does not formalize curves C_{e,d} or
+    Stickelberger's theorem (proved in Section 3 of `main.tex`). -/
+theorem thm19_stickelberger_even_e_nonresonance (m q d' r : Nat) (hr : r < 3) :
+    (2 * d' + 1 ≠ (2 * m) * q) ∧
+    ((∃ t, 2 * (3 * q + r) + 1 = 3 * t) ↔ r = 1) := by
+  constructor
+  · intro heq
+    have hneq : ∀ a b : Nat, 2 * a + 1 ≠ 2 * b := by
+      intro a
+      induction a with
+      | zero =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have h1 : 2 * (b' + 1) = (2 * b' + 1) + 1 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [h1] at h
+          exact Nat.noConfusion (Nat.succ.inj h)
+      | succ a' ih =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have hL : 2 * (a' + 1) + 1 = (2 * a' + 1) + 2 := by
+            rw [Nat.mul_add, Nat.mul_one, z_add_right_comm]
+          have hR : 2 * (b' + 1) = 2 * b' + 2 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [hL, hR] at h
+          exact ih b' (Nat.succ.inj (Nat.succ.inj h))
+    rw [z_mul_assoc] at heq
+    exact hneq d' (m * q) heq
+  · have h3neq1 : ∀ a b : Nat, 3 * a + 1 ≠ 3 * b := by
+      intro a
+      induction a with
+      | zero =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have h1 : 3 * (b' + 1) = (3 * b' + 2) + 1 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [h1] at h
+          exact Nat.noConfusion (Nat.succ.inj h)
+      | succ a' ih =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have hL : 3 * (a' + 1) + 1 = (3 * a' + 1) + 3 := by
+            rw [Nat.mul_add, Nat.mul_one, z_add_right_comm]
+          have hR : 3 * (b' + 1) = 3 * b' + 3 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [hL, hR] at h
+          exact ih b' (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj h)))
+    have h3neq2 : ∀ a b : Nat, 3 * a + 2 ≠ 3 * b := by
+      intro a
+      induction a with
+      | zero =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have h1 : 3 * (b' + 1) = (3 * b' + 1) + 2 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [h1] at h
+          exact Nat.noConfusion (Nat.succ.inj (Nat.succ.inj h))
+      | succ a' ih =>
+        intro b h
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          have hL : 3 * (a' + 1) + 2 = (3 * a' + 2) + 3 := by
+            rw [Nat.mul_add, Nat.mul_one, z_add_right_comm]
+          have hR : 3 * (b' + 1) = 3 * b' + 3 := by rw [Nat.mul_add, Nat.mul_one]
+          rw [hL, hR] at h
+          exact ih b' (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj h)))
+    match r with
+    | 0 =>
+      constructor
+      · intro ⟨t, ht⟩
+        rw [Nat.add_zero (3 * q), z_mul_left_comm 2 3 q] at ht
+        exact False.elim (h3neq1 (2 * q) t ht)
+      · intro h; exact Nat.noConfusion h
+    | 1 =>
+      constructor
+      · intro _; rfl
+      · intro _
+        refine ⟨2 * q + 1, ?_⟩
+        rw [Nat.mul_add 2 (3 * q) 1, Nat.mul_one, Nat.add_assoc, z_mul_left_comm 2 3 q,
+            Nat.mul_add 3 (2 * q) 1, Nat.mul_one]
+    | 2 =>
+      constructor
+      · intro ⟨t, ht⟩
+        have hstep : 2 * (3 * q + 2) + 1 = 3 * (2 * q + 1) + 2 := by
+          rw [Nat.mul_add 2 (3 * q) 2, Nat.add_assoc, z_mul_left_comm 2 3 q,
+              Nat.mul_add 3 (2 * q) 1, Nat.mul_one, Nat.add_assoc]
+        rw [hstep] at ht
+        exact False.elim (h3neq2 (2 * q + 1) t ht)
+      · intro h; exact False.elim (Nat.noConfusion (Nat.succ.inj h))
+    | k + 3 =>
+      exact False.elim (Nat.not_lt_zero k (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hr))))
+
+/-- Theorem 20 (Integer CM(-15) norm identity for the p = 5 sharpness witness in Theorem 3.2(a)):
+    Certifies the exact integer identity 232^2 + 15*66^2 = 4*31^3 and 31 % 15 = 1.
+    The direct Jacobi-sum computation linking 232 to Frobenius of C_{3,2} over F_{31} is verified
+    in `scripts/verify_split_prime_rigidity.py` and proved in Section 3 of `main.tex`. -/
+theorem thm20_p5_e3_d2_cm15_sharpness :
+    31 % 15 = 1 ∧ 232 ^ 2 + 15 * 66 ^ 2 = 4 * 31 ^ 3 := by
+  decide
+
+/-- Theorem 21 (Nat subtraction monotonicity skeleton of Theorem 6.2, Linear Multi-Shift Stepanov No-Go):
+    Whenever A + Delta <= p, K*A - p <= K*A - (A + Delta). Does not formalize evaluation maps
+    or kernels (the injectivity proof is in Section 6.4 and exact ranks are certified in `cert29`). -/
+theorem thm21_linear_stepanov_nogo_dimension (K A Delta p : Nat) (hdeg : A + Delta ≤ p) :
+    K * A - p ≤ K * A - (A + Delta) :=
+  z_sub_le_sub_left hdeg
+
+/-! ### Part 4: Nine Self-Certifying Finite-Field and Algebraic Kernel Certificates (`[]`) -/
+
+private def modPowLoopBits (m : Nat) : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | f + 1, base, exp, acc =>
+    if exp == 0 then acc
+    else
+      let acc' := if exp % 2 == 1 then (acc * base) % m else acc
+      modPowLoopBits m f ((base * base) % m) (exp / 2) acc'
+
+private def modPowBits (bits a e m : Nat) : Nat :=
+  modPowLoopBits m bits (a % m) e (1 % m)
+
+private def isPrimeLoopTrial (n : Nat) : Nat → Nat → Bool
+  | 0, _ => false
+  | f + 1, d =>
+    if d * d > n then true
+    else if n % d == 0 then false
+    else isPrimeLoopTrial n f (d + 2)
+
+private def isPrimeTrial (n : Nat) : Bool :=
+  if n < 2 then false
+  else if n == 2 then true
+  else if n % 2 == 0 then false
+  else isPrimeLoopTrial n n 3
+
+private def checkLucasStep (bits q a : Nat) (facs : List (Nat × Nat)) : Bool :=
+  let prod := facs.foldl (fun acc (r, e) => acc * (r ^ e)) 1
+  (q > 2) &&
+  (prod + 1 == q) &&
+  (modPowBits bits a (q - 1) q == 1) &&
+  facs.all (fun (r, _) => (q - 1) % r == 0 && modPowBits bits a ((q - 1) / r) q != 1)
+
+private def listNthNat : Nat → List Nat → Nat
+  | 0, xs =>
+    match xs with
+    | [] => 0
+    | x :: _ => x
+  | k + 1, xs =>
+    match xs with
+    | [] => 0
+    | _ :: rest => listNthNat k rest
+
+private def v2PolyAddGo (q : Nat) : List Nat → List Nat → List Nat
+  | [], b => b.map (fun y => y % q)
+  | x :: xs, b =>
+    match b with
+    | [] => (x % q) :: v2PolyAddGo q xs []
+    | y :: ys => ((x + y) % q) :: v2PolyAddGo q xs ys
+
+private def v2PolyAdd (a b : List Nat) (q : Nat) : List Nat :=
+  v2PolyAddGo q a b
+
+private def v2PolySubGo (q : Nat) : List Nat → List Nat → List Nat
+  | [], b => b.map (fun y => (q - y % q) % q)
+  | x :: xs, b =>
+    match b with
+    | [] => (x % q) :: v2PolySubGo q xs []
+    | y :: ys => ((x + q - y % q) % q) :: v2PolySubGo q xs ys
+
+private def v2PolySub (a b : List Nat) (q : Nat) : List Nat :=
+  v2PolySubGo q a b
+
+private def v2PolyScale (c : Nat) (a : List Nat) (q : Nat) : List Nat :=
+  a.map (fun x => (c * x) % q)
+
+private def v2PolyMulCoeffGo (q k : Nat) (b : List Nat) : Nat → Nat → List Nat → Nat
+  | _, acc, [] => acc
+  | i, acc, ai :: rest =>
+    if i > k then acc
+    else
+      let bj := listNthNat (k - i) b
+      v2PolyMulCoeffGo q k b (i + 1) ((acc + ai * bj) % q) rest
+
+private def v2PolyMulGo (q : Nat) (a b : List Nat) : Nat → Nat → List Nat → List Nat
+  | 0, _, acc => acc.reverse
+  | n + 1, k, acc => v2PolyMulGo q a b n (k + 1) (v2PolyMulCoeffGo q k b 0 0 a :: acc)
+
+private def v2PolyMul (a b : List Nat) (q : Nat) : List Nat :=
+  let len := a.length + b.length
+  v2PolyMulGo q a b (if len == 0 then 0 else len - 1) 0 []
+
+private def v2PolyEval (p : List Nat) (x q : Nat) : Nat :=
+  p.foldr (fun c acc => (acc * x + c) % q) 0
+
+private def v2PolyDerivGo (q : Nat) : Nat → List Nat → List Nat
+  | _, [] => []
+  | i, c :: cs => ((i * c) % q) :: v2PolyDerivGo q (i + 1) cs
+
+private def v2PolyDeriv (p : List Nat) (q : Nat) : List Nat :=
+  match p with
+  | [] => [0]
+  | _ :: cs => v2PolyDerivGo q 1 cs
+
+private def v2PolyTheta (p : List Nat) (q : Nat) : List Nat :=
+  v2PolyDerivGo q 0 p
+
+private def v2PolyShiftGo (q s : Nat) : Nat → List Nat → List Nat
+  | _, [] => []
+  | pw, c :: cs => ((c * pw) % q) :: v2PolyShiftGo q s ((pw * s) % q) cs
+
+private def v2PolyShift (p : List Nat) (s q : Nat) : List Nat :=
+  v2PolyShiftGo q s 1 p
+
+private def v2ListAddAt (q : Nat) (val : Nat) : Nat → List Nat → List Nat
+  | 0, xs =>
+    match xs with
+    | [] => []
+    | x :: rest => ((x + val) % q) :: rest
+  | k + 1, xs =>
+    match xs with
+    | [] => []
+    | x :: rest => x :: v2ListAddAt q val k rest
+
+private def v2PolyModXpGo (n q : Nat) : Nat → List Nat → List Nat → List Nat
+  | _, acc, [] => acc
+  | i, acc, c :: cs => v2PolyModXpGo n q (i + 1) (v2ListAddAt q c (i % n) acc) cs
+
+private def v2PolyModXpMinus1 (p : List Nat) (n q : Nat) : List Nat :=
+  v2PolyModXpGo n q 0 (List.replicate n 0) p
+
+private def v2PolyXpMinus1 (n q : Nat) : List Nat :=
+  (q - 1) :: (List.replicate (n - 1) 0 ++ [1])
+
+private def v2PolyIsZeroMod (p : List Nat) (q : Nat) : Bool :=
+  p.all (fun c => c % q == 0)
+
+private def v2PolyEqMod (a b : List Nat) (q : Nat) : Bool :=
+  v2PolyIsZeroMod (v2PolySub a b q) q
+
+private def v2PolyDegGo (q : Nat) : Nat → Nat → List Nat → Nat
+  | _, best, [] => best
+  | i, best, c :: cs => v2PolyDegGo q (i + 1) (if c % q == 0 then best else i) cs
+
+private def v2PolyDegMod (p : List Nat) (q : Nat) : Nat :=
+  v2PolyDegGo q 0 0 p
+
+private def v2PolyHead (p : List Nat) : Nat :=
+  match p with
+  | [] => 0
+  | x :: _ => x
+
+private def checkSidonGoBits (p q g : Nat) : Nat → Nat → List Nat → List Nat
+  | 0, _, acc => acc
+  | k + 1, cur, acc =>
+    let key := modPowBits 6 ((1 + cur) % q) p q
+    let acc' := if acc.contains key then acc else key :: acc
+    checkSidonGoBits p q g k ((cur * g) % q) acc'
+
+private def checkSubgroupSidonFloorBits (p q g : Nat) : Bool :=
+  (checkSidonGoBits p q g p 1 []).length == (p + 1) / 2
+
+private def checkS3OneShift (q g D s : Nat) (F0 F1 F2 : List Nat) : Bool :=
+  let gs := modPowBits 6 g s q
+  let F0s := v2PolyShift F0 gs q
+  let F1s := v2PolyShift F1 gs q
+  let F2s := v2PolyShift F2 gs q
+  let cId  := v2PolySub (v2PolyMul F0 F1s q) (v2PolyMul F1 F0s q) q
+  let c01  := v2PolySub (v2PolyMul F0 F0s q) (v2PolyMul F1 F1s q) q
+  let c12  := v2PolySub (v2PolyMul F1 F1s q) (v2PolyMul F2 F2s q) q
+  let c02  := v2PolySub (v2PolyMul F0 F0s q) (v2PolyMul F2 F2s q) q
+  let c012 := v2PolyAdd (v2PolyAdd (v2PolyMul F0 F0s q) (v2PolyMul F0 F1s q) q) (v2PolyMul F1 F1s q) q
+  let c021 := v2PolyAdd (v2PolyAdd (v2PolyMul F0 F0s q) (v2PolyMul F1 F0s q) q) (v2PolyMul F1 F1s q) q
+  let okId := (!v2PolyIsZeroMod cId q) && (v2PolyHead cId % q == 0) && (v2PolyDegMod cId q ≤ 2 * D - 1)
+  let okTw := (!v2PolyIsZeroMod c01 q) && (v2PolyDegMod c01 q ≤ 2 * D) &&
+              (!v2PolyIsZeroMod c12 q) && (v2PolyDegMod c12 q ≤ 2 * D) &&
+              (!v2PolyIsZeroMod c02 q) && (v2PolyDegMod c02 q ≤ 2 * D) &&
+              (!v2PolyIsZeroMod c012 q) && (v2PolyDegMod c012 q ≤ 2 * D) &&
+              (!v2PolyIsZeroMod c021 q) && (v2PolyDegMod c021 q ≤ 2 * D)
+  okId && okTw
+
+private def checkS3Range (q g D lo : Nat) (F0 F1 F2 : List Nat) : Nat → Bool
+  | 0 => true
+  | cnt + 1 => checkS3OneShift q g D (lo + cnt) F0 F1 F2 && checkS3Range q g D lo F0 F1 F2 cnt
+
+private def verifyFullCycleSwapCore (p q g D : Nat)
+    (F0 F1 F2 Q U V : List Nat) : Bool :=
+  let sumF := v2PolyAdd (v2PolyAdd F0 F1 q) F2 q
+  let swapF1 := F0.reverse.map (fun c => (q - c % q) % q)
+  let swapF2 := (v2PolyAdd F0 F1 q).map (fun c => (q - c % q) % q)
+  let bez  := v2PolyAdd (v2PolyMul U F0 q) (v2PolyMul V F1 q) q
+  let prod := v2PolyMul (v2PolyMul F0 F1 q) F2 q
+  let rhs  := v2PolyMul (v2PolyXpMinus1 p q) Q q
+  let W    := v2PolySub (v2PolyMul F0 (v2PolyDeriv F1 q) q) (v2PolyMul F1 (v2PolyDeriv F0 q) q) q
+  (q % p == 1) &&
+  (g > 1) && (g < q) && (modPowBits 6 g p q == 1) &&
+  checkSubgroupSidonFloorBits p q g &&
+  (v2PolyDegMod F0 q == D) && (v2PolyDegMod F1 q == D) && (v2PolyDegMod F2 q == D) &&
+  v2PolyEqMod F1 swapF1 q &&
+  v2PolyEqMod F2 swapF2 q &&
+  (v2PolyEval F2 1 q == 0) &&
+  v2PolyIsZeroMod sumF q &&
+  v2PolyEqMod bez [1] q &&
+  v2PolyEqMod prod rhs q &&
+  (!v2PolyIsZeroMod W q)
+
+private def verifyThetaCong1V2 (p q : Nat) (F0 F1 Q : List Nat) : Bool :=
+  let Wth := v2PolyModXpMinus1 (v2PolySub (v2PolyMul F0 (v2PolyTheta F1 q) q) (v2PolyMul (v2PolyTheta F0 q) F1 q) q) p q
+  let S   := v2PolyModXpMinus1 (v2PolyAdd (v2PolyAdd (v2PolyMul F0 F0 q) (v2PolyMul F0 F1 q) q) (v2PolyMul F1 F1 q) q) p q
+  let Qm  := v2PolyModXpMinus1 Q p q
+  let W2  := v2PolyModXpMinus1 (v2PolyMul Wth Wth q) p q
+  let c1L := v2PolyModXpMinus1 (v2PolyScale ((p * p) % q) (v2PolyMul Qm Qm q) q) p q
+  let c1R := v2PolyModXpMinus1 (v2PolyMul W2 S q) p q
+  v2PolyEqMod c1L c1R q
+
+private def verifyThetaCong2V2 (p q : Nat) (F0 F1 F2 Q : List Nat) : Bool :=
+  let Wth := v2PolyModXpMinus1 (v2PolySub (v2PolyMul F0 (v2PolyTheta F1 q) q) (v2PolyMul (v2PolyTheta F0 q) F1 q) q) p q
+  let d01 := v2PolySub F0 F1 q
+  let d12 := v2PolySub F1 F2 q
+  let d20 := v2PolySub F2 F0 q
+  let del := v2PolyModXpMinus1 (v2PolyMul (v2PolyModXpMinus1 (v2PolyMul d01 d12 q) p q) d20 q) p q
+  let Qm  := v2PolyModXpMinus1 Q p q
+  let Q2  := v2PolyModXpMinus1 (v2PolyMul Qm Qm q) p q
+  let W2  := v2PolyModXpMinus1 (v2PolyMul Wth Wth q) p q
+  let W3  := v2PolyModXpMinus1 (v2PolyMul W2 Wth q) p q
+  let c2L := v2PolyModXpMinus1 (v2PolyScale ((2 * p * p * p) % q) (v2PolyMul Q2 Qm q) q) p q
+  let c2R := v2PolyModXpMinus1 (v2PolyMul W3 del q) p q
+  v2PolyEqMod c2L c2R q
+
+private def countP29AgGo (q g : Nat) (f1 f2 : List Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat × Nat × Nat)
+  | 0, _, a0, a1, a2 => (a0, a1, a2)
+  | k + 1, cur, a0, a1, a2 =>
+    let v1 := v2PolyEval f1 cur q
+    let v2 := v2PolyEval f2 cur q
+    let (a0', a1', a2') :=
+      if v1 == 0 && v2 == 0 then (a0 + 1, a1 + 1, a2 + 1)
+      else if v1 == v2 then (a0, a1 + 1, a2 + 1)
+      else if v2 == 0 then (a0 + 1, a1, a2 + 1)
+      else if v1 == 0 then (a0 + 1, a1 + 1, a2)
+      else (a0, a1, a2)
+    countP29AgGo q g f1 f2 k ((cur * g) % q) a0' a1' a2'
+
+private def p29F0 : List Nat :=
+  [979177346487992, 11118433267583413, 90140986312827, 10691279187160871, 9300635867931270,
+   7435565032459577, 9300635867931270, 10691279187160871, 90140986312827, 11118433267583413, 979177346487992]
+private def p29F1 : List Nat :=
+  [15239803483742884, 10025322602916891, 1658268843302175, 11762276226435496, 4661039054362917,
+   5129411788194598, 4661039054362917, 11762276226435496, 1658268843302175, 10025322602916891, 15239803483742884]
+private def p29F2 : List Nat :=
+  [1, 11294205789961450, 14470571000615875, 9984406246865387, 2257305907936690,
+   3654004009576702, 2257305907936690, 9984406246865387, 14470571000615875, 11294205789961450, 1]
+private def p29G0 : List Nat :=
+  [16218980830230876, 11376552910530042, 6478051767174097, 9740929063056780, 4842427919700835, 1]
+private def p29U : List Nat :=
+  [4200382403244397, 4501757494004640, 14680519051945846, 15738352087265729, 16010723975069665,
+   15319241219772444, 9661765140076273, 8042630824959630, 5604549121816858, 3579035521564075]
+private def p29V : List Nat :=
+  [7188111362102270, 7746553415428851, 14636949402898074, 15587849692387113, 12950199741461402,
+   4408153138812234, 13375287778339004, 4789069204662225, 4861695050120567, 1535173376582142]
+
+/-- Certificate 22 (Palindromic Perfect-Sidon Witness above p^11: p = 29, q = 16,218,980,830,230,877 > 29^11):
+    Deterministic Lucas primality chain, explicit g in (1, q) of exact order 29, exact Sidon floor
+    E_+(H_29) = 1653, coprime palindromic degree-10 triple (F0, F1, F2) with Bezout certificate (U, V),
+    W(F0, F1) != 0, pairwise distinct degree-15 codewords (0, f1, f2) achieving (21, 21, 21) agreements,
+    3*21 = 29 + 2*15 + 4 (G = 4), and 21^2 = 15*29 + 6 (A^2 - k*p = +6 > 0). -/
+theorem cert22_p29_q_gt_p11_palindromic_sidon_beyond_sqrtkp :
+    let p := 29
+    let q := 16218980830230877
+    let g := 15649007103019256
+    let f1 := v2PolyMul p29G0 p29F2 q
+    let f2 := v2PolySub [0] (v2PolyMul p29G0 p29F1 q) q
+    isPrimeTrial 29 = true ∧
+    isPrimeTrial 41 = true ∧
+    isPrimeTrial 233 = true ∧
+    checkLucasStep 16 5741 2 [(2, 2), (5, 1), (7, 1), (41, 1)] = true ∧
+    checkLucasStep 16 8389 6 [(2, 2), (3, 2), (233, 1)] = true ∧
+    checkLucasStep 16 32257 15 [(2, 9), (3, 2), (7, 1)] = true ∧
+    checkLucasStep 20 322571 2 [(2, 1), (5, 1), (32257, 1)] = true ∧
+    checkLucasStep 56 q 2 [(2, 2), (3, 2), (29, 1), (5741, 1), (8389, 1), (322571, 1)] = true ∧
+    q % p = 1 ∧ q > p ^ 11 ∧
+    g > 1 ∧ g < q ∧ modPowBits 6 g p q = 1 ∧
+    checkSubgroupSidonFloorBits p q g = true ∧
+    v2PolyIsZeroMod (v2PolyAdd (v2PolyAdd p29F0 p29F1 q) p29F2 q) q = true ∧
+    v2PolyEqMod (v2PolyAdd (v2PolyMul p29U p29F0 q) (v2PolyMul p29V p29F1 q) q) [1] q = true ∧
+    v2PolyIsZeroMod (v2PolySub (v2PolyMul p29F0 (v2PolyDeriv p29F1 q) q) (v2PolyMul p29F1 (v2PolyDeriv p29F0 q) q) q) q = false ∧
+    v2PolyEqMod f1 f2 q = false ∧
+    countP29AgGo q g f1 f2 p 1 0 0 0 = (21, 21, 21) ∧
+    v2PolyDegMod f1 q = 15 ∧
+    v2PolyDegMod f2 q = 15 ∧
+    3 * 21 = 29 + 2 * 15 + 4 ∧
+    21 ^ 2 = 15 * 29 + 6 := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+private def p19F0 : List Nat := [435941, 85763, 1797542, 485256, 994554, 1939782, 923108, 1106903, 1]
+private def p19F1 : List Nat := [1988578, 881676, 1065471, 48797, 994025, 1503323, 191037, 1902816, 1552638]
+private def p19F2 : List Nat := [1552639, 1021140, 1114145, 1454526, 0, 534053, 874434, 967439, 435940]
+private def p19Q  : List Nat := [398332, 399275, 1828159, 1828159, 399275, 398332]
+private def p19U  : List Nat := [1472956, 1784159, 1469485, 1610480, 758982, 1844670, 582994, 491354]
+private def p19V  : List Nat := [1798179, 527582, 1521968, 566159, 1083163, 34640, 917253, 1165197]
+
+/-- Certificate 23 (Full-Cycle s3 = 0 Swap-Involution Witness at p = 19, q = 1,988,579 > 15*19^4):
+    Deterministic Lucas primality, Sidon floor E_+(H_19) = 703, explicit swap-involution identities
+    F1(X) = -X^8 F0(X^-1) and F2(X) = -(F0(X) + F1(X)) with F2(1) = 0, Bezout coprimality,
+    F0*F1*F2 = (X^19 - 1)*Q, both theta-Wronskian congruences, and all 6 S3-Casoratians across 18 shifts. -/
+theorem cert23_p19_q1988579_full_cycle_swap_gt_15p4 :
+    isPrimeTrial 19 = true ∧
+    isPrimeTrial 43 = true ∧
+    checkLucasStep 12 1217 3 [(2, 6), (19, 1)] = true ∧
+    checkLucasStep 22 1988579 2 [(2, 1), (19, 1), (43, 1), (1217, 1)] = true ∧
+    1988579 > 15 * 19 ^ 4 ∧
+    verifyFullCycleSwapCore 19 1988579 811273 8 p19F0 p19F1 p19F2 p19Q p19U p19V = true ∧
+    verifyThetaCong1V2 19 1988579 p19F0 p19F1 p19Q = true ∧
+    verifyThetaCong2V2 19 1988579 p19F0 p19F1 p19F2 p19Q = true ∧
+    checkS3Range 1988579 811273 8 1 p19F0 p19F1 p19F2 6 = true ∧
+    checkS3Range 1988579 811273 8 7 p19F0 p19F1 p19F2 6 = true ∧
+    checkS3Range 1988579 811273 8 13 p19F0 p19F1 p19F2 6 = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, by decide, by decide⟩
+
+private def p13F0 : List Nat := [665, 746, 638, 1078, 105, 1]
+private def p13F1 : List Nat := [1300, 1196, 223, 663, 555, 636]
+private def p13F2 : List Nat := [637, 660, 440, 861, 641, 664]
+private def p13Q  : List Nat := [780, 737, 780]
+private def p13U  : List Nat := [87, 402, 825, 683, 1229]
+private def p13V  : List Nat := [610, 176, 288, 236, 982]
+
+/-- Certificate 24 (Full-Cycle s3 = 0 Swap-Involution Witness at p = 13, q = 1,301 > 7*13^2):
+    Exact Sidon floor E_+(H_13) = 325, explicit swap-involution identities F1 = -X^5 F0(X^-1)
+    and F2 = -(F0 + F1), Bezout coprimality, theta-congruences, and all 6 S3-Casoratians. -/
+theorem cert24_p13_q1301_full_cycle_swap_gt_7p2 :
+    isPrimeTrial 13 = true ∧
+    isPrimeTrial 1301 = true ∧
+    1301 > 7 * 13 ^ 2 ∧
+    verifyFullCycleSwapCore 13 1301 394 5 p13F0 p13F1 p13F2 p13Q p13U p13V = true ∧
+    verifyThetaCong1V2 13 1301 p13F0 p13F1 p13Q = true ∧
+    verifyThetaCong2V2 13 1301 p13F0 p13F1 p13F2 p13Q = true ∧
+    checkS3Range 1301 394 5 1 p13F0 p13F1 p13F2 12 = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+private def checkH15Collapse : Bool :=
+  let q := 241
+  let g := 24
+  let w := modPowBits 24 g 5 q
+  let F0 := [q - 1, 0, 0, 0, 0, 1]
+  let F1 := [(q - (w * w) % q) % q, 0, 0, 0, 0, w]
+  let F2 := [(q - w) % q, 0, 0, 0, 0, (w * w) % q]
+  let F0s := v2PolyShift F0 w q
+  let F1s := v2PolyShift F1 w q
+  let c021 := v2PolyAdd (v2PolyAdd (v2PolyMul F0 F0s q) (v2PolyMul F1 F0s q) q) (v2PolyMul F1 F1s q) q
+  isPrimeTrial q &&
+  (modPowBits 24 g 15 q == 1) && (modPowBits 24 g 5 q != 1) && (modPowBits 24 g 3 q != 1) &&
+  ((w * w + w + 1) % q == 0) &&
+  polyGcdIsOneMod F0 F1 q &&
+  v2PolyIsZeroMod (v2PolyAdd (v2PolyAdd F0 F1 q) F2 q) q &&
+  v2PolyEqMod (v2PolyMul (v2PolyMul F0 F1 q) F2 q) (v2PolyXpMinus1 15 q) q &&
+  v2PolyIsZeroMod c021 q
+
+/-- Certificate 25 (Direct Separation of Prime H_p from Composite H_15 subset F_241^*):
+    Certifies q = 241 prime, ord(24) = 15, gcd(F0, F1) = 1, F0 + F1 + F2 = 0, F0*F1*F2 = X^15 - 1,
+    and C_{5, (021)} = 0 identically in F_241[X]. -/
+theorem cert25_H15_composite_twisted_casoratian_collapse :
+    checkH15Collapse = true := by
+  decide
+
+/-- Exhaustive Cyclic-Arc Stabilizer checker over ALL valid intervals [u, u + k - 1] subset [1, p - 1]:
+    Uses the exact loop bound `loopU (p - kv)` so ALL `p - k` starting points u in [1, p - k]
+    are tested for every length k in [1, p - 2]. -/
+private def checkArcStabilizerPrime (p : Nat) : Bool :=
+  let checkInterval (u k : Nat) : Bool :=
+    let inI (x : Nat) : Bool := (u ≤ x) && (x < u + k)
+    let rec checkA (a : Nat) : Bool :=
+      match a with
+      | 0 => true
+      | a' + 1 =>
+        let av := a' + 1
+        let preserves :=
+          let rec loop (i : Nat) : Bool :=
+            match i with
+            | 0 => true
+            | j + 1 => inI ((av * (u + j)) % p) && loop j
+          loop k
+        let expected := (av == 1) || ((av == p - 1) && (2 * u + k == p + 1))
+        (preserves == expected) && checkA a'
+    checkA (p - 1)
+  let rec loopK (k : Nat) : Bool :=
+    match k with
+    | 0 => true
+    | k' + 1 =>
+      let kv := k' + 1
+      let rec loopU (u : Nat) : Bool :=
+        match u with
+        | 0 => true
+        | u' + 1 => checkInterval (u' + 1) kv && loopU u'
+      loopU (p - kv) && loopK k'
+  loopK (p - 2)
+
+/-- Exact count of valid intervals visited by `checkArcStabilizerPrime p`: sum_{k=1}^{p-2} (p - k). -/
+private def countArcStabilizerIntervals (p : Nat) : Nat :=
+  let rec loopK (k : Nat) : Nat :=
+    match k with
+    | 0 => 0
+    | k' + 1 => (p - (k' + 1)) + loopK k'
+  loopK (p - 2)
+
+/-- Certificate 26 (Exhaustive Cyclic-Arc Stabilizer Verification for ALL valid intervals across 5 <= p <= 23):
+    Fixes the off-by-one bound to `loopU (p - kv)` and certifies exact stabilizer AND exact interval
+    counts (p - 2)*(p + 1)/2: 9/9 at p = 5, 20/20 at p = 7, 54/54 at p = 11, 77/77 at p = 13,
+    135/135 at p = 17, 170/170 at p = 19, and 252/252 at p = 23. -/
+theorem cert26_cyclic_arc_stabilizer_exhaustive_p5_to_p23 :
+    (checkArcStabilizerPrime 5 = true ∧ countArcStabilizerIntervals 5 = 9) ∧
+    (checkArcStabilizerPrime 7 = true ∧ countArcStabilizerIntervals 7 = 20) ∧
+    (checkArcStabilizerPrime 11 = true ∧ countArcStabilizerIntervals 11 = 54) ∧
+    (checkArcStabilizerPrime 13 = true ∧ countArcStabilizerIntervals 13 = 77) ∧
+    (checkArcStabilizerPrime 17 = true ∧ countArcStabilizerIntervals 17 = 135) ∧
+    (checkArcStabilizerPrime 19 = true ∧ countArcStabilizerIntervals 19 = 170) ∧
+    (checkArcStabilizerPrime 23 = true ∧ countArcStabilizerIntervals 23 = 252) := by
+  refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
+          ⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
+          ⟨by decide, by decide⟩⟩
+
+private def stickelbergerWeights (p e qm d r : Nat) : List Nat :=
+  let invP := (List.range e).find? (fun x => (p * x) % e == 1) |>.getD 0
+  let dp := (d * invP) % e
+  let f := if qm == 1 then 1 else 2
+  let weight (j : Nat) : Nat :=
+    let rec go (step qi acc : Nat) : Nat :=
+      match step with
+      | 0 => acc
+      | s + 1 =>
+        let alpha := (qi * r * dp) % e
+        let gamma := (qi * r) % e
+        let num := (e * j + p * alpha) % (e * p)
+        let carry := if num + p * gamma > e * p then 1 else 0
+        go s ((qi * qm) % e) (acc + carry)
+    go f 1 0
+  (List.range (p - 1)).map (fun idx => weight (idx + 1))
+
+private def checkStickelbergerEntry (p e qm d : Nat) : Bool :=
+  let ws := stickelbergerWeights p e qm d 1
+  let w0 := ws.headD 0
+  let isConst := ws.all (fun w => w == w0)
+  let isRes := (e == 3) && (qm == 2) && (d % 3 == p % 3)
+  if isRes then isConst && (w0 == 1)
+  else
+    let rec checkStab (a : Nat) : Bool :=
+      match a with
+      | 0 => true
+      | a' + 1 =>
+        let av := a' + 1
+        let preserves :=
+          (List.range (p - 1)).all (fun idx =>
+            let j := idx + 1
+            listNthNat ((av * j) % p - 1) ws == listNthNat idx ws)
+        let mustBe1 := (e == 2) || (e == 4) || (e == 6) || (e == 3 && qm == 2)
+        let allowed := if mustBe1 then (av == 1) else ((av == 1) || (av == p - 1))
+        ((!preserves) || allowed) && checkStab a'
+    (!isConst) && checkStab (p - 1)
+
+private def checkStickelbergerPrime (p : Nat) : Bool :=
+  let cases : List (Nat × Nat) := [(2, 1), (3, 1), (3, 2), (4, 1), (4, 3), (6, 1), (6, 5)]
+  cases.all (fun (e, qm) => (List.range e).all (fun d => checkStickelbergerEntry p e qm d))
+
+/-- Certificate 27 (Exact Integer Stickelberger f <= 2 Classification for Primitive r = 1,
+    e in {2, 3, 4, 6}, p in {7, 11, 13, 17}, plus Imprimitive e = 6 Supersingularity Check):
+    Verifies exact stabilizer {1} for every even e in {2, 4, 6} (both f = 1 and f = 2) and
+    non-resonant e = 3, f = 2, and confirms that at e = 6, q = 5 mod 6, p = 7, d = 1 the
+    imprimitive r in {2, 4} factor A_{3, 1} subset A_{6, 1} has constant weight 1 (supersingular). -/
+theorem cert27_stickelberger_f_le_2_classification :
+    checkStickelbergerPrime 7 = true ∧
+    checkStickelbergerPrime 11 = true ∧
+    checkStickelbergerPrime 13 = true ∧
+    checkStickelbergerPrime 17 = true ∧
+    stickelbergerWeights 7 6 5 1 2 = [1, 1, 1, 1, 1, 1] ∧
+    stickelbergerWeights 7 6 5 1 4 = [1, 1, 1, 1, 1, 1] := by
+  decide
+
+/-! Pure kernel-reducible 5-bit XOR and F_32 arithmetic -/
+private def xor5Go : Nat → Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, _, acc => acc
+  | s + 1, a, b, pw, acc =>
+    let bit := (a % 2 + b % 2) % 2
+    xor5Go s (a / 2) (b / 2) (pw * 2) (acc + bit * pw)
+
+private def xor5 (a b : Nat) : Nat := xor5Go 5 a b 1 0
+
+private def f32MulGo : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | s + 1, x, y, acc =>
+    let acc' := if y % 2 == 1 then xor5 acc x else acc
+    let hi := (x / 16) % 2
+    let x1 := (x * 2) % 32
+    let x' := if hi == 1 then xor5 x1 5 else x1
+    f32MulGo s x' (y / 2) acc'
+
+private def f32Mul (a b : Nat) : Nat := f32MulGo 5 a b 0
+
+private def f32PowGo : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | s + 1, base, exp, acc =>
+    if exp == 0 then acc
+    else
+      let acc' := if exp % 2 == 1 then f32Mul acc base else acc
+      f32PowGo s (f32Mul base base) (exp / 2) acc'
+
+private def f32Pow (a e : Nat) : Nat := f32PowGo 6 a e 1
+
+private def p2AddGo : List Nat → List Nat → List Nat
+  | [], b => b
+  | x :: xs, b =>
+    match b with
+    | [] => x :: p2AddGo xs []
+    | y :: ys => xor5 x y :: p2AddGo xs ys
+
+private def p2Add (a b : List Nat) : List Nat := p2AddGo a b
+
+private def p2MulCoeffGo (k : Nat) (b : List Nat) : Nat → Nat → List Nat → Nat
+  | _, acc, [] => acc
+  | i, acc, ai :: rest =>
+    if i > k then acc
+    else p2MulCoeffGo k b (i + 1) (xor5 acc (f32Mul ai (listNthNat (k - i) b))) rest
+
+private def p2MulGo (a b : List Nat) : Nat → Nat → List Nat → List Nat
+  | 0, _, acc => acc.reverse
+  | n + 1, k, acc => p2MulGo a b n (k + 1) (p2MulCoeffGo k b 0 0 a :: acc)
+
+private def p2Mul (a b : List Nat) : List Nat :=
+  let len := a.length + b.length
+  p2MulGo a b (if len == 0 then 0 else len - 1) 0 []
+
+private def p2DgGo (g invGm1 : Nat) : Nat → List Nat → List Nat
+  | _, [] => []
+  | pw, c :: cs => f32Mul c (f32Mul (xor5 pw 1) invGm1) :: p2DgGo g invGm1 (f32Mul pw g) cs
+
+private def p2Dg (f : List Nat) (g invGm1 : Nat) : List Nat :=
+  match f with
+  | [] => [0]
+  | _ :: cs => p2DgGo g invGm1 g cs
+
+private def p2Eq (a b : List Nat) : Bool :=
+  (p2Add a b).all (fun c => c == 0)
+
+/-- Certificate 28 (Characteristic-2 F_32 / H_31 Quantum-g Wronskian Separation):
+    Ordinary W(1, X^2, X^4) = 0 in char 2, while quantum 3x3 W_g(1, X^2, X^4) = 9 * X^3 != 0. -/
+theorem cert28_char2_F32_H31_quantum_g_wronskian_sep :
+    isPrimeTrial 31 = true ∧
+    f32Mul (f32Mul (f32Pow 2 15) (f32Pow 2 15)) 2 = 1 ∧
+    f32Mul 3 28 = 1 ∧
+    p2Dg [1] 2 28 = [] ∧
+    p2Dg [0, 0, 1] 2 28 = [0, 3] ∧
+    p2Dg [0, 0, 0, 0, 1] 2 28 = [0, 0, 0, 15] ∧
+    p2Dg [0, 3] 2 28 = [3] ∧
+    p2Dg [0, 0, 0, 15] 2 28 = [0, 0, 8] ∧
+    p2Eq (p2Add (p2Mul [0, 3] [0, 0, 8]) (p2Mul [0, 0, 0, 15] [3])) [0, 0, 0, 9] = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+/-! Pure kernel-reducible Gaussian elimination rank mod q -/
+private def rowSubScaled (q fac : Nat) : List Nat → List Nat → List Nat
+  | [], _ => []
+  | r :: rs, piv =>
+    match piv with
+    | [] => r :: rowSubScaled q fac rs []
+    | p :: ps => ((r + q - (fac * p) % q) % q) :: rowSubScaled q fac rs ps
+
+private def findPivotSplit (q col : Nat) : List (List Nat) → Option (List Nat × List (List Nat))
+  | [] => none
+  | row :: rest =>
+    if listNthNat col row % q != 0 then some (row, rest)
+    else
+      match findPivotSplit q col rest with
+      | none => none
+      | some (piv, rem) => some (piv, row :: rem)
+
+private def matRankGo (q : Nat) : Nat → Nat → Nat → List (List Nat) → Nat
+  | 0, _, r, _ => r
+  | f + 1, col, r, remRows =>
+    match findPivotSplit q col remRows with
+    | none => matRankGo q f (col + 1) r remRows
+    | some (piv, rest) =>
+      let inv := modPowBits 24 (listNthNat col piv % q) (q - 2) q
+      let rest' := rest.map (fun row =>
+        let lead := listNthNat col row % q
+        if lead == 0 then row
+        else rowSubScaled q ((lead * inv) % q) row piv)
+      matRankGo q f (col + 1) (r + 1) rest'
+
+private def matRankMod (mat : List (List Nat)) (q : Nat) : Nat :=
+  let ncols := match mat with | [] => 0 | row :: _ => row.length
+  matRankGo q ncols 0 0 mat
+
+private def checkStepanovNoGoP13 : Bool :=
+  let p := 13; let q := 1301; let g := 394
+  let F0 := [665, 746, 638, 1078, 105, 1]
+  let F1 := [1300, 1196, 223, 663, 555, 636]
+  let F0s := v2PolyShift F0 g q
+  let F1s := v2PolyShift F1 g q
+  let Ps := [v2PolyMul F0 F0s q, v2PolyMul F0 F1s q, v2PolyMul F1 F0s q, v2PolyMul F1 F1s q]
+  let Hp := (List.range p).map (fun j => modPowBits 24 g j q)
+  let checkA (Adeg : Nat) : Bool :=
+    let polys := Ps.flatMap (fun P => (List.range Adeg).map (fun a => List.replicate a 0 ++ P))
+    let coeffMat := (List.range (Adeg + 10)).map (fun r => polys.map (fun poly => listNthNat r poly % q))
+    let evalMat := Hp.map (fun x => polys.map (fun poly => v2PolyEval poly x q))
+    let rc := matRankMod coeffMat q
+    let re := matRankMod evalMat q
+    (rc == re) && (rc == 4 * Adeg)
+  checkA 1 && checkA 2 && checkA 3
+
+/-- Certificate 29 (Exact Linear Multi-Shift Stepanov Injectivity No-Go at p = 13, q = 1301):
+    For r = 2 shifts and A in {1, 2, 3} (A + 2D <= 13 = p), rank(Phi) = rank(ev_{H_13} o Phi) = 4*A. -/
+theorem cert29_linear_stepanov_nogo_p13_q1301 :
+    checkStepanovNoGoP13 = true := by
+  decide
+
+/-! Sharpness counterexample checkers for odd-m square residuals (Corollary 3.4) and k = 0 folded RS (Theorem 2.2) -/
+private def checkOddM5P7Q43Sharpness : Bool :=
+  let p := 7
+  let q := 43
+  let F := [42, 16, 27, 1]
+  let G := [31, 21, 1]
+  let J := [1, 42, 42, 42, 1]
+  let lams := [0, 6, 39, 34, 15]
+  let f0 := F
+  let f1 := v2PolySub F (v2PolyScale 6 G q) q
+  let f2 := v2PolySub F (v2PolyScale 39 G q) q
+  let f3 := v2PolySub F (v2PolyScale 34 G q) q
+  let f4 := v2PolySub F (v2PolyScale 15 G q) q
+  let prod := v2PolyMul (v2PolyMul (v2PolyMul (v2PolyMul f0 f1 q) f2 q) f3 q) f4 q
+  let rhs := v2PolyMul (v2PolyXpMinus1 p q) (v2PolyMul J J q) q
+  let facF := v2PolyMul (v2PolyMul [42, 1] [39, 1] q) [32, 1] q
+  let facG := v2PolyMul [34, 1] [30, 1] q
+  let facJ := v2PolyMul (v2PolyMul [40, 1] [26, 1] q) (v2PolyMul [14, 1] [5, 1] q) q
+  let fac1 := v2PolyMul [27, 1] (v2PolyMul [40, 1] [40, 1] q) q
+  let fac2 := v2PolyMul [22, 1] (v2PolyMul [26, 1] [26, 1] q) q
+  let fac3 := v2PolyMul [8, 1] (v2PolyMul [14, 1] [14, 1] q) q
+  let fac4 := v2PolyMul [2, 1] (v2PolyMul [5, 1] [5, 1] q) q
+  isPrimeTrial p && isPrimeTrial q && (q % p == 1) &&
+  (v2PolyDegMod F q == 3) && (v2PolyDegMod G q == 2) && (v2PolyDegMod J q == 4) &&
+  polyGcdIsOneMod F G q &&
+  listAllDistinct lams &&
+  v2PolyEqMod F facF q &&
+  v2PolyEqMod G facG q &&
+  v2PolyEqMod J facJ q &&
+  v2PolyEqMod f1 fac1 q &&
+  v2PolyEqMod f2 fac2 q &&
+  v2PolyEqMod f3 fac3 q &&
+  v2PolyEqMod f4 fac4 q &&
+  v2PolyEqMod prod rhs q
+
+private def checkOddM3UniversalCase (p q d : Nat) : Bool :=
+  let R := List.replicate d 0 ++ v2PolyXpMinus1 p q
+  let inv4 := modPowBits 24 4 (q - 2) q
+  let inv2 := modPowBits 24 2 (q - 2) q
+  let B := v2PolyScale inv4 (v2PolyAdd (v2PolyScale 3 R q) [1] q) q
+  let C := v2PolyScale inv2 (v2PolySub [1] (v2PolyScale 3 R q) q) q
+  let F := R
+  let G := v2PolySub R (v2PolyMul B B q) q
+  let J := v2PolyMul B C q
+  let lhs := v2PolyMul (v2PolyMul F (v2PolySub F G q) q) (v2PolySub F (v2PolyScale 4 G q) q) q
+  let rhs := v2PolyMul R (v2PolyMul J J q) q
+  isPrimeTrial p && isPrimeTrial q && (q % p == 1) &&
+  polyGcdIsOneMod F G q &&
+  v2PolyEqMod lhs rhs q
+
+/-- Certificate 30 (Sharpness Counterexamples for Odd-m Square Residuals and k = 0 Folded RS):
+    (1) Coprime m = 5, p = 7, q = 43, d = 0, D = 3 < p counterexample to odd-m square-residual
+        rigidity: prod_{i=1}^5 (F - lam_i G) = (X^7 - 1) J^2 with gcd(F, G) = 1 in F_43[X].
+    (2) Coprime m = 3 universal family verified at (5, 11) and (7, 29) for both d = 0 and d = 1.
+    (3) Sharpness of k >= 1 in Theorem 2.2(c) at m = 2: q = 7, g = 3 (ord 6 > 0), mu = 2, N = 3,
+        k = 0, A = 1 satisfies 3*(2 - 1)*1 + 2 = 5 > 3 = (2 - 1)*3 + 2*0. -/
+theorem cert30_odd_m_and_k0_sharpness_counterexamples :
+    checkOddM5P7Q43Sharpness = true ∧
+    checkOddM3UniversalCase 5 11 0 = true ∧
+    checkOddM3UniversalCase 5 11 1 = true ∧
+    checkOddM3UniversalCase 7 29 0 = true ∧
+    checkOddM3UniversalCase 7 29 1 = true ∧
+    isPrimeTrial 7 = true ∧
+    modPowBits 6 3 6 7 = 1 ∧
+    modPowBits 6 3 2 7 ≠ 1 ∧
+    modPowBits 6 3 3 7 ≠ 1 ∧
+    3 * (2 - 1) * 1 + 2 > (2 - 1) * 3 + 2 * 0 := by
+  decide
+
 end PrimeCycleSplitPrimeRigidity
 
 #print axioms PrimeCycleSplitPrimeRigidity.thm1_hex_norm_six_sectors
@@ -1291,3 +2426,18 @@ end PrimeCycleSplitPrimeRigidity
 #print axioms PrimeCycleSplitPrimeRigidity.cert13_barrier_H3D_energy_and_johnson
 #print axioms PrimeCycleSplitPrimeRigidity.cert14_barrier_pgl2_inverted_subfield
 #print axioms PrimeCycleSplitPrimeRigidity.cert15_p47_q104059_sidon_floor_and_codim4
+#print axioms PrimeCycleSplitPrimeRigidity.thm16_cyclic_arc_stabilizer_pair_bound
+#print axioms PrimeCycleSplitPrimeRigidity.thm17_folded_and_mrs_all_dim_capacity
+#print axioms PrimeCycleSplitPrimeRigidity.thm18_dihedral_codim_halving_and_L3_gap
+#print axioms PrimeCycleSplitPrimeRigidity.thm19_stickelberger_even_e_nonresonance
+#print axioms PrimeCycleSplitPrimeRigidity.thm20_p5_e3_d2_cm15_sharpness
+#print axioms PrimeCycleSplitPrimeRigidity.thm21_linear_stepanov_nogo_dimension
+#print axioms PrimeCycleSplitPrimeRigidity.cert22_p29_q_gt_p11_palindromic_sidon_beyond_sqrtkp
+#print axioms PrimeCycleSplitPrimeRigidity.cert23_p19_q1988579_full_cycle_swap_gt_15p4
+#print axioms PrimeCycleSplitPrimeRigidity.cert24_p13_q1301_full_cycle_swap_gt_7p2
+#print axioms PrimeCycleSplitPrimeRigidity.cert25_H15_composite_twisted_casoratian_collapse
+#print axioms PrimeCycleSplitPrimeRigidity.cert26_cyclic_arc_stabilizer_exhaustive_p5_to_p23
+#print axioms PrimeCycleSplitPrimeRigidity.cert27_stickelberger_f_le_2_classification
+#print axioms PrimeCycleSplitPrimeRigidity.cert28_char2_F32_H31_quantum_g_wronskian_sep
+#print axioms PrimeCycleSplitPrimeRigidity.cert29_linear_stepanov_nogo_p13_q1301
+#print axioms PrimeCycleSplitPrimeRigidity.cert30_odd_m_and_k0_sharpness_counterexamples
